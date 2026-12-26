@@ -29,18 +29,19 @@ select{min-height:44px;background:#26262c;border:0;border-radius:10px;padding:6p
 <body>
 <style>
 #qa{padding-bottom:calc(var(--bar) + 30px)}
-.hero{position:relative;height:clamp(210px,30vh,290px);overflow:hidden;background:#000}
-.hero svg{position:absolute;width:560px;height:560px;left:50%;top:-215px;margin-left:-130px}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0,#0b0b0dcc 24%,transparent 62%),linear-gradient(90deg,#0b0b0dcc,transparent 45%)}
-.hero h1{position:absolute;z-index:1;left:max(16px,calc(50% - 324px));bottom:4px;margin:0;font:italic 800 clamp(48px,14vw,80px)/.84 "Barlow Condensed","Arial Narrow",Impact,sans-serif;letter-spacing:-.01em}
+.top{position:relative;overflow:hidden;min-height:calc(100dvh - var(--bar) - 56px);display:grid;align-content:center;padding-block:16px}
+.top svg{position:absolute;width:760px;height:760px;left:50%;top:50%;translate:-50% -50%}
+.top::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(0deg,var(--bg),#0b0b0da6 25%,#0b0b0dbf 70%,#0b0b0dd9)}
+.top .w{position:relative;z-index:2}
+.top h1{margin:0;text-align:center;font:italic 800 clamp(40px,11.4vw,68px)/.9 "Barlow Condensed","Arial Narrow",Impact,sans-serif;white-space:nowrap}
 .w{width:min(680px,100%);margin:0 auto;padding-inline:16px}
-#lead{font-size:17px;font-weight:700;margin:12px 0 0;line-height:1.5}
+#lead{font-size:16px;font-weight:700;margin:10px 0 0;line-height:1.5;text-align:center}
 #ask{background:var(--card);border-radius:16px;padding:16px 14px;margin-top:14px}
 #ask h2,#fh{font-size:20px;line-height:1.3;margin:0}#ask h2{margin-bottom:10px}
 #ask textarea{background:var(--bg);border:1px solid #55555e;border-radius:10px;padding:12px}
 #ask .r{flex-wrap:wrap}#ask label{font-size:14px;color:var(--dim);display:flex;align-items:center;gap:8px}#ask label select{color:var(--ink)}
 #ask #at{width:100%}#ask .go{width:100%;min-height:52px;font-size:18px;margin:0}
-#fh{display:flex;align-items:baseline;gap:10px;margin-top:34px}#fh small{font-size:14px;font-weight:400;color:var(--dim)}
+#fh{display:flex;align-items:baseline;gap:10px;margin-top:10px}#fh small{font-size:14px;font-weight:400;color:var(--dim)}
 .st{font-weight:700;font-size:13px;margin-left:auto}.st.no{color:var(--red)}
 .p .al{color:var(--dim);font-size:13px;font-weight:700}
 #ex{display:grid;gap:8px;margin-top:12px}#ex button{text-align:left;background:var(--card);border-radius:10px;padding:12px 14px}
@@ -69,9 +70,9 @@ select{min-height:44px;background:#26262c;border:0;border-radius:10px;padding:6p
 .b button:disabled{color:var(--ink)}
 </style>
 <main id="qa">
-<div class="hero"><svg id="bd" viewBox="-280 -280 560 560" aria-hidden="true"></svg><h1>HIKISHI<br>DARTS</h1></div>
-<div class="w">
-<p id="lead">ダーツの「これどうなの？」を、誰にでも聞ける質問箱。登録も名前もいりません。</p>
+<div class="top"><svg id="bd" viewBox="-280 -280 560 560" aria-hidden="true"></svg><div class="w">
+<h1>HIKISHI DARTS</h1>
+<p id="lead">ダーツの質問箱。登録も名前もいりません。</p>
 <form id="ask">
 <h2>質問を書く</h2>
 <textarea id="q-body" rows="3" maxlength="300" aria-label="質問" placeholder="例：グリップは強く握る？ 軽く持つ？"></textarea>
@@ -81,13 +82,15 @@ select{min-height:44px;background:#26262c;border:0;border-radius:10px;padding:6p
 </form>
 <p class="dim" id="demo" style="margin:10px 2px 0" hidden>お試し版：投稿は見本です。書いた内容はこの端末にだけ残り、動画は画面を閉じると消えます。</p>
 <div id="am" class="r" hidden><b>管理モード中</b><a href="#admin" class="at" style="margin-left:auto;padding:10px 14px;color:inherit;text-decoration:none">広告の設定</a><button type="button" class="at" id="am-x">終わる</button></div>
+</div></div>
+<div class="w">
 <h2 id="fh">みんなの質問<small>答えられるものがあれば、ぜひ</small></h2>
 <ul id="feed"></ul>
 <details class="dim" id="rule"><summary>ルールとプライバシー</summary>
 <p>匿名で使えます。フライトは自己申告です。個人情報、悪口、宣伝、他人が写った動画の無断投稿は禁止です。運営者が合わないと判断した投稿は削除します。3人から通報された投稿は自動で隠れます。</p>
-<p>保存するのは、投稿の文、フライト、付けた動画です。いたずら防止のため、接続元と端末の印を、元に戻せない形に変えて保存します。動画は1日で見られなくなり、その後に削除されます。自分の投稿は、投稿した端末から消せます。</p>
+<p>保存するのは、投稿の文、フライト、付けた動画です。いたずら防止のため、接続元と端末の印を、元に戻せない形に変えて保存します。動画は1日で見られなくなり、その後に削除されます。質問と答えの文は、消されるまで残ります。自分の投稿は、投稿した端末から直したり消したりできます。</p>
 <p>商品リンクにはアフィリエイト広告が含まれ、購入されると運営者に報酬が入ることがあります。投稿の削除依頼や問い合わせは、Instagramのメッセージで受け付けます。</p></details>
-<p class="dim">運営 <a href="https://www.instagram.com/hikishidarts/" style="color:inherit">@hikishidarts</a>　<a href="#admin" style="color:inherit">管理</a>　ver.1.1</p>
+<p class="dim">運営 <a href="https://www.instagram.com/hikishidarts/" style="color:inherit">@hikishidarts</a>　<a href="#admin" style="color:inherit">管理</a>　ver.1.2</p>
 </div>
 </main>
 
@@ -177,6 +180,7 @@ const demo={async board(){return JSON.parse(JSON.stringify(mem))},
  async post(a){const x={id:uid(),body:a.p_body,flight:a.p_flight,created_at:ago(0),video:a.p_video};a.p_parent?mem.find(q=>q.id===a.p_parent).replies.push({...x,nice:0}):mem.unshift({...x,replies:[]});put();return x.id},
  async nice({p_id}){for(const q of mem)for(const r of q.replies)if(r.id===p_id)r.nice++;put()},
  async remove({p_id}){mem=mem.filter(q=>q.id!==p_id);for(const q of mem)q.replies=q.replies.filter(r=>r.id!==p_id);put()},async report(){},
+ async edit(a){for(const q of mem)for(const x of[q,...q.replies])if(x.id===a.p_id)Object.assign(x,{body:a.p_body,flight:a.p_flight,edited:true});put()},
  async ads(){return ls.get('ads',{rakuten:'',items:[]})},
  async admin_board(){return{ok:true,posts:await demo.board()}},async admin_remove(a){await demo.remove(a);return{ok:true}},async admin_show(){return{ok:true}},
  async admin_ad_save(a){const d=await demo.ads(),x={id:a.p_id||uid(),words:a.p_words,label:a.p_label,url:a.p_url},i=d.items.findIndex(y=>y.id===a.p_id);i<0?d.items.unshift(x):d.items[i]=x;ls.set('ads',d);return{ok:true}},
@@ -201,8 +205,8 @@ async function call(fn,args={}){
  const t=await r.text(),d=t?JSON.parse(t):null;if(!r.ok)throw Error(d?.message||'');return d}
 const why=e=>({pass:'合言葉がちがいます。10回まちがえると1時間入れなくなります。',adurl:'リンクは https:// で始まるものを1つだけ入れてください。',adlabel:'表示する文を入れてください。',rate:'投稿が続いています。少し待ってください。',url:'URLは投稿できません。',empty:'内容を書いてください。',gone:'この投稿はもうありません。',full:'今は動画の置き場がいっぱいです。動画を外すと質問できます。',video:'動画を送れませんでした。もう一度お試しください。'})[e.message]||'送れませんでした。もう一度お試しください。';
 const when=t=>{const m=Math.max(0,(Date.now()-new Date(t))/6e4);return m<1?'たった今':m<60?(m|0)+'分前':m<1440?(m/60|0)+'時間前':(m/1440|0)+'日前'};
-const head=(x,t='')=>`<div class="m"><span class="f ${/^(AA|SA)$/.test(x.flight)?'S':x.flight==='A'?'A':''}">${esc(/^[A-Z]/.test(x.flight)?x.flight+'フラ':x.flight==='ひみつ'?'名無し':x.flight)}</span>${when(x.created_at)}${t}</div><p class="t">${esc(x.body)}</p>`;
-const mod=x=>pass!==null?`<button data-a="del" data-id="${esc(x.id)}">消す</button>${x.hidden?`<button data-a="show" data-id="${esc(x.id)}">戻す</button><span class="hid">通報で非表示</span>`:''}`:mine.includes(x.id)?`<button data-a="del" data-id="${esc(x.id)}">消す</button>`:`<button data-a="rep" data-id="${esc(x.id)}">通報</button>`;
+const head=(x,t='')=>`<div class="m"><span class="f ${/^(AA|SA)$/.test(x.flight)?'S':x.flight==='A'?'A':''}">${esc(/^[A-Z]/.test(x.flight)?x.flight+'フラ':x.flight==='ひみつ'?'名無し':x.flight)}</span>${when(x.created_at)}${x.edited?'・編集済み':''}${t}</div><p class="t">${esc(x.body)}</p>`;
+const mod=x=>(mine.includes(x.id)?`<button data-a="edit" data-id="${esc(x.id)}">直す</button>`:'')+(pass!==null?`<button data-a="del" data-id="${esc(x.id)}">消す</button>${x.hidden?`<button data-a="show" data-id="${esc(x.id)}">戻す</button><span class="hid">通報で非表示</span>`:''}`:mine.includes(x.id)?`<button data-a="del" data-id="${esc(x.id)}">消す</button>`:`<button data-a="rep" data-id="${esc(x.id)}">通報</button>`);
 let tm;const toast=s=>{$('toast').textContent=s;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,2400)};
 let qs=null,to=null,yes,vid=null;const open=new Set;
 let ads={rakuten:'',items:[]};
@@ -225,7 +229,12 @@ $('at').onclick=()=>{location.hash='form'};$('pv-x').onclick=()=>attach(null);
 addEventListener('message',e=>{const b=e.data?.blob;if(e.source!==$('fc').firstChild?.contentWindow||e.data?.type!=='dq-video'||!(b instanceof Blob)||!/^video\/(mp4|webm)/.test(b.type))return;
  location.hash='qa-top';tab();if(b.size>15e6)return toast('動画が大きすぎます。「1投の長さ」を短くしてください。');attach(b);$('ask').scrollIntoView({block:'center'});$('q-body').focus({preventScroll:true})});
 for(const i of['q-fl','r-fl']){$(i).innerHTML=FL.map(f=>`<option value="${f}">${f==='ひみつ'?'選ばない':/^[A-Z]/.test(f)?f+'フラ':f}</option>`).join('');$(i).value=ls.get('fl','ひみつ')}
-$('ask').onsubmit=e=>send(e,'q',null);$('ans').onsubmit=e=>send(e,'r',to);
+$('ask').onsubmit=e=>send(e,'q',null);/* 答えと編集は同じ小窓を使う */
+let ed=null;
+function sheet(id,edit){const x=qs.flatMap(q=>[q,...q.replies]).find(x=>x.id===id);ed=edit?id:null;to=id;$('re-q').textContent=edit?'投稿を直す':x.body;$('r-body').value=edit?x.body:'';$('r-body').maxLength=edit&&qs.some(q=>q.id===id)?300:500;
+ if(edit)$('r-fl').value=x.flight;$('ans').querySelector('.go').textContent=edit?'保存する':'答える';$('r-err').textContent='';$('re').showModal();$('r-body').focus()}
+$('ans').onsubmit=async e=>{if(!ed)return send(e,'r',to);e.preventDefault();const b=e.target.querySelector('.go'),v=$('r-body').value.trim();$('r-err').textContent='';
+ try{if(!v)throw Error('empty');if(/https?:|www\.|\.(com|net|jp|xyz)([^a-z]|$)/i.test(v))throw Error('url');b.disabled=true;await call('edit',{p_id:ed,p_key:me,p_body:v,p_flight:$('r-fl').value});$('r-body').value='';$('re').close();toast('直しました');await load()}catch(x){$('r-err').textContent=why(x)}b.disabled=false};
 $('re-x').onclick=()=>$('re').close();$('ok-n').onclick=()=>$('ok').close();$('ok-y').onclick=()=>{$('ok').close();yes()};
 const sure=(t,b,f)=>{$('ok-t').textContent=t;$('ok-y').textContent=b;yes=f;$('ok').showModal()};
 $('feed').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const{a,id}=b.dataset;
@@ -233,7 +242,7 @@ $('feed').onclick=async e=>{const b=e.target.closest('button');if(!b)return;cons
  if(a==='load')load();
  if(a==='ex'){const t=$('q-body');t.value=b.textContent;t.dispatchEvent(new Event('input',{bubbles:true}));$('ask').scrollIntoView({block:'center'});t.focus({preventScroll:true})}
  if(a==='more'){open.add(id);draw()}
- if(a==='ans'){to=id;$('re-q').textContent=qs.find(q=>q.id===id).body;$('re').showModal();$('r-body').focus()}
+ if(a==='ans')sheet(id);if(a==='edit')sheet(id,true);
  if(a==='nice'){niced.push(id);ls.set('nice',niced);run('nice',{p_id:id,p_key:me})}
  if(a==='del')sure('この投稿を消しますか？ 質問を消すと、答えも一緒に消えます。','消す',()=>pass===null?run('remove',{p_id:id,p_key:me},'消しました'):run('admin_remove',{p_id:id},'消しました'));
  if(a==='show')run('admin_show',{p_id:id},'もう一度表示しました');
