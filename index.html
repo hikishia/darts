@@ -76,7 +76,7 @@ select{min-height:44px;background:#26262c;border:0;border-radius:10px;padding:6p
 <form id="ask">
 <h2>質問を書く</h2>
 <textarea id="q-body" rows="3" maxlength="300" aria-label="質問" placeholder="例：グリップは強く握る？ 軽く持つ？"></textarea>
-<div id="pv" hidden><button type="button" class="vb" data-big aria-label="動画を大きく見る"><video playsinline muted loop autoplay></video><span>大きく見る</span></button><p class="dim" style="margin:0">誰でも見られます。動画は1日で消えます。顔や家の中が写っていないか確認してください。</p><button type="button" id="pv-x">動画を外す</button></div>
+<div id="pv" hidden><button type="button" class="vb" data-big aria-label="動画を大きく見る"><video playsinline muted loop autoplay></video><span>大きく見る</span></button><p class="dim" style="margin:0">誰でも見られます。質問から7日で消えます。顔や家の中が写っていないか確認してください。</p><button type="button" id="pv-x">動画を外す</button></div>
 <div class="r"><label>あなたのフライト<select id="q-fl"></select></label><button class="go">質問する</button></div>
 <p class="err" id="q-err" role="alert"></p>
 </form>
@@ -84,13 +84,13 @@ select{min-height:44px;background:#26262c;border:0;border-radius:10px;padding:6p
 <div id="am" class="r" hidden><b>管理モード中</b><a href="#admin" class="at" style="margin-left:auto;padding:10px 14px;color:inherit;text-decoration:none">広告の設定</a><button type="button" class="at" id="am-x">終わる</button></div>
 </div></div>
 <div class="w">
-<h2 id="fh">みんなの質問<small>答えられるものがあれば、ぜひ</small></h2>
+<h2 id="fh">みんなの質問<small>投稿から7日で消えます</small></h2>
 <ul id="feed"></ul>
 <details class="dim" id="rule"><summary>ルールとプライバシー</summary>
 <p>匿名で使えます。フライトは自己申告です。個人情報、悪口、宣伝、他人が写った動画の無断投稿は禁止です。運営者が合わないと判断した投稿は削除します。3人から通報された投稿は自動で隠れます。</p>
-<p>保存するのは、投稿の文、フライト、付けた動画です。いたずら防止のため、接続元と端末の印を、元に戻せない形に変えて保存します。動画は1日で見られなくなり、その後に削除されます。質問と答えの文は、消されるまで残ります。自分の投稿は、投稿した端末から直したり消したりできます。</p>
+<p>保存するのは、投稿の文、フライト、付けた動画です。いたずら防止のため、接続元と端末の印を、元に戻せない形に変えて保存します。質問、答え、動画は、質問から7日で自動的に消えます。アクセス数を数えるため、端末の印も同じ形で90日間保存します。自分の投稿は、投稿した端末から直したり消したりできます。</p>
 <p>商品リンクにはアフィリエイト広告が含まれ、購入されると運営者に報酬が入ることがあります。投稿の削除依頼や問い合わせは、Instagramのメッセージで受け付けます。</p></details>
-<p class="dim">運営 <a href="https://www.instagram.com/hikishidarts/" style="color:inherit">@hikishidarts</a>　<a href="#admin" style="color:inherit">管理</a>　ver.1.3</p>
+<p class="dim">運営 <a href="https://www.instagram.com/hikishidarts/" style="color:inherit">@hikishidarts</a>　<a href="#admin" style="color:inherit">管理</a>　ver.1.4</p>
 </div>
 </main>
 
@@ -110,12 +110,15 @@ dialog::backdrop{background:#000b}
 #admin{padding-block:24px calc(var(--bar) + 40px)}#admin h2{font-size:22px;margin:28px 0 6px}#admin h2:first-child{margin-top:0}
 #admin form{display:grid;gap:12px;background:var(--card);border-radius:16px;padding:14px;margin-top:10px}
 #admin label{display:grid;gap:4px;font-weight:700;font-size:15px}#admin input{width:100%;min-height:46px;font:inherit;font-size:16px;font-weight:400;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+#sn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}#sn div{background:var(--card);border-radius:12px;padding:10px 12px;display:grid}#sn b{font-size:24px;line-height:1.3}
+#sd{list-style:none;margin:8px 0;padding:0}#sd li{display:grid;grid-template-columns:44px minmax(0,1fr) 52px;gap:8px;align-items:center;font-size:14px;line-height:1.9}#sd i{height:12px;background:var(--card);border-radius:3px}#sd u{display:block;height:100%;background:var(--red);border-radius:3px}#sd b{text-align:right}
 #al{list-style:none;margin:12px 0 0;padding:0}#al li{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
 .hid{color:var(--red);font-weight:700}#rule{margin-top:20px}#rule summary{min-height:44px;cursor:pointer}
 </style>
 <main id="admin" class="w" hidden>
 <form id="lg"><h2>管理画面</h2><p class="dim" id="lg-d" style="margin:0" hidden>お試し版は、何も入れずに「入る」を押せば試せます。</p><label>合言葉<input id="pw" type="password" autocomplete="current-password"></label><p class="err" id="lg-err" role="alert"></p><button class="go">入る</button></form>
 <div id="ap" hidden>
+<h2 style="margin-top:0">アクセス数</h2><div id="sn"></div><p class="dim" id="sx"></p><ol id="sd"></ol><p class="dim">人数は端末ごとに数えています。この端末など、管理画面に入ったことのある端末は数えません。</p>
 <h2>投稿を消す</h2><p class="dim">管理モード中は、質問の画面ですべての投稿に「消す」が出ます。通報で隠れた投稿も見えて、「戻す」を押せます。</p><a href="#qa-top" class="at" style="display:inline-block;padding:10px 16px;color:inherit;text-decoration:none">質問の画面へ</a>
 <h2>広告を追加</h2><form id="af">
 <label>表示する文<input id="ad-l" maxlength="60" placeholder="例：静かなダーツボードを見る"></label>
@@ -182,6 +185,8 @@ const demo={async board(){return JSON.parse(JSON.stringify(mem))},
  async remove({p_id}){mem=mem.filter(q=>q.id!==p_id);for(const q of mem)q.replies=q.replies.filter(r=>r.id!==p_id);put()},async report(){},
  async edit(a){for(const q of mem)for(const x of[q,...q.replies])if(x.id===a.p_id)Object.assign(x,{body:a.p_body,flight:a.p_flight,edited:true});put()},
  async ads(){return ls.get('ads',{rakuten:'',items:[]})},
+ async visit(){},async trash(){return[]},
+ async admin_stats(){const d=[...Array(14)].map((_,i)=>({day:new Date(Date.now()-i*864e5).toLocaleDateString('sv'),people:0,views:0}));return{ok:true,days:d,sum:[1,7,30].map(span=>({span,people:0,views:0,forms:0,ads:0}))}},
  async admin_board(){return{ok:true,posts:await demo.board()}},async admin_remove(a){await demo.remove(a);return{ok:true}},async admin_show(){return{ok:true}},
  async admin_ad_save(a){const d=await demo.ads(),x={id:a.p_id||uid(),words:a.p_words,label:a.p_label,url:a.p_url},i=d.items.findIndex(y=>y.id===a.p_id);i<0?d.items.unshift(x):d.items[i]=x;ls.set('ads',d);return{ok:true}},
  async admin_ad_remove({p_id}){const d=await demo.ads();d.items=d.items.filter(x=>x.id!==p_id);ls.set('ads',d);return{ok:true}},
@@ -217,7 +222,7 @@ const shop=(q,i)=>{const hit=ads.items.filter(a=>a.words.split(/[、,，\s]+/).s
  else if(any.length&&i%4===1)({url:u,label:l}=any[(i>>2)%any.length]);
  return/^https:\/\//.test(u||'')?`<a class="ad" target="_blank" rel="sponsored noopener" href="${esc(u)}"><small>広告</small>${esc(l)}</a>`:''};
 function draw(){$('feed').innerHTML=qs.map((q,i)=>{const rs=[...q.replies].sort((a,b)=>b.nice-a.nice||new Date(a.created_at)-new Date(b.created_at)),n=open.has(q.id)?rs.length:2;
- return`<li>${head(q,rs.length?`<span class="st">答え ${rs.length}件</span>`:'<span class="st no">答え募集中</span>')}${q.video&&src(q.video)?`<button class="vb" data-big aria-label="動画を大きく見る"><video src="${esc(src(q.video))}#t=0.1" playsinline muted loop preload="metadata"></video><span>大きく見る</span></button>`:q.expired?'<p class="dim" style="margin:6px 0">動画は1日たったので消えました</p>':''}${rs.slice(0,n).map(r=>`<div class="p"><div class="al">答え</div>${head(r)}<div class="b"><button data-a="nice" data-id="${esc(r.id)}" ${niced.includes(r.id)||mine.includes(r.id)?'disabled':''}>ナイス ${+r.nice}</button>${mod(r)}</div></div>`).join('')}<div class="b"><button class="an" data-a="ans" data-id="${esc(q.id)}">この質問に答える</button>${rs.length>n?`<button data-a="more" data-id="${esc(q.id)}">答えをあと${rs.length-n}件見る</button>`:''}${mod(q)}</div>${shop(q,i)}</li>`}).join('')||`<li>まだ質問がありません。最初の1つを聞いてみませんか？<div class="dim">押すと上の欄に入ります。書き換えて使ってください。</div><div id="ex">${['家で静かに投げる方法はある？','最初のマイダーツは何を選べばいい？','一人でダーツバーに行っても大丈夫？'].map(t=>`<button data-a="ex">${t}</button>`).join('')}</div></li>`}
+ return`<li>${head(q,rs.length?`<span class="st">答え ${rs.length}件</span>`:'<span class="st no">答え募集中</span>')}${q.video&&src(q.video)?`<button class="vb" data-big aria-label="動画を大きく見る"><video src="${esc(src(q.video))}#t=0.1" playsinline muted loop preload="metadata"></video><span>大きく見る</span></button>`:''}${rs.slice(0,n).map(r=>`<div class="p"><div class="al">答え</div>${head(r)}<div class="b"><button data-a="nice" data-id="${esc(r.id)}" ${niced.includes(r.id)||mine.includes(r.id)?'disabled':''}>ナイス ${+r.nice}</button>${mod(r)}</div></div>`).join('')}<div class="b"><button class="an" data-a="ans" data-id="${esc(q.id)}">この質問に答える</button>${rs.length>n?`<button data-a="more" data-id="${esc(q.id)}">答えをあと${rs.length-n}件見る</button>`:''}${mod(q)}</div>${shop(q,i)}</li>`}).join('')||`<li>まだ質問がありません。最初の1つを聞いてみませんか？<div class="dim">押すと上の欄に入ります。書き換えて使ってください。</div><div id="ex">${['家で静かに投げる方法はある？','最初のマイダーツは何を選べばいい？','一人でダーツバーに行っても大丈夫？'].map(t=>`<button data-a="ex">${t}</button>`).join('')}</div></li>`}
 async function load(){$('am').hidden=pass===null;try{const[b,a]=await Promise.all([pass===null?call('board'):adm('board').then(r=>r.posts),call('ads').catch(()=>ads)]);qs=b||[];ads=a||ads;draw()}catch(x){if(x.message==='pass'){toast('管理モードが終わりました');return load()}if(!qs)$('feed').innerHTML='<li>読み込めませんでした。<button data-a="load" class="an">もう一度</button></li>'}}
 async function send(e,p,parent){e.preventDefault();const t=$(p+'-body'),b=e.target.querySelector('.go:last-of-type'),er=$(p+'-err'),v=t.value.trim();er.textContent='';
  try{if(!v)throw Error('empty');if(/https?:|www\.|\.(com|net|jp|xyz)([^a-z]|$)/i.test(v))throw Error('url');
@@ -247,13 +252,20 @@ $('feed').onclick=async e=>{const b=e.target.closest('button');if(!b)return;cons
  if(a==='del')sure('この投稿を消しますか？ 質問を消すと、答えも一緒に消えます。','消す',()=>pass===null?run('remove',{p_id:id,p_key:me},'消しました'):run('admin_remove',{p_id:id},'消しました'));
  if(a==='show')run('admin_show',{p_id:id},'もう一度表示しました');
  if(a==='rep')sure('この投稿を通報しますか？ 3人が通報すると自動で隠れます。','通報する',()=>run('report',{p_id:id},LIVE?'通報しました':'お試し版では送信されません'))};
+/* アクセス数：管理画面に入ったことのある端末（自分）は数えない */
+const count=k=>{if(LIVE&&pass===null&&!ls.get('owner',false))call('visit',{p_key:me,p_kind:k}).catch(()=>{})};
+async function stats(){try{const r=await adm('stats'),m=Math.max(1,...r.days.map(d=>d.people)),[a,b,c]=r.sum;
+ $('sn').innerHTML=[['今日',a],['7日間',b],['30日間',c]].map(([l,x])=>`<div><span class="dim">${l}</span><b>${+x.people}人</b><span class="dim">${+x.views}回表示</span></div>`).join('');
+ $('sx').textContent=`30日間で、フォームチェックが開かれた回数 ${+c.forms}回、広告が押された回数 ${+c.ads}回`;
+ $('sd').innerHTML=r.days.map(d=>{const[,mo,da]=d.day.split('-');return`<li><span>${+mo}/${+da}</span><i><u style="width:${d.people/m*100}%"></u></i><b>${+d.people}人</b></li>`}).join('')}catch(x){$('sx').textContent='アクセス数を読み込めませんでした。'}}
 /* 管理画面 */
 let edit=null;
 function fill(x){edit=x?.id||null;$('ad-l').value=x?.label||'';$('ad-u').value=x?.url||'';$('ad-w').value=x?.words||'';$('ad-x').hidden=!x;$('ad-go').textContent=x?'直す':'追加する';$('ad-err').textContent=''}
 async function panel(){$('lg').hidden=pass!==null;$('ap').hidden=pass===null;if(pass===null)return;
+ stats();
  try{ads=await call('ads')||ads}catch{}
  $('rk').value=ads.rakuten;$('al').innerHTML=ads.items.map(x=>`<li><b>${esc(x.label)}</b><div class="dim">${x.words?'言葉：'+esc(x.words):'ときどき出る'}<br>${esc(x.url)}</div><div class="b"><button data-e="${esc(x.id)}">直す</button><button data-d="${esc(x.id)}">消す</button></div></li>`).join('')||'<li class="dim">追加した広告はまだありません。</li>'}
-$('lg').onsubmit=async e=>{e.preventDefault();$('lg-err').textContent='';const b=e.target.querySelector('.go');b.disabled=true;keep($('pw').value);try{await adm('board');$('pw').value='';toast('管理モードにしました')}catch(x){keep(null);$('lg-err').textContent=why(x)}b.disabled=false;panel()};
+$('lg').onsubmit=async e=>{e.preventDefault();$('lg-err').textContent='';const b=e.target.querySelector('.go');b.disabled=true;keep($('pw').value);try{await adm('board');$('pw').value='';ls.set('owner',true);toast('管理モードにしました')}catch(x){keep(null);$('lg-err').textContent=why(x)}b.disabled=false;panel()};
 $('af').onsubmit=async e=>{e.preventDefault();const l=$('ad-l').value.trim(),u=$('ad-u').value.trim(),b=$('ad-go');$('ad-err').textContent='';b.disabled=true;
  try{if(!l)throw Error('adlabel');if(!/^https:\/\/[^\s"<>]+$/.test(u))throw Error('adurl');await adm('ad_save',{p_id:edit,p_words:$('ad-w').value.trim(),p_label:l,p_url:u});toast(edit?'直しました':'広告を追加しました');fill();await panel()}catch(x){$('ad-err').textContent=why(x);if(x.message==='pass')panel()}b.disabled=false};
 $('ad-x').onclick=()=>fill();
@@ -273,10 +285,11 @@ $('b-z').onclick=()=>z(!$('bs').classList.contains('z'));$('b-x').onclick=()=>$(
 $('big').onclose=()=>{v.pause();v.removeAttribute('src');v.load()}}
 /* タブ */
 function tab(){const f=location.hash==='#form',ad=location.hash==='#admin';$('qa').hidden=f||ad;$('admin').hidden=!ad;$('fc').hidden=!f;$('n1').toggleAttribute('aria-current',!f&&!ad);$('n2').toggleAttribute('aria-current',f);
- if(f&&!$('fc').firstChild){const i=document.createElement('iframe');i.src='form.html';i.title='フォームチェッカー';i.allow='web-share; fullscreen; autoplay';$('fc').append(i)}
+ if(f&&!$('fc').firstChild){count('form');const i=document.createElement('iframe');i.src='form.html';i.title='フォームチェッカー';i.allow='web-share; fullscreen; autoplay';$('fc').append(i)}
  if(ad)panel();else if(!f)load()}
 addEventListener('hashchange',tab);
-$('demo').hidden=$('lg-d').hidden=LIVE;tab();tidy();
+$('demo').hidden=$('lg-d').hidden=LIVE;tab();tidy();count('view');
+$('feed').addEventListener('click',e=>{if(e.target.closest('a.ad'))count('ad')});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
