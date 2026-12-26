@@ -92,14 +92,14 @@ select{min-height:44px;background:#26262c;border:0;border-radius:10px;padding:6p
 <p>匿名で使えます。フライトは自己申告です。個人情報、悪口、宣伝、他人が写った画像や動画の無断投稿、他人の作品の転載は禁止です。運営者が合わないと判断した投稿は削除します。3人から通報された投稿は自動で隠れます。</p>
 <p>保存するのは、投稿の文、フライト、付けた画像や動画です。写真の撮影場所などの情報は、送る前に消します。いたずら防止のため、接続元と端末の印を、元に戻せない形に変えて保存します。質問、答え、画像、動画は、質問から7日で自動的に消えます。アクセス数を数えるため、端末の印も同じ形で90日間保存します。自分の投稿は、投稿した端末から直したり消したりできます。</p>
 <p>商品リンクにはアフィリエイト広告が含まれ、購入されると運営者に報酬が入ることがあります。投稿の削除依頼や問い合わせは、Instagramのメッセージで受け付けます。</p></details>
-<p class="dim">運営 <a href="https://www.instagram.com/hikishidarts/" style="color:inherit">@hikishidarts</a>　<a href="#admin" style="color:inherit">管理</a>　ver.1.5</p>
+<p class="dim">運営 <a href="https://www.instagram.com/hikishidarts/" style="color:inherit">@hikishidarts</a>　ver.1.6</p>
 </div>
 </main>
 
 <style>
 #fc{position:fixed;inset:0 0 var(--bar) 0}
 #fc iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
-nav{position:fixed;z-index:2;inset:auto 0 0 0;height:var(--bar);background:#000;display:grid;grid-template-columns:1fr 1fr}
+nav{touch-action:manipulation;position:fixed;z-index:2;inset:auto 0 0 0;height:var(--bar);background:#000;display:grid;grid-template-columns:1fr 1fr}
 nav a{display:grid;place-items:center;color:var(--dim);text-decoration:none;font-weight:700;border-top:3px solid transparent}
 nav a[aria-current]{color:var(--ink);border-color:var(--red)}
 dialog{width:min(600px,100%);max-width:100%;margin:auto auto 0;border:0;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink);padding:18px 16px 24px}
@@ -146,7 +146,7 @@ dialog::backdrop{background:#000b}
 <script>
 /* ===== 公開するときに書き換えるのはここだけ =====
    url / key : Supabase の Project URL と公開用キー（anon / publishable）。secret や service_role は入れない。
-   広告と楽天アフィリエイトIDは、ページ下の「管理」から設定する。 */
+   広告と楽天アフィリエイトIDは、管理画面から設定する。 */
 const CONFIG={url:'https://ojanyepdqzvoayvcfcrg.supabase.co',key:'sb_publishable_cLGdS7bixA0lbBw4WbYFEg_1otpArzq'};
 /* 楽天IDを入れたときに、質問の言葉に合わせて自動で出す商品。[質問に含まれる言葉, 表示する文, 楽天での検索語] */
 const GOODS=[
@@ -300,6 +300,9 @@ function tab(){const f=location.hash==='#form',ad=location.hash==='#admin';$('qa
  if(f&&!$('fc').firstChild){count('form');const i=document.createElement('iframe');i.src='form.html';i.title='フォームチェッカー';i.allow='web-share; fullscreen; autoplay';$('fc').append(i)}
  if(ad)panel();else if(!f)load()}
 addEventListener('hashchange',tab);
+let taps=[];
+document.addEventListener('click',e=>{if(e.clientX<innerWidth-72||e.clientY<innerHeight-72||!e.clientX){taps=[];return}
+ const n=Date.now();taps=[...taps.filter(t=>n-t<1500),n];if(taps.length>=3){taps=[];e.preventDefault();e.stopPropagation();location.hash='admin'}},true);
 $('demo').hidden=$('lg-d').hidden=LIVE;tab();tidy();count('view');
 $('feed').addEventListener('click',e=>{if(e.target.closest('a.ad'))count('ad')});
 }
