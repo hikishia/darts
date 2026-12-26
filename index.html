@@ -2,1396 +2,261 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ダーツ・フォーム チェッカー（3投くらべ）</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIKISHI DARTS</title>
+<meta name="description" content="ダーツの疑問を匿名で気軽に聞ける掲示板と、3投の動画をくらべる無料フォームチェッカー。">
+<meta property="og:title" content="HIKISHI DARTS">
+<meta property="og:description" content="ダーツの疑問、書くだけでOK。無料フォームチェッカーつき。">
+<meta name="claude:search" content="ダーツの疑問を書くだけで質問できる掲示板と、3投の動画を並べて比べるフォームチェッカーを、下のタブで切り替えて使うページ。質問に比較動画も付けられる。黒地に大きなダーツボードと3本の矢、赤いボタン。匿名の相談掲示板、ダーツ練習ツール。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&display=swap">
 <style>
-  :root{
-    color-scheme: dark;
-    --bg:#14171A; --surface:#1E2227; --surface2:#242830; --border:#2C3137;
-    --text:#ECEFF2; --text-dim:#9AA3AC; --text-faint:#6B7480; --accent:#3FCF8E;
-    --font-ui: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif;
-    --font-mono: ui-monospace, "SF Mono", "Roboto Mono", Consolas, monospace;
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-  html,body{margin:0;padding:0;}
-  body{background:var(--bg);color:var(--text);font-family:var(--font-ui);-webkit-font-smoothing:antialiased;min-height:100vh;padding-bottom:32px;}
-  .app{max-width:480px;margin:0 auto;padding:10px 12px 0;}
-  [hidden]{display:none !important;}
-
-  .topbar{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 8px;}
-  .brand{display:flex;align-items:center;gap:8px;}
-  .brand h1{font-size:16px;margin:0;}
-  .ver{font-size:10px;color:var(--text-faint);font-family:var(--font-mono);background:var(--surface2);border:1px solid var(--border);border-radius:5px;padding:2px 6px;}
-  .guide{font-size:11.5px;color:var(--text-dim);margin:0 2px 8px;line-height:1.6;}
-
-  .toggles{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:8px;}
-  .switch{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;color:var(--text-dim);font-size:12.5px;font-family:var(--font-ui);cursor:pointer;}
-  .switch .sw-label{flex:1;text-align:left;}
-  .switch .sw-track{position:relative;width:34px;height:20px;border-radius:10px;background:#3a4047;transition:background .15s;flex:none;}
-  .switch .sw-knob{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#cfd4da;transition:left .15s;}
-  .switch .sw-state{font-family:var(--font-mono);font-size:10.5px;min-width:24px;text-align:right;}
-  .switch.on{border-color:var(--accent);color:var(--text);}
-  .switch.on .sw-track{background:var(--accent);}
-  .switch.on .sw-knob{left:16px;background:#ffffff;}
-  .switch.on .sw-state{color:var(--accent);}
-  button{transition:transform .08s, background .12s, border-color .12s;}
-  button:active{transform:scale(0.95);}
-  .flash{border-color:var(--accent) !important;background:#1f3a2d !important;color:#ffffff !important;}
-  .seg{display:flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:8px;}
-  .seg button{flex:1;background:var(--surface);color:var(--text-dim);border:none;padding:9px 4px;font-size:13px;font-family:var(--font-ui);cursor:pointer;}
-  .seg button + button{border-left:1px solid var(--border);}
-  .seg button.active{background:var(--surface2);color:var(--text);font-weight:700;}
-
-  .stage{background:#0d0f11;border-radius:10px;overflow:hidden;}
-  .stage canvas{display:block;width:100%;touch-action:manipulation;cursor:pointer;}
-  .stage canvas.drawing{touch-action:none;cursor:crosshair;}
-
-  .status{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--text-dim);min-height:20px;line-height:1.5;}
-  .status .bar{flex:none;width:70px;height:5px;background:var(--surface2);border-radius:3px;overflow:hidden;}
-  .status .bar div{height:100%;width:0;background:var(--accent);transition:width .2s;}
-  .status button{flex:none;background:none;border:none;color:var(--text-faint);text-decoration:underline;font-size:11.5px;font-family:var(--font-ui);cursor:pointer;padding:0;}
-
-  .adjust{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px;margin-top:8px;}
-  .adjust .lbl{font-size:12.5px;font-weight:700;margin:0 0 6px 2px;display:flex;align-items:center;gap:6px;}
-  .adjust .lbl .dot{width:9px;height:9px;border-radius:50%;}
-  .adjust .lbl .t{font-family:var(--font-mono);font-weight:400;color:var(--text-faint);font-size:11px;margin-left:auto;}
-  .adjust .btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
-  .adjust .btns button{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:7px 0 6px;font-family:var(--font-ui);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;}
-  .adjust .btns button b{font-size:15px;letter-spacing:-2px;}
-  .adjust .btns button small{font-size:10.5px;color:var(--text-dim);}
-  .adjust .btns button:active{background:#2f3540;}
-
-  .play-row{display:flex;align-items:center;gap:10px;margin-top:10px;}
-  .play-row input{flex:1;accent-color:var(--accent);}
-  .play-row .mono{font-family:var(--font-mono);font-size:12px;color:var(--text-dim);min-width:52px;text-align:right;}
-  .round-btn{width:42px;height:42px;border-radius:50%;border:none;background:var(--accent);color:#0b1410;font-size:15px;font-weight:800;cursor:pointer;flex:none;}
-  .opt-row{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--text-dim);flex-wrap:wrap;}
-  .chip{background:var(--surface2);border:1px solid var(--border);color:var(--text-dim);border-radius:999px;padding:6px 11px;font-size:12px;font-family:var(--font-ui);cursor:pointer;}
-  .chip.active{color:var(--text);border-color:#5a636e;background:#2b313a;}
-  .opt-row .len{display:flex;align-items:center;gap:6px;flex:1;min-width:150px;margin-left:6px;}
-  .opt-row .len input{flex:1;accent-color:var(--accent);}
-  .opt-row .len span{font-family:var(--font-mono);min-width:40px;text-align:right;white-space:nowrap;}
-  .opt-row > span{white-space:nowrap;}
-
-  .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;}
-  .tools button{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:11px 4px;font-size:13px;font-family:var(--font-ui);cursor:pointer;}
-  .tools button.on{border-color:var(--accent);color:var(--accent);}
-  .tools button.main{background:var(--accent);color:#0b1410;border-color:var(--accent);font-weight:700;}
-
-  .panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px;margin-top:8px;}
-  .panel p{font-size:12px;color:var(--text-dim);line-height:1.6;margin:0 0 8px;}
-  .panel .row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-dim);margin-top:6px;flex-wrap:wrap;}
-  .panel .row input[type=range]{flex:1;accent-color:var(--accent);}
-  .primary-btn{background:var(--accent);color:#0b1410;border:none;border-radius:9px;padding:11px 16px;font-size:13.5px;font-weight:700;font-family:var(--font-ui);cursor:pointer;}
-  .primary-btn:disabled{opacity:0.35;cursor:default;}
-  .ghost-btn{background:transparent;border:1px solid var(--border);color:var(--text-dim);border-radius:9px;padding:10px 14px;font-size:12.5px;font-family:var(--font-ui);cursor:pointer;text-decoration:none;text-align:center;display:inline-block;}
-  .row2{display:flex;gap:8px;margin-top:8px;}
-  .row2 > *{flex:1;}
-  .progress{height:5px;background:var(--surface2);border-radius:3px;overflow:hidden;margin-top:8px;}
-  .progress div{height:100%;width:0;background:var(--accent);transition:width .2s;}
-  .export-wrap{display:flex;gap:10px;align-items:flex-start;}
-  .export-wrap canvas, .export-wrap video{width:120px;flex:none;border-radius:8px;background:#0d0f11;display:block;}
-  .export-wrap .side{flex:1;min-width:0;}
-  .note{font-size:11px;color:var(--text-faint);line-height:1.6;margin:8px 2px 0;}
-
-  .disabled{opacity:0.35;pointer-events:none;}
-
-  #videoPool{position:fixed;right:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:0.01;pointer-events:none;}
-  #videoPool video{width:200px;height:auto;display:block;}
-  #videoPool video.ana{width:480px;}
+:root{color-scheme:dark;--bg:#0b0b0d;--card:#18181c;--line:#303037;--ink:#f4f1ea;--dim:#aaa8a3;--red:#ff4b3e;--bar:64px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;overflow-x:clip}
+button,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;background:none;padding:8px 12px}
+.go{background:var(--red);color:#1c0503;font-weight:800;border-radius:10px;padding-inline:24px}
+.go:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+textarea{display:block;width:100%;resize:none;border:0;background:none;font-size:17px;line-height:1.6;outline:0}
+select{min-height:44px;background:#26262c;border:0;border-radius:10px;padding:6px 10px;font-size:16px}
+.dim{color:var(--dim);font-size:14px}.err{color:var(--red);font-weight:700;margin:6px 0 0}.err:empty{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="app">
-  <header class="topbar">
-    <div class="brand">
-      <svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true">
-        <circle cx="24" cy="24" r="20" fill="none" stroke="#2C3137" stroke-width="2"/>
-        <circle cx="24" cy="24" r="13" fill="none" stroke="#3a4047" stroke-width="2"/>
-        <circle cx="24" cy="24" r="6" fill="none" stroke="#3FCF8E" stroke-width="2"/>
-        <circle cx="24" cy="24" r="2" fill="#F2B134"/>
-      </svg>
-      <h1>フォーム チェッカー</h1>
-    </div>
-    <span class="ver">ver.3.32</span>
-  </header>
-  <p class="guide">① 3投続けて投げた動画を選ぶ　② ずれている投をタップしてずらす　③ 書き出す</p>
-
-  <div class="seg" id="viewSeg">
-    <button data-v="side" class="active">並べる</button>
-    <button data-v="overlay">重ねる</button>
-  </div>
-  <div class="toggles" id="toggles">
-    <button class="switch" id="gridBtn" role="switch" aria-checked="false"><span class="sw-label">グリッド</span><span class="sw-track"><span class="sw-knob"></span></span><span class="sw-state">OFF</span></button>
-  </div>
-  <div class="stage"><canvas id="mainCanvas" aria-label="3投の動画"></canvas></div>
-
-  <div class="status" id="status" hidden>
-    <div class="bar" id="autoBarWrap"><div id="autoBar"></div></div>
-    <span id="statusMsg"></span>
-    <button id="autoSkip">スキップ</button>
-  </div>
-
-  <div class="adjust" id="adjust">
-    <div class="lbl"><span class="dot" id="selDot"></span><span id="selName">1投目</span>をずらす<span class="t" id="selTime"></span></div>
-    <div class="btns">
-      <button data-d="-0.5" aria-label="大きく戻す"><b>◀◀</b><small>大きく戻す</small></button>
-      <button data-d="-0.0334" aria-label="少し戻す"><b>◀</b><small>少し戻す</small></button>
-      <button data-d="0.0334" aria-label="少し進める"><b>▶</b><small>少し進める</small></button>
-      <button data-d="0.5" aria-label="大きく進める"><b>▶▶</b><small>大きく進める</small></button>
-    </div>
-  </div>
-
-  <div class="play-row" id="playRow">
-    <button class="round-btn" id="playBtn" aria-label="再生・一時停止">▶</button>
-    <input type="range" id="posScrub" min="0" max="1000" step="1" value="0" aria-label="再生位置">
-    <span class="mono" id="posTime">0.00秒</span>
-  </div>
-  <div class="opt-row" id="optRow">
-    <span>速度</span>
-    <button class="chip" data-r="1">1倍</button>
-    <button class="chip active" data-r="0.5">0.5倍</button>
-    <button class="chip" data-r="0.25">0.25倍</button>
-  </div>
-  <div class="opt-row" id="lenRow">
-    <span>1投の長さ</span>
-    <span class="len"><input type="range" id="clipLen" min="0.6" max="3" step="0.1" value="1.5" aria-label="1投の長さ"><span id="clipLenVal">1.5秒</span></span>
-  </div>
-
-  <div class="tools">
-    <button class="main" id="pickBtn">動画を選ぶ</button>
-    <button id="mosaicBtn">モザイク</button>
-    <button id="exportBtn">書き出す</button>
-  </div>
-  <input type="file" accept="video/*" id="fileInput" hidden>
-
-  <div class="panel" id="mosaicPanel" hidden>
-    <p>顔など写したくない部分を、上の動画の上で指でなぞって囲んでください。3投すべての同じ位置にかかります。</p>
-    <div class="row"><span>強さ</span><input type="range" id="mosaicStr" min="6" max="30" step="1" value="14"></div>
-    <div class="row" id="mosaicList"></div>
-    <div class="row2"><button class="ghost-btn" id="mosaicClear">すべて消す</button><button class="primary-btn" id="mosaicDone">完了</button></div>
-  </div>
-
-  <div class="panel" id="exportPanel" hidden>
-    <div class="seg" id="layoutSeg">
-      <button data-l="side" class="active">並べる</button>
-      <button data-l="overlay">重ねる</button>
-      <button data-l="both">両方</button>
-    </div>
-    <div class="export-wrap">
-      <canvas id="exportCanvas" width="720" height="1280"></canvas>
-      <div class="side">
-        <p>縦長（リール向け）で書き出します。今の速度で1回分を再生しながら録画します。</p>
-        <button class="primary-btn" id="exportStart" style="width:100%">書き出し開始</button>
-        <div class="progress"><div id="exportBar"></div></div>
-        <p id="exportStatus" style="margin-top:6px"></p>
-      </div>
-    </div>
-    <div id="exportResult" hidden>
-      <div class="export-wrap" style="margin-top:10px">
-        <video id="exportVideo" controls playsinline muted loop></video>
-        <div class="side">
-          <button class="primary-btn" id="shareBtn" style="width:100%">保存・共有</button>
-          <a class="ghost-btn" id="dlLink" download style="width:100%;margin-top:8px">ダウンロード</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <p class="note">🔒 動画はこの端末の中だけで処理され、どこにも送信されません。撮影はスマホを固定して、横から上半身が入るようにすると比べやすくなります。</p>
-  <p class="note" style="text-align:center;margin-top:14px">フォーム チェッカー <span class="mono">ver.3.32</span>・2026/11/23 更新</p>
-  <div id="videoPool" aria-hidden="true"></div>
+<style>
+#qa{padding-bottom:calc(var(--bar) + 30px)}
+.hero{position:relative;height:clamp(290px,44vh,400px);overflow:hidden;background:#000}
+.hero svg{position:absolute;width:560px;height:560px;left:50%;top:-190px;margin-left:-180px}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0,#0b0b0dcc 24%,transparent 62%),linear-gradient(90deg,#0b0b0dcc,transparent 45%)}
+.hero h1{position:absolute;z-index:1;left:max(16px,calc(50% - 324px));bottom:10px;margin:0;font:italic 800 clamp(62px,19vw,104px)/.82 "Barlow Condensed","Arial Narrow",Impact,sans-serif;letter-spacing:-.01em}
+.w{width:min(680px,100%);margin:0 auto;padding-inline:16px}
+#ask{background:var(--card);border-radius:16px;padding:14px;margin-top:14px}
+.r{display:flex;align-items:center;gap:10px;margin-top:8px}.r .go{margin-left:auto}
+#feed{list-style:none;margin:26px 0 0;padding:0}
+#feed>li{padding:18px 0;border-top:1px solid var(--line)}
+.m{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--dim)}
+.f{font-weight:800;font-size:13px;line-height:1;padding:4px 7px;border-radius:5px;background:#2a2a31;color:var(--ink)}
+.f.A{background:var(--red);color:#1c0503}.f.S{background:var(--ink);color:#111}
+.t{margin:6px 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+#feed>li>.t{font-size:19px;font-weight:700;line-height:1.5}
+.p{background:var(--card);border-radius:12px;padding:12px 14px 4px;margin-top:8px}
+.ad{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px;font-size:15px;color:var(--ink);text-underline-offset:4px}.ad small{font-size:13px;color:var(--dim)}
+.vb{position:relative;display:block;width:100%;padding:0;margin-top:8px;border-radius:12px;overflow:hidden;background:#000}
+.vb video{display:block;width:100%;max-height:420px;object-fit:contain;pointer-events:none}
+.vb span{position:absolute;right:8px;top:8px;background:var(--red);color:#1c0503;font-weight:800;font-size:14px;line-height:1;padding:9px 12px;border-radius:8px}
+#big{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;background:#000;overflow:hidden}
+#big[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#bs{overflow:auto hidden;display:flex}#bs video{display:block;margin:auto;width:100%;height:100%;object-fit:contain}
+#bs.z video{width:auto;max-width:none;flex:none}
+#bb{display:flex;gap:8px;padding:10px 12px 14px}#bb button{flex:1;background:#26262c;border-radius:10px;font-weight:700}#bb .go{background:var(--red)}
+#pv{display:grid;gap:4px;margin-top:8px}#pv button{justify-self:start;padding-left:0;text-decoration:underline}
+.r button{white-space:nowrap}.at{font-weight:700;background:#26262c;border-radius:10px;font-size:15px}
+.b{display:flex;gap:4px;align-items:center}.b button{font-size:14px;color:var(--dim);padding-inline:0 14px}
+.b .an{color:var(--red);font-weight:800;font-size:16px}
+.b button:disabled{color:var(--ink)}
+</style>
+<main id="qa">
+<div class="hero"><svg id="bd" viewBox="-280 -280 560 560" aria-hidden="true"></svg><h1>HIKISHI<br>DARTS</h1></div>
+<div class="w">
+<form id="ask">
+<textarea id="q-body" rows="2" maxlength="300" aria-label="質問" placeholder="ダーツの疑問、書くだけでOK"></textarea>
+<div id="pv" hidden><button type="button" class="vb" data-big aria-label="動画を大きく見る"><video playsinline muted loop autoplay></video><span>大きく見る</span></button><p class="dim" style="margin:0">誰でも見られます。動画は1日で消えます。顔や家の中が写っていないか確認してください。</p><button type="button" id="pv-x">動画を外す</button></div>
+<div class="r"><select id="q-fl" aria-label="あなたのフライト"></select><button type="button" class="at" id="at" aria-label="動画をつける">＋動画</button><button class="go">質問する</button></div>
+<p class="err" id="q-err" role="alert"></p>
+</form>
+<p class="dim" id="demo" style="margin:10px 2px 0" hidden>お試し版：投稿は見本です。書いた内容はこの端末にだけ残り、動画は画面を閉じると消えます。</p>
+<div id="am" class="r" hidden><b>管理モード中</b><a href="#admin" class="at" style="margin-left:auto;padding:10px 14px;color:inherit;text-decoration:none">広告の設定</a><button type="button" class="at" id="am-x">終わる</button></div>
+<ul id="feed"></ul>
+<details class="dim" id="rule"><summary>ルールとプライバシー</summary>
+<p>匿名で使えます。フライトは自己申告です。個人情報、悪口、宣伝、他人が写った動画の無断投稿は禁止です。運営者が合わないと判断した投稿は削除します。3人から通報された投稿は自動で隠れます。</p>
+<p>保存するのは、投稿の文、フライト、付けた動画です。いたずら防止のため、接続元と端末の印を、元に戻せない形に変えて保存します。動画は1日で見られなくなり、その後に削除されます。自分の投稿は、投稿した端末から消せます。</p>
+<p>商品リンクにはアフィリエイト広告が含まれ、購入されると運営者に報酬が入ることがあります。投稿の削除依頼や問い合わせは、Instagramのメッセージで受け付けます。</p></details>
+<p class="dim">運営 <a href="https://www.instagram.com/hikishidarts/" style="color:inherit">@hikishidarts</a>　<a href="#admin" style="color:inherit">管理</a>　ver.1.0</p>
 </div>
+</main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/human/3.3.6/human.js"></script>
+<style>
+#fc{position:fixed;inset:0 0 var(--bar) 0}
+#fc iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
+nav{position:fixed;z-index:2;inset:auto 0 0 0;height:var(--bar);background:#000;display:grid;grid-template-columns:1fr 1fr}
+nav a{display:grid;place-items:center;color:var(--dim);text-decoration:none;font-weight:700;border-top:3px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--red)}
+dialog{width:min(600px,100%);max-width:100%;margin:auto auto 0;border:0;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink);padding:18px 16px 24px}
+dialog::backdrop{background:#000b}
+#re-q{margin:0 0 12px;font-weight:700;max-height:5em;overflow:auto;overflow-wrap:anywhere}
+#re textarea{background:var(--bg);border-radius:10px;padding:12px}
+#toast{position:fixed;z-index:3;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#111;font-weight:700;padding:10px 18px;border-radius:10px;width:max-content;max-width:90vw}
+</style>
+<style>
+#admin{padding-block:24px calc(var(--bar) + 40px)}#admin h2{font-size:22px;margin:28px 0 6px}#admin h2:first-child{margin-top:0}
+#admin form{display:grid;gap:12px;background:var(--card);border-radius:16px;padding:14px;margin-top:10px}
+#admin label{display:grid;gap:4px;font-weight:700;font-size:15px}#admin input{width:100%;min-height:46px;font:inherit;font-size:16px;font-weight:400;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+#al{list-style:none;margin:12px 0 0;padding:0}#al li{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
+.hid{color:var(--red);font-weight:700}#rule{margin-top:20px}#rule summary{min-height:44px;cursor:pointer}
+</style>
+<main id="admin" class="w" hidden>
+<form id="lg"><h2>管理画面</h2><p class="dim" id="lg-d" style="margin:0" hidden>お試し版は、何も入れずに「入る」を押せば試せます。</p><label>合言葉<input id="pw" type="password" autocomplete="current-password"></label><p class="err" id="lg-err" role="alert"></p><button class="go">入る</button></form>
+<div id="ap" hidden>
+<h2>投稿を消す</h2><p class="dim">管理モード中は、質問の画面ですべての投稿に「消す」が出ます。通報で隠れた投稿も見えて、「戻す」を押せます。</p><a href="#qa-top" class="at" style="display:inline-block;padding:10px 16px;color:inherit;text-decoration:none">質問の画面へ</a>
+<h2>広告を追加</h2><form id="af">
+<label>表示する文<input id="ad-l" maxlength="60" placeholder="例：静かなダーツボードを見る"></label>
+<label>リンク<input id="ad-u" inputmode="url" maxlength="2000" placeholder="https:// で始まる広告リンク"></label>
+<label>この言葉がある質問に出す<input id="ad-w" maxlength="200" placeholder="例：うるさい、静か、防音"></label>
+<p class="dim" style="margin:0">空にすると、ほかに合う広告がない質問に、ときどき出ます。</p>
+<p class="err" id="ad-err" role="alert"></p><div class="r" style="margin:0"><button type="button" id="ad-x" hidden>やめる</button><button class="go" id="ad-go">追加する</button></div></form>
+<ul id="al"></ul>
+<h2>楽天アフィリエイトID</h2><p class="dim">入れると、静音ボード、バレル、チップなど6種類の楽天リンクが、質問に合わせて自動で出ます。</p>
+<form id="rf"><label>ID<input id="rk" maxlength="100" autocapitalize="off" autocomplete="off"></label><p class="err" id="rk-err" role="alert"></p><button class="go">保存する</button></form>
+<p><button type="button" id="ap-x" class="at">管理モードを終わる</button></p></div>
+</main>
+<section id="fc" hidden aria-label="フォームチェッカー"></section>
+<nav><a href="#qa-top" id="n1">質問</a><a href="#form" id="n2">フォームチェック</a></nav>
+<dialog id="re" aria-label="答える"><p id="re-q"></p><form id="ans">
+<textarea id="r-body" rows="3" maxlength="500" aria-label="答え" placeholder="自分の経験でOK"></textarea>
+<div class="r"><select id="r-fl" aria-label="あなたのフライト"></select><button type="button" id="re-x">やめる</button><button class="go">答える</button></div>
+<p class="err" id="r-err" role="alert"></p></form></dialog>
+<dialog id="ok"><p id="ok-t" style="margin-top:0"></p><div class="r"><button id="ok-n">やめる</button><button class="go" id="ok-y"></button></div></dialog>
+<dialog id="big" aria-label="動画"><div id="bs"><video playsinline muted loop></video></div><div id="bb"><button id="b-p">止める</button><button id="b-z">全体を見る</button><button id="b-x" class="go">閉じる</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+
 <script>
-'use strict';
-const COLORS = ['#E2484B', '#4C8DFF', '#F2B134'];
-const LABELS = ['1投目', '2投目', '3投目'];
-const FONT = '-apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", Meiryo, sans-serif';
-const $ = id => document.getElementById(id);
-
-const S = {
-  url: '', slots: [], clipLen: 1.5, view: 'side', rate: 0.5, sel: 0,
-  u: 0, playing: false, raf: 0, lastTs: 0, holdUntil: 0,
-  mosaic: [], mosaicStr: 14, mosaicMode: false, drag: null,
-  abortAI: false, anaVideo: null,
-  exporting: false, layout: 'side', rec: null, blob: null, fname: '',
-  geo: null, showGrid: false, flash: null,
-};
-
-/* ---------- 共通 ---------- */
-function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-function fmt(t) {
-  if (!isFinite(t) || t < 0) t = 0;
-  const m = Math.floor(t / 60), s = t - m * 60;
-  return m + ':' + (s < 10 ? '0' : '') + s.toFixed(2);
-}
-function waitEvent(el, ev, timeout) {
-  return new Promise(res => {
-    let done = false;
-    const f = () => { if (done) return; done = true; el.removeEventListener(ev, f); res(); };
-    el.addEventListener(ev, f);
-    setTimeout(f, timeout || 3000);
-  });
-}
-function vdur(v) { return isFinite(v.duration) && v.duration > 0 ? v.duration : 0; }
-async function ensureMeta(v) {
-  if (v.readyState < 1) await waitEvent(v, 'loadedmetadata', 8000);
-  if (!vdur(v)) { // 一部のWebM対策
-    v.currentTime = 1e7;
-    await waitEvent(v, 'timeupdate', 3000);
-    v.currentTime = 0;
-    await waitEvent(v, 'seeked', 2000);
-  }
-  if (v.readyState < 2) await waitEvent(v, 'loadeddata', 4000);
-}
-function makeVideo(url) {
-  const v = document.createElement('video');
-  v.muted = true; v.playsInline = true; v.preload = 'auto';
-  v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', 'true');
-  v.src = url;
-  $('videoPool').appendChild(v);
-  return v;
-}
-// videoWidth/Heightは端末によって回転前のサイズを返すため、描画サイズ(client)から縦横比を求める（旧版と同じ方針）
-function aspectOf(v) {
-  const w = v.clientWidth, h = v.clientHeight;
-  if (w && h && !(w === 300 && h === 150)) return h / w;
-  if (v.videoWidth) return v.videoHeight / v.videoWidth;
-  return 16 / 9;
-}
-function fitRect(r, asp) {
-  let w = r.w, h = r.w * asp;
-  if (h > r.h) { h = r.h; w = h / asp; }
-  return { x: r.x + (r.w - w) / 2, y: r.y + (r.h - h) / 2, w, h };
-}
-function sizeCanvas(cv, cssW, cssH) {
-  const dpr = window.devicePixelRatio || 1;
-  cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr);
-  cv.style.height = cssH + 'px';
-  cv._w = cssW; cv._h = cssH; cv._dpr = dpr;
-}
-function ctxOf(cv) {
-  const ctx = cv.getContext('2d');
-  ctx.setTransform(cv._dpr || 1, 0, 0, cv._dpr || 1, 0, 0);
-  return ctx;
-}
-
-/* ---------- モザイク ---------- */
-const pixTmp = document.createElement('canvas');
-function pixelate(ctx, x, y, w, h, block) {
-  const sc = ctx.getTransform().a || 1;
-  const px = Math.round(x * sc), py = Math.round(y * sc), pw = Math.round(w * sc), ph = Math.round(h * sc);
-  if (pw < 2 || ph < 2) return;
-  const bs = Math.max(2, block * sc);
-  const tw = Math.max(1, Math.round(pw / bs)), th = Math.max(1, Math.round(ph / bs));
-  pixTmp.width = tw; pixTmp.height = th;
-  const t = pixTmp.getContext('2d');
-  t.imageSmoothingEnabled = true;
-  t.drawImage(ctx.canvas, px, py, pw, ph, 0, 0, tw, th);
-  ctx.save();
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(pixTmp, 0, 0, tw, th, px, py, pw, ph);
-  ctx.restore();
-}
-function applyMosaic(ctx, r) {
-  if (!S.mosaic.length) return;
-  const blk = Math.max(3, S.mosaicStr * (r.w / 360));
-  for (const m of S.mosaic) pixelate(ctx, r.x + m.x * r.w, r.y + m.y * r.h, m.w * r.w, m.h * r.h, blk);
-}
-function outlineMosaic(ctx, r) {
-  const list = S.drag && S.drag.rect ? S.mosaic.concat([S.drag.rect]) : S.mosaic;
-  ctx.save();
-  ctx.setLineDash([5, 4]); ctx.lineWidth = 1.5;
-  list.forEach(m => {
-    ctx.strokeStyle = (S.drag && m === S.drag.rect) ? '#ffffff' : '#3FCF8E';
-    ctx.strokeRect(r.x + m.x * r.w, r.y + m.y * r.h, m.w * r.w, m.h * r.h);
-  });
-  ctx.restore();
-}
-
-/* ---------- ちらつき対策：シーク中は直前のコマを表示する ---------- */
-function snapshot(s) {
-  const v = s.video;
-  if (v.readyState < 2 || v.seeking) return;
-  const asp = aspectOf(v);
-  const w = 540, h = Math.round(540 * asp);
-  if (!s.cache) s.cache = document.createElement('canvas');
-  if (s.cache.width !== w || s.cache.height !== h) { s.cache.width = w; s.cache.height = h; }
-  s.cache.getContext('2d').drawImage(v, 0, 0, w, h);
-  s.cacheOk = true;
-}
-function frameSource(s) {
-  const v = s.video;
-  if ((v.seeking || v.readyState < 2) && s.cacheOk) return s.cache;
-  return v.readyState >= 2 ? v : null;
-}
-function seekVideo(s, t) {
-  if (Math.abs(s.video.currentTime - t) < 0.02) return false;
-  snapshot(s);
-  s.video.currentTime = t;
-  return true;
-}
-
-/* ---------- グリッドと「動かした」表示 ---------- */
-function drawGrid(ctx, r) {
-  const n = 6, step = r.w / n; // 正方形のマス目
-  ctx.save();
-  ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
-  ctx.lineWidth = 1;
-  for (let k = 1; k < n; k++) {
-    const x = r.x + k * step;
-    ctx.strokeStyle = k === n / 2 ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.2)';
-    ctx.beginPath(); ctx.moveTo(x, r.y); ctx.lineTo(x, r.y + r.h); ctx.stroke();
-  }
-  const rows = Math.ceil(r.h / step), cy = r.y + r.h / 2;
-  for (let k = -rows; k <= rows; k++) {
-    const y = cy + k * step;
-    if (y <= r.y || y >= r.y + r.h) continue;
-    ctx.strokeStyle = k === 0 ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.2)';
-    ctx.beginPath(); ctx.moveTo(r.x, y); ctx.lineTo(r.x + r.w, y); ctx.stroke();
-  }
-  ctx.restore();
-}
-function drawFlash(ctx, cell, i, fontPx) {
-  const f = S.flash;
-  if (!f || f.i !== i || performance.now() > f.until) return;
-  ctx.save();
-  ctx.strokeStyle = '#3FCF8E'; ctx.lineWidth = 4;
-  ctx.strokeRect(cell.x + 2, cell.y + 2, cell.w - 4, cell.h - 4);
-  ctx.font = '800 ' + fontPx + 'px ' + FONT;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const tw = ctx.measureText(f.text).width + fontPx * 1.2, th = fontPx * 1.9;
-  const x = cell.x + cell.w / 2, y = cell.y + cell.h * 0.12 + th / 2;
-  ctx.fillStyle = 'rgba(16,30,23,0.88)';
-  ctx.fillRect(x - tw / 2, y - th / 2, tw, th);
-  ctx.fillStyle = '#3FCF8E';
-  ctx.fillText(f.text, x, y);
-  ctx.restore();
-}
-
-/* ---------- レイアウトと描画 ---------- */
-function sideLayout(W, asp, labelH, gap) {
-  labelH = labelH || 22; gap = gap || 6;
-  if (asp >= 1) { // 縦長動画 → 横に3つ
-    const cw = (W - gap * 2) / 3, ch = cw * asp;
-    return { W, H: ch + labelH, labelH, cells: [0, 1, 2].map(i => ({ x: i * (cw + gap), y: 0, w: cw, h: ch })) };
-  }
-  const cw = W, ch = cw * asp; // 横長動画 → 縦に3つ
-  return { W, H: (ch + labelH) * 3 + gap * 2, labelH, cells: [0, 1, 2].map(i => ({ x: 0, y: i * (ch + labelH + gap), w: cw, h: ch })) };
-}
-function cellImageRect(L, i, ox, oy) {
-  const c = L.cells[i];
-  return fitRect({ x: ox + c.x, y: oy + c.y, w: c.w, h: c.h }, aspectOf(S.slots[i].video));
-}
-function drawSide(ctx, L, ox, oy, fontPx, opts) {
-  opts = opts || {};
-  S.slots.forEach((s, i) => {
-    const c = L.cells[i];
-    const cell = { x: ox + c.x, y: oy + c.y, w: c.w, h: c.h };
-    ctx.fillStyle = '#0d0f11';
-    ctx.fillRect(cell.x, cell.y, cell.w, cell.h + L.labelH);
-    const r = fitRect(cell, aspectOf(s.video));
-    const src = frameSource(s);
-    if (src) ctx.drawImage(src, r.x, r.y, r.w, r.h);
-    applyMosaic(ctx, r);
-    if (opts.outline) outlineMosaic(ctx, r);
-    if (opts.grid) drawGrid(ctx, r);
-    if (opts.flash) drawFlash(ctx, cell, i, Math.max(11, Math.round(cell.w / 9)));
-    ctx.fillStyle = COLORS[i];
-    ctx.fillRect(cell.x, cell.y + cell.h, cell.w, 3);
-    ctx.font = '700 ' + fontPx + 'px ' + FONT;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(LABELS[i], cell.x + cell.w / 2, cell.y + cell.h + 3 + (L.labelH - 3) / 2);
-  });
-  if (opts.selected != null) { // 選んでいる投を白い枠で囲む
-    const c = L.cells[opts.selected];
-    ctx.save();
-    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3;
-    ctx.strokeRect(ox + c.x + 1.5, oy + c.y + 1.5, c.w - 3, c.h + L.labelH - 3);
-    ctx.restore();
-  }
-}
-function drawOverlay(ctx, R, fontPx, opts) {
-  opts = opts || {};
-  ctx.fillStyle = '#0d0f11';
-  ctx.fillRect(R.x, R.y, R.w, R.h);
-  let k = 0;
-  S.slots.forEach(s => {
-    k++;
-    const r = fitRect(R, aspectOf(s.video));
-    const src = frameSource(s);
-    if (src) {
-      ctx.globalAlpha = 1 / k; // 1, 1/2, 1/3 の順に重ねると3投が均等に混ざる
-      ctx.drawImage(src, r.x, r.y, r.w, r.h);
-    }
-  });
-  ctx.globalAlpha = 1;
-  const r0 = fitRect(R, aspectOf(S.slots[0].video));
-  applyMosaic(ctx, r0);
-  if (opts.outline) outlineMosaic(ctx, r0);
-  if (opts.grid) drawGrid(ctx, r0);
-  if (opts.flash && S.flash && performance.now() <= S.flash.until) drawFlash(ctx, R, S.flash.i, 16);
-  ctx.font = '700 ' + fontPx + 'px ' + FONT;
-  ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-  let x = R.x + fontPx * 0.6;
-  const y = R.y + fontPx * 1.1;
-  S.slots.forEach((s, i) => {
-    const tw = ctx.measureText(LABELS[i]).width;
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(x - fontPx * 0.35, y - fontPx * 0.75, tw + fontPx * 1.5, fontPx * 1.5);
-    ctx.fillStyle = COLORS[i];
-    ctx.beginPath(); ctx.arc(x + fontPx * 0.25, y, fontPx * 0.28, 0, Math.PI * 2); ctx.fill();
-    ctx.fillText(LABELS[i], x + fontPx * 0.7, y);
-    x += tw + fontPx * 1.8;
-  });
-}
-function layoutMain() {
-  const cv = $('mainCanvas');
-  const W = cv.parentElement.clientWidth || 340;
-  if (!S.slots.length) { sizeCanvas(cv, W, Math.round(W * 0.62)); S.geo = null; render(); return; }
-  const asp = aspectOf(S.slots[0].video);
-  if (S.view === 'side') {
-    const L = sideLayout(W, asp, 24, 6);
-    S.geo = { type: 'side', L };
-    sizeCanvas(cv, W, L.H);
-  } else {
-    const maxH = Math.min(window.innerHeight * 0.58, W * 1.6);
-    let w = W, h = W * asp;
-    if (h > maxH) { h = maxH; w = h / asp; }
-    S.geo = { type: 'overlay', R: { x: (W - w) / 2, y: 0, w, h } };
-    sizeCanvas(cv, W, h);
-  }
-  render();
-}
-function render() {
-  const cv = $('mainCanvas');
-  if (!cv._w) return;
-  const ctx = ctxOf(cv);
-  ctx.clearRect(0, 0, cv._w, cv._h);
-  if (!S.slots.length) { // 動画を選ぶ前の案内
-    ctx.fillStyle = '#0d0f11'; ctx.fillRect(0, 0, cv._w, cv._h);
-    ctx.save();
-    ctx.strokeStyle = '#3a4047'; ctx.setLineDash([8, 6]); ctx.lineWidth = 2;
-    ctx.strokeRect(14, 14, cv._w - 28, cv._h - 28);
-    ctx.restore();
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#3FCF8E'; ctx.font = '700 17px ' + FONT;
-    ctx.fillText('＋ タップして動画を選ぶ', cv._w / 2, cv._h / 2 - 12);
-    ctx.fillStyle = '#9AA3AC'; ctx.font = '500 12px ' + FONT;
-    ctx.fillText('3投続けて投げた動画を1本', cv._w / 2, cv._h / 2 + 16);
-    return;
-  }
-  const opts = { outline: S.mosaicMode, selected: S.mosaicMode ? null : S.sel, grid: S.showGrid, flash: true };
-  if (S.geo.type === 'side') drawSide(ctx, S.geo.L, 0, 0, 13, opts);
-  else drawOverlay(ctx, S.geo.R, 13, opts);
-  $('posScrub').value = Math.round(S.u * 1000);
-  $('posTime').textContent = (S.u * S.clipLen).toFixed(2) + '秒';
-}
-function draw() { if (S.exporting) renderExport(); else render(); }
-
-/* ---------- 再生エンジン ---------- */
-function targetTime(s, u) {
-  const d = vdur(s.video) || (s.start + S.clipLen);
-  return clamp((s.start || 0) + u * S.clipLen, 0, Math.max(0, d - 0.03));
-}
-async function seekAll(u) {
-  S.u = u;
-  await Promise.all(S.slots.map(s => seekVideo(s, targetTime(s, u)) ? waitEvent(s.video, 'seeked', 1500) : null));
-}
-function startVideos() {
-  S.slots.forEach(s => {
-    s.video.playbackRate = S.rate;
-    seekVideo(s, targetTime(s, S.u));
-    const p = s.video.play();
-    if (p && p.catch) p.catch(() => {});
-  });
-}
-function play() {
-  if (S.playing || !S.slots.length) return;
-  if (S.u >= 1) S.u = 0;
-  S.playing = true; S.holdUntil = 0;
-  startVideos();
-  S.lastTs = performance.now();
-  $('playBtn').textContent = '❚❚';
-  loop();
-}
-function pause() {
-  S.playing = false;
-  cancelAnimationFrame(S.raf);
-  S.slots.forEach(s => s.video.pause());
-  $('playBtn').textContent = '▶';
-  if (!S.exporting) render();
-}
-function loop() {
-  S.raf = requestAnimationFrame(now => {
-    step(now);
-    draw();
-    if (S.playing) loop();
-  });
-}
-function step(now) {
-  const dt = Math.min(0.1, (now - S.lastTs) / 1000);
-  S.lastTs = now;
-  if (S.holdUntil) { // 1回分が終わったあとの小休止（この間に先頭へ戻しておく）
-    if (now < S.holdUntil) return;
-    if (S.exporting) { S.holdUntil = 0; finishExport(); return; }
-    if (S.slots.some(s => s.video.seeking)) return; // 戻し終わるまで待つ
-    S.holdUntil = 0;
-    S.u = 0;
-    startVideos();
-    return;
-  }
-  // 3本とも共通の時計で進める（どれか1本をずらしても、ほかの投は影響を受けない）
-  S.u += dt * S.rate / S.clipLen;
-  if (S.u >= 1) {
-    S.u = 1;
-    S.slots.forEach(s => { s.video.pause(); snapshot(s); });
-    S.holdUntil = now + 600;
-    if (!S.exporting) S.slots.forEach(s => seekVideo(s, targetTime(s, 0))); // 小休止のあいだに先頭へ
-    return;
-  }
-  // 各投の時計とのずれ：小さければ再生速度で追いつかせ、大きいときだけシーク
-  for (let i = 0; i < S.slots.length; i++) {
-    const s = S.slots[i], t = targetTime(s, S.u);
-    if (s.video.seeking) continue;
-    const diff = t - s.video.currentTime;
-    if (Math.abs(diff) > 0.3) { seekVideo(s, t); s.video.playbackRate = S.rate; }
-    else s.video.playbackRate = S.rate * (1 + clamp(diff * 2, -0.25, 0.25));
-  }
-}
-
-/* ============================== 自動検出（ver.2.29から移植） ============================== */
-let human = null, aiLoaded = false;
-async function ensureAI(){
-  if(aiLoaded) return;
-  if(typeof Human === 'undefined') throw new Error('human.js not available');
-  human = new Human.Human({
-    modelBasePath: 'https://cdn.jsdelivr.net/npm/@vladmandic/human@3.3.6/models/',
-    backend: 'webgl',
-    face:{enabled:false}, hand:{enabled:false}, object:{enabled:false},
-    gesture:{enabled:false}, segmentation:{enabled:false}, filter:{enabled:false},
-    body:{enabled:true}
-  });
-  await Promise.race([
-    human.load(),
-    new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')), 20000))
-  ]);
-  await human.warmup();
-  aiLoaded = true;
-}
-function waitSeeked(video){
-  return new Promise(resolve=>{
-    let done=false;
-    const handler=()=>{
-      if(done) return; done=true;
-      video.removeEventListener('seeked',handler);
-      // seekedイベント発火後も実際の描画フレームがまだ更新されていないことがあるため、
-      // 2フレーム分待ってから処理を進める(手首マーカーのズレ対策)
-      requestAnimationFrame(()=>requestAnimationFrame(resolve));
-    };
-    video.addEventListener('seeked', handler, {once:true});
-    setTimeout(handler, 350);
-  });
-}
-function captureFrameCanvas(video, maxDim){
-  // videoWidth/videoHeightはブラウザによって回転前/後のどちらを返すか異なるため使わない。
-  // clientWidth/clientHeightはブラウザが実際に描画しているサイズ(回転適用済み)を返す。
-  // drawImage(video)もブラウザが回転を自動適用するため、この方式で向きが正しく揃う。
-  let dW = video.clientWidth, dH = video.clientHeight;
-  // hiddenVideoが非表示などでclientが0の場合のフォールバック
-  if(!dW || !dH){
-    dW = video.videoWidth || 640;
-    dH = video.videoHeight || 360;
-  }
-  const scale = Math.min(1, maxDim / Math.max(dW, dH));
-  const cw = Math.max(1, Math.round(dW * scale));
-  const ch = Math.max(1, Math.round(dH * scale));
-  if(!captureFrameCanvas._c) captureFrameCanvas._c = document.createElement('canvas');
-  const c = captureFrameCanvas._c;
-  if(c.width !== cw) c.width = cw;
-  if(c.height !== ch) c.height = ch;
-  c.getContext('2d').drawImage(video, 0, 0, cw, ch);
-  return c;
-}
-
-function interpAt(samples, t){
-  if(!samples.length) return {x:0.5,y:0.5};
-  if(t<=samples[0].t) return {x:samples[0].x, y:samples[0].y};
-  const last=samples[samples.length-1];
-  if(t>=last.t) return {x:last.x, y:last.y};
-  for(let i=0;i<samples.length-1;i++){
-    const a=samples[i], b=samples[i+1];
-    if(a.t<=t && b.t>=t){
-      const f = (b.t-a.t)>0 ? (t-a.t)/(b.t-a.t) : 0;
-      return {x:a.x+(b.x-a.x)*f, y:a.y+(b.y-a.y)*f};
-    }
-  }
-  return {x:last.x, y:last.y};
-}
-function movingAverage(arr, w){
-  const out = new Array(arr.length).fill(0);
-  for(let i=0;i<arr.length;i++){
-    let s=0,c=0;
-    for(let j=Math.max(0,i-w); j<=Math.min(arr.length-1,i+w); j++){ s+=arr[j]; c++; }
-    out[i] = s/c;
-  }
-  return out;
-}
-function pickArmSide(samples){
-  const totalMotion=(arr)=>{
-    let s=0;
-    for(let i=1;i<arr.length;i++) s+=Math.hypot(arr[i].x-arr[i-1].x, arr[i].y-arr[i-1].y);
-    return s;
-  };
-  return totalMotion(samples.rightWrist) >= totalMotion(samples.leftWrist) ? 'right' : 'left';
-}
-function computeBodyReference(samples, duration, stepT){
-  const ls=samples.leftShoulder, rs=samples.rightShoulder;
-  const widths=[];
-  ls.forEach(lp=>{ if(rs.length){ const rp=interpAt(rs,lp.t); widths.push(Math.hypot(lp.x-rp.x,lp.y-rp.y)); } });
-  let scale=0.18;
-  if(widths.length>=3){ const sorted=widths.slice().sort((a,b)=>a-b); const med=sorted[Math.floor(sorted.length/2)]; if(med>0.03) scale=med; }
-  const mids=[];
-  for(let t=0; t<=duration+1e-9; t+=stepT){
-    const l=ls.length?interpAt(ls,t):null, r=rs.length?interpAt(rs,t):null;
-    mids.push((l&&r)?{x:(l.x+r.x)/2,y:(l.y+r.y)/2}:(l||r||{x:0.5,y:0.5}));
-  }
-  return { scale, mids, stepT };
-}
-function buildRelativeTrack(jointSamples, bodyRef){
-  const { mids, stepT, scale }=bodyRef;
-  const out=[];
-  for(let i=0;i<mids.length;i++){
-    const t=i*stepT, p=jointSamples.length?interpAt(jointSamples,t):mids[i];
-    out.push({ t, x:(p.x-mids[i].x)/scale, y:(p.y-mids[i].y)/scale });
-  }
-  return out;
-}
-function findStableStanceWindow(mids, stepT){
-  if(mids.length<6) return { startIdx:0, endIdx:mids.length-1 };
-  const moves=[0];
-  for(let i=1;i<mids.length;i++) moves.push(Math.hypot(mids[i].x-mids[i-1].x,mids[i].y-mids[i-1].y)/stepT);
-  const smoothed=movingAverage(moves,5);
-  const sorted=smoothed.slice().sort((a,b)=>a-b);
-  const threshold=(sorted[Math.floor(sorted.length*0.5)]||0.001)*1.8;
-  let bestStart=0,bestLen=0,curStart=0,curLen=0;
-  for(let i=0;i<smoothed.length;i++){
-    if(smoothed[i]<=threshold){ if(curLen===0) curStart=i; curLen++; if(curLen>bestLen){bestLen=curLen;bestStart=curStart;} } else curLen=0;
-  }
-  if(bestLen<smoothed.length*0.2) return { startIdx:0, endIdx:smoothed.length-1 };
-  const pad=Math.round(0.3/stepT);
-  return { startIdx:Math.max(0,bestStart-pad), endIdx:Math.min(smoothed.length-1,bestStart+bestLen-1+pad) };
-}
-function findPeaks(speeds, minGapSamples, count, rangeStart, rangeEnd){
-  rangeStart=rangeStart||0; rangeEnd=(rangeEnd==null)?speeds.length-1:rangeEnd;
-  const candidates=[];
-  for(let i=Math.max(1,rangeStart);i<Math.min(speeds.length-1,rangeEnd);i++){
-    if(speeds[i]>=speeds[i-1]&&speeds[i]>=speeds[i+1]&&speeds[i]>0) candidates.push({i,v:speeds[i]});
-  }
-  candidates.sort((a,b)=>b.v-a.v);
-  let chosen=[];
-  for(const c of candidates){
-    if(chosen.every(ch=>Math.abs(ch.i-c.i)>=minGapSamples)){ chosen.push(c); if(chosen.length>=count) break; }
-  }
-  if(chosen.length<count){
-    const lo=Math.max(0,rangeStart), hi=Math.min(speeds.length-1,rangeEnd);
-    const segLen=Math.max(1,Math.floor((hi-lo+1)/count));
-    const forced=[];
-    for(let s=0;s<count;s++){
-      const start=lo+s*segLen, end=s===count-1?hi:Math.min(hi,lo+(s+1)*segLen-1);
-      let bestI=start,bestV=-1;
-      for(let i=start;i<=end;i++){if(speeds[i]>bestV){bestV=speeds[i];bestI=i;}}
-      forced.push({i:bestI,v:bestV});
-    }
-    chosen=forced;
-  }
-  chosen.sort((a,b)=>a.i-b.i);
-  return chosen;
-}
-function findEnvelopes(speeds, rangeStart, rangeEnd){
-  const seg=[]; for(let i=rangeStart;i<=rangeEnd;i++) seg.push(speeds[i]);
-  const sorted=seg.slice().sort((a,b)=>a-b);
-  const median=sorted[Math.floor(sorted.length*0.5)]||0;
-  const threshold=Math.max(median*2.6,0.06);
-  const envs=[]; let curStart=-1;
-  for(let i=rangeStart;i<=rangeEnd;i++){
-    const active=speeds[i]>threshold;
-    if(active&&curStart===-1) curStart=i;
-    if(!active&&curStart!==-1){envs.push({start:curStart,end:i-1});curStart=-1;}
-  }
-  if(curStart!==-1) envs.push({start:curStart,end:rangeEnd});
-  return envs;
-}
-function mergeCloseEnvelopes(envs, gapSamples){
-  if(!envs.length) return envs;
-  const merged=[Object.assign({},envs[0])];
-  for(let i=1;i<envs.length;i++){
-    const last=merged[merged.length-1];
-    if(envs[i].start-last.end<=gapSamples) last.end=envs[i].end;
-    else merged.push(Object.assign({},envs[i]));
-  }
-  return merged;
-}
-function envPeak(speeds, env){ let mx=-Infinity; for(let i=env.start;i<=env.end;i++) if(speeds[i]>mx) mx=speeds[i]; return mx; }
-function envExtensionRise(jointRel, env){
-  const startExt=Math.hypot(jointRel[env.start].x,jointRel[env.start].y);
-  let maxExt=-Infinity;
-  for(let i=env.start;i<=env.end;i++){ const e=Math.hypot(jointRel[i].x,jointRel[i].y); if(e>maxExt) maxExt=e; }
-  return maxExt-startExt;
-}
-function chooseThreeThrowEnvelopes(speeds, jointRel, rangeStart, rangeEnd, stepT){
-  const mergeGap=Math.max(2,Math.round(0.25/stepT));
-  let envs=findEnvelopes(speeds,rangeStart,rangeEnd);
-  envs=mergeCloseEnvelopes(envs,mergeGap);
-  const minLen=Math.max(2,Math.round(0.12/stepT));
-  envs=envs.filter(e=>(e.end-e.start)>=minLen);
-  if(envs.length===3) return envs;
-  if(envs.length>3){
-    const setupHeight=(env)=>{ const sy=jointRel[env.start].y; return sy<0?1.5:(sy<0.5?1.0:0.4); };
-    const score=(env)=>envPeak(speeds,env)*Math.max(0.02,envExtensionRise(jointRel,env))*setupHeight(env);
-    envs=envs.slice().sort((a,b)=>score(b)-score(a)).slice(0,3);
-    envs.sort((a,b)=>a.start-b.start);
-    return envs;
-  }
-  const minGap=Math.max(3,Math.round(0.6/stepT));
-  const peaks=findPeaks(speeds,minGap,3,rangeStart,rangeEnd);
-  return peaks.map(p=>({start:Math.max(rangeStart,p.i-2),end:Math.min(rangeEnd,p.i+2)}));
-}
-function envHasEnoughDetections(wristSamples, startT, endT){
-  // env区間内に実際に検出された(補間でない)生サンプルが何点あるかを数える
-  let count=0;
-  for(const s of wristSamples){ if(s.t>=startT && s.t<=endT) count++; }
-  const span=Math.max(0.05, endT-startT);
-  // 区間の長さに対して検出密度が極端に低い場合は「検出できなかった」と判定する
-  return count>=3 && (count/span) >= 1.5;
-}
-function deriveAroundPeak(speeds, jointRel, peakIdx, prevBoundIdx, nextBoundIdx, stepT){
-  const peakPos=jointRel[peakIdx];
-  // setupIdxの探索範囲をリリースの0.6秒前以内に限定する。
-  // 広く探しすぎると前の投の後に腕を下ろした瞬間(遠い時間)を誤ってsetupとして選んでしまい、
-  // 軌跡の最初が下に下がって見える原因になる。
-  const setupSearchStart=Math.max(prevBoundIdx,peakIdx-Math.round(0.6/stepT));
-  let setupIdx=setupSearchStart,setupV=Infinity;
-  for(let i=setupSearchStart;i<=peakIdx;i++){if(speeds[i]<setupV){setupV=speeds[i];setupIdx=i;}}
-  let takebackIdx=setupIdx,bestD=-1;
-  for(let i=setupIdx;i<=peakIdx;i++){const d=Math.hypot(jointRel[i].x-peakPos.x,jointRel[i].y-peakPos.y);if(d>bestD){bestD=d;takebackIdx=i;}}
-  const followSearchEnd=Math.min(nextBoundIdx,peakIdx+Math.round(0.6/stepT));
-  let followIdx=peakIdx,bestD2=-1;
-  for(let i=peakIdx;i<=followSearchEnd;i++){const d=Math.hypot(jointRel[i].x-peakPos.x,jointRel[i].y-peakPos.y);if(d>bestD2){bestD2=d;followIdx=i;}}
-  return {setupIdx,takebackIdx,peakIdx,followIdx};
-}
-function extractThrowPhases(speeds, jointRel, env, stepT, prevBoundIdx, nextBoundIdx){
-  const baselineY=jointRel[env.start].y;
-  let peakIdx=-1,peakExt=-1;
-  for(let i=env.start;i<=env.end;i++){
-    if(jointRel[i].y>baselineY+1.0) continue;
-    const ext=Math.hypot(jointRel[i].x,jointRel[i].y);
-    if(ext>peakExt){peakExt=ext;peakIdx=i;}
-  }
-  if(peakIdx===-1){
-    peakIdx=env.start;peakExt=-1;
-    for(let i=env.start;i<=env.end;i++){const ext=Math.hypot(jointRel[i].x,jointRel[i].y);if(ext>peakExt){peakExt=ext;peakIdx=i;}}
-  }
-  return deriveAroundPeak(speeds,jointRel,peakIdx,prevBoundIdx,nextBoundIdx,stepT);
-}
-function refineOutlierRelease(speeds, jointRel, throwPhaseIdx, envs, rangeStart, rangeEnd, stepT){
-  const positions=throwPhaseIdx.map(p=>jointRel[p.peakIdx]);
-  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-  const d01=dist(positions[0],positions[1]),d02=dist(positions[0],positions[2]),d12=dist(positions[1],positions[2]);
-  const myAvgDist=[(d01+d02)/2,(d01+d12)/2,(d02+d12)/2];
-  const otherPairDist=[d12,d02,d01];
-  // 閾値を1.8に下げて外れ値を検出しやすくする
-  let outlierIdx=-1,worstRatio=1.8;
-  for(let i=0;i<3;i++){
-    if(otherPairDist[i]<1e-6) continue;
-    const ratio=myAvgDist[i]/otherPairDist[i];
-    if(ratio>worstRatio){worstRatio=ratio;outlierIdx=i;}
-  }
-  if(outlierIdx===-1) return throwPhaseIdx;
-  const others=positions.filter((_,i)=>i!==outlierIdx);
-  const target={x:(others[0].x+others[1].x)/2,y:(others[0].y+others[1].y)/2};
-  // 探索範囲をrangeStart〜rangeEnd全体に広げる(envの境界に縛られない)
-  const searchStart = outlierIdx===0 ? rangeStart : throwPhaseIdx[outlierIdx-1].peakIdx;
-  const searchEnd = outlierIdx===2 ? rangeEnd : throwPhaseIdx[outlierIdx+1].peakIdx;
-  const otherPeaks=throwPhaseIdx.filter((_,i)=>i!==outlierIdx).map(p=>p.peakIdx);
-  const minGap=Math.max(3,Math.round(0.4/stepT));
-  let bestI=-1,bestScore=-Infinity;
-  for(let i=searchStart;i<=searchEnd;i++){
-    if(otherPeaks.some(op=>Math.abs(i-op)<minGap)) continue;
-    const d=dist(jointRel[i],target);
-    // 「位置が近い」かつ「速く動いている」瞬間を優先する
-    // 腕をゆっくり下ろす(速さが低い)動きより実際のリリース(速さが高い)を選ぶ
-    const score=(speeds[i]+0.01)/(d+0.05);
-    if(score>bestScore){bestScore=score;bestI=i;}
-  }
-  if(bestI===-1||otherPeaks.some(op=>Math.abs(bestI-op)<minGap)) return throwPhaseIdx;
-  const refined=deriveAroundPeak(speeds,jointRel,bestI,searchStart,searchEnd,stepT);
-  const result=throwPhaseIdx.slice();
-  result[outlierIdx]=refined;
-  return result;
-}
-
-function collectPoseSamples(video, onProgress){
-  return new Promise((resolve)=>{
-    const samples={leftWrist:[],rightWrist:[],leftElbow:[],rightElbow:[],leftShoulder:[],rightShoulder:[],handWrist:[]};
-    let busy=false,raf=null,settled=false;
-    function get(kp,name){
-      const k=kp.find(p=>p.part===name);
-      return (k&&k.score>0.1&&k.positionRaw)?{x:k.positionRaw[0],y:k.positionRaw[1]}:null;
-    }
-    function finish(){ if(settled) return; settled=true; if(raf) cancelAnimationFrame(raf); resolve(samples); }
-    function tick(){
-      if(settled) return;
-      if(video.ended||S.abortAI||video._cancel){finish();return;}
-      if(!busy){
-        busy=true;
-        const t=video.currentTime;
-        const frameCanvas=captureFrameCanvas(video,480);
-        const posePromise=human.detect(frameCanvas).then(res=>{
-          if(res&&res.body&&res.body.length){
-            let best=res.body[0],bestArea=best.box?best.box[2]*best.box[3]:0;
-            for(let bi=1;bi<res.body.length;bi++){const b=res.body[bi];const area=b.box?b.box[2]*b.box[3]:0;if(area>bestArea){bestArea=area;best=b;}}
-            const kp=best.keypoints;
-            const lw=get(kp,'leftWrist'),rw=get(kp,'rightWrist'),le=get(kp,'leftElbow'),re=get(kp,'rightElbow');
-            const ls=get(kp,'leftShoulder'),rs=get(kp,'rightShoulder');
-            if(ls) samples.leftShoulder.push({t,x:ls.x,y:ls.y});
-            if(rs) samples.rightShoulder.push({t,x:rs.x,y:rs.y});
-            if(lw) samples.leftWrist.push({t,x:lw.x,y:lw.y});
-            if(rw) samples.rightWrist.push({t,x:rw.x,y:rw.y});
-            if(le) samples.leftElbow.push({t,x:le.x,y:le.y});
-            if(re) samples.rightElbow.push({t,x:re.x,y:re.y});
-          }
-        }).catch(()=>{});
-        posePromise.then(()=>{busy=false;}).catch(()=>{busy=false;});
-      }
-      if(onProgress) onProgress(video.currentTime,video.duration||1);
-      raf=requestAnimationFrame(tick);
-    }
-    video.addEventListener('ended',finish,{once:true});
-    video.muted=true; video.currentTime=0;
-    video.play().then(()=>{raf=requestAnimationFrame(tick);}).catch(()=>{finish();});
-  });
-}
-
-
-async function collectPoseSamplesHighAccuracy(video, onProgress){
-  const samples={leftWrist:[],rightWrist:[],leftElbow:[],rightElbow:[],leftShoulder:[],rightShoulder:[],handWrist:[]};
-  function get(kp,name){
-    const k=kp.find(p=>p.part===name);
-    return(k&&k.score>0.1&&k.positionRaw)?{x:k.positionRaw[0],y:k.positionRaw[1]}:null;
-  }
-  video.pause();
-  const duration=video.duration;
-  const frameInterval=1/20;
-  const totalFrames=Math.ceil(duration/frameInterval);
-  for(let fi=0;fi<totalFrames;fi++){
-    if(S.abortAI||video._cancel) break;
-    const t=fi*frameInterval;
-    if(t>duration) break;
-    video.currentTime=t;
-    await waitSeeked(video);
-    const fc=captureFrameCanvas(video,480);
-    // 姿勢検出
-    try{
-      const res=await human.detect(fc);
-      if(res&&res.body&&res.body.length){
-        let best=res.body[0],bestArea=best.box?best.box[2]*best.box[3]:0;
-        for(let bi=1;bi<res.body.length;bi++){const b=res.body[bi];const area=b.box?b.box[2]*b.box[3]:0;if(area>bestArea){bestArea=area;best=b;}}
-        const kp=best.keypoints;
-        const lw=get(kp,'leftWrist'),rw=get(kp,'rightWrist'),le=get(kp,'leftElbow'),re=get(kp,'rightElbow');
-        const ls=get(kp,'leftShoulder'),rs=get(kp,'rightShoulder');
-        if(ls) samples.leftShoulder.push({t,x:ls.x,y:ls.y});
-        if(rs) samples.rightShoulder.push({t,x:rs.x,y:rs.y});
-        if(lw) samples.leftWrist.push({t,x:lw.x,y:lw.y});
-        if(rw) samples.rightWrist.push({t,x:rw.x,y:rw.y});
-        if(le) samples.leftElbow.push({t,x:le.x,y:le.y});
-        if(re) samples.rightElbow.push({t,x:re.x,y:re.y});
-      }
-    }catch(e){}
-    if(onProgress) onProgress(t,duration);
-  }
-  return samples;
-}
-
-// 映像の一致で2投目・3投目を1コマ単位で1投目にそろえる（同じ位置から撮っている前提）
-async function grabGray(video, t, gw, gh, cv) {
-  video.currentTime = t;
-  await waitSeeked(video);
-  const ctx = cv.getContext('2d', { willReadFrequently: true });
-  ctx.drawImage(video, 0, 0, gw, gh);
-  const d = ctx.getImageData(0, 0, gw, gh).data;
-  const g = new Float32Array(gw * gh);
-  for (let i = 0, k = 0; i < d.length; i += 4, k++) g[k] = d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114;
-  return g;
-}
-async function refineByImage(video, starts, clipLen, onProgress) {
-  const FPS = 30, SEARCH = 9; // ±9コマ（約0.3秒）の範囲で探す
-  const N = Math.max(10, Math.min(36, Math.round(clipLen * FPS)));
-  const dur = video.duration;
-  let dW = video.clientWidth, dH = video.clientHeight;
-  if (!dW || !dH) { dW = video.videoWidth || 640; dH = video.videoHeight || 360; }
-  const gw = 48, gh = Math.max(16, Math.round(48 * dH / dW));
-  const cv = document.createElement('canvas'); cv.width = gw; cv.height = gh;
-  const total = N + 2 * (N + 2 * SEARCH);
-  let done = 0;
-  const tick = () => { done++; if (onProgress) onProgress(done / total); };
-  const ref = [];
-  for (let j = 0; j < N; j++) {
-    if (S.abortAI || video._cancel) return starts;
-    ref.push(await grabGray(video, clamp(starts[0] + j / FPS, 0, dur), gw, gh, cv)); tick();
-  }
-  const out = starts.slice();
-  for (let k = 1; k < 3; k++) {
-    if (starts[k] == null) continue;
-    const seq = [];
-    for (let j = -SEARCH; j < N + SEARCH; j++) {
-      if (S.abortAI || video._cancel) return starts;
-      seq.push(await grabGray(video, clamp(starts[k] + j / FPS, 0, dur), gw, gh, cv)); tick();
-    }
-    let best = 0, bestErr = Infinity;
-    for (let sh = -SEARCH; sh <= SEARCH; sh++) {
-      let err = 0;
-      for (let j = 0; j < N; j++) {
-        const a = ref[j], b = seq[j + sh + SEARCH];
-        for (let p = 0; p < a.length; p++) err += Math.abs(a[p] - b[p]);
-      }
-      if (err < bestErr) { bestErr = err; best = sh; }
-    }
-    out[k] = clamp(starts[k] + best / FPS, 0, dur);
-  }
-  return out;
-}
-
-// 3投それぞれの「構え（投げ始め）」と「フォロースルー後」の時刻を返す
-async function detectThrows(video, onProgress){
-  await ensureAI();
-  const duration=video.duration;
-  const samples=await collectPoseSamples(video,onProgress); // 動画を1回再生しながら調べる（速い）。精度は映像の比較で補う
-  if(S.abortAI) return null;
-  const side=pickArmSide(samples);
-  const wristSamples=samples[side+'Wrist'];
-  if(wristSamples.length<6) return null;
-  const stepT=1/15;
-  const bodyRef=computeBodyReference(samples,duration,stepT);
-  const wristRel=buildRelativeTrack(wristSamples,bodyRef);
-  const speeds=[0];
-  for(let i=1;i<wristRel.length;i++) speeds.push(Math.hypot(wristRel[i].x-wristRel[i-1].x,wristRel[i].y-wristRel[i-1].y)/stepT);
-  const smoothed=movingAverage(speeds,4);
-  const stance=findStableStanceWindow(bodyRef.mids,stepT);
-  let rangeStart=stance.startIdx,rangeEnd=stance.endIdx;
-  const minGapSamples=Math.max(3,Math.round(0.6/stepT));
-  if(rangeEnd-rangeStart<minGapSamples*3){rangeStart=0;rangeEnd=smoothed.length-1;}
-  const envs=chooseThreeThrowEnvelopes(smoothed,wristRel,rangeStart,rangeEnd,stepT);
-  const rawPhaseIdx=[];
-  for(let k=0;k<3;k++){
-    const env=envs[k];
-    const prevBound=k===0?rangeStart:envs[k-1].end;
-    const nextBound=k===2?rangeEnd:envs[k+1].start;
-    rawPhaseIdx.push(extractThrowPhases(smoothed,wristRel,env,stepT,prevBound,nextBound));
-  }
-  const throwPhaseIdx=refineOutlierRelease(smoothed,wristRel,rawPhaseIdx,envs,rangeStart,rangeEnd,stepT);
-  const out=[];
-  for(let k=0;k<3;k++){
-    const idxMap=throwPhaseIdx[k], env=envs[k];
-    const checkStartT=clamp((env.start-Math.round(0.3/stepT))*stepT,0,duration);
-    const checkEndT=clamp((env.end+Math.round(0.3/stepT))*stepT,0,duration);
-    if(!envHasEnoughDetections(wristSamples,checkStartT,checkEndT)){ out.push(null); continue; }
-    const nextBound2=k===2?rangeEnd:envs[k+1].start;
-    const clipEndIdx=Math.min(nextBound2,idxMap.followIdx+Math.round(0.4/stepT));
-    out.push({ start:clamp(idxMap.setupIdx*stepT,0,duration), end:clamp(clipEndIdx*stepT,0,duration) });
-  }
-  return out;
-}
-
-
-
-/* ---------- 読み込み ---------- */
-// 再生を止めずに、3投とも頭から再生し直す
-function restartLoop() {
-  if (S.playing) { S.u = 0; S.holdUntil = 0; startVideos(); }
-  else seekAll(0).then(play);
-}
-function setStatus(msg, opts) {
-  opts = opts || {};
-  $('status').hidden = !msg;
-  $('statusMsg').textContent = msg || '';
-  $('autoBarWrap').hidden = !opts.progress;
-  $('autoSkip').hidden = !opts.skip;
-}
-function resetAll() {
-  S.abortAI = true;
-  if (S.anaVideo) { S.anaVideo._cancel = true; S.anaVideo = null; }
-  pause();
-  S.slots.forEach(s => { s.video.removeAttribute('src'); s.video.load(); });
-  $('videoPool').innerHTML = '';
-  if (S.url) URL.revokeObjectURL(S.url);
-  S.url = ''; S.slots = []; S.u = 0; S.sel = 0; S.mosaic = [];
-  closeMosaic();
-  $('exportPanel').hidden = true; $('exportResult').hidden = true; $('exportBtn').classList.remove('on');
-  if (S.blob) { URL.revokeObjectURL($('exportVideo').src); S.blob = null; }
-}
-async function loadFile(file) {
-  resetAll();
-  setStatus('読み込み中…');
-  const url = URL.createObjectURL(file);
-  S.url = url;
-  S.slots = [0, 1, 2].map(() => ({ video: makeVideo(url), start: 0, manual: false }));
-  await Promise.all(S.slots.map(s => ensureMeta(s.video)));
-  if (S.url !== url) return;
-  if (S.slots.some(s => !vdur(s.video))) {
-    S.slots = [];
-    setStatus('動画を読み込めませんでした。別の動画で試してください。');
-    refreshUI(); layoutMain();
-    return;
-  }
-  S.clipLen = 1.5;
-  $('clipLen').value = S.clipLen; $('clipLenVal').textContent = '1.5秒';
-  // 自動検出が終わるまでの仮の位置（動画を4等分した位置）
-  const d = vdur(S.slots[0].video);
-  S.slots.forEach((s, i) => { s.start = clamp(d * (i + 1) / 4 - S.clipLen / 2, 0, Math.max(0, d - S.clipLen)); });
-  $('pickBtn').textContent = '選び直す';
-  $('pickBtn').classList.remove('main');
-  refreshUI();
-  layoutMain();
-  await seekAll(0);
-  play(); // 最初から再生しておく
-  runAutoDetect(url);
-}
-async function runAutoDetect(url) {
-  S.abortAI = false;
-  setStatus('AIを準備しています…', { progress: true, skip: true });
-  $('autoBar').style.width = '3%';
-  const av = makeVideo(url);
-  av.classList.add('ana');
-  S.anaVideo = av;
-  let result = null, failMsg = '';
-  try {
-    await ensureMeta(av);
-    result = await detectThrows(av, (cur, dur) => {
-      $('statusMsg').textContent = 'AIが3投の投げ始めを探しています…';
-      $('autoBar').style.width = Math.round(5 + 90 * (dur > 0 ? cur / dur : 0)) + '%';
-    });
-    if (!result && !S.abortAI) failMsg = '投げ手の動きを見つけられませんでした。';
-  } catch (e) {
-    failMsg = 'AIを読み込めませんでした。';
-  }
-  if (av._cancel || S.url !== url) { av.remove(); return; }
-  if (S.abortAI) { av.remove(); S.anaVideo = null; return; }
-  if (!result) {
-    av.pause(); av.removeAttribute('src'); av.load(); av.remove(); S.anaVideo = null;
-    setStatus(failMsg + '仮の位置で並べています。ずれている投をタップしてずらしてください。');
-    restartLoop();
-    return;
-  }
-  const found = result.filter(Boolean);
-  if (found.length) {
-    const lens = found.map(r => r.end - r.start).sort((a, b) => a - b);
-    S.clipLen = clamp(Math.round(lens[Math.floor(lens.length / 2)] * 10) / 10, 0.6, 3);
-    $('clipLen').value = S.clipLen; $('clipLenVal').textContent = S.clipLen.toFixed(1) + '秒';
-  }
-  let starts = result.map(r => r ? r.start : null);
-  if (starts[0] != null && found.length >= 2) {
-    $('statusMsg').textContent = '映像を見比べて、1コマ単位でそろえています…';
-    try {
-      starts = await refineByImage(av, starts, S.clipLen, f => { $('autoBar').style.width = Math.round(100 * f) + '%'; });
-    } catch (e) { /* 失敗したらAIの結果のまま */ }
-  }
-  av.pause(); av.removeAttribute('src'); av.load(); av.remove();
-  if (av._cancel || S.url !== url || S.abortAI) return;
-  S.anaVideo = null;
-  starts.forEach((t, i) => { if (t != null && !S.slots[i].manual) S.slots[i].start = t; });
-  const missing = result.map((r, i) => r ? null : LABELS[i]).filter(Boolean);
-  setStatus(missing.length === 0
-    ? '✓ 3投を自動でそろえました。ずれていたら、その投をタップしてずらしてください。'
-    : '一部を自動でそろえました。' + missing.join('・') + 'は仮の位置です。');
-  refreshUI();
-  restartLoop();
-}
-
-/* ---------- 選択と調整 ---------- */
-function refreshUI() {
-  const has = S.slots.length > 0;
-  ['adjust', 'playRow', 'optRow', 'lenRow', 'mosaicBtn', 'exportBtn', 'viewSeg', 'toggles'].forEach(id => $(id).classList.toggle('disabled', !has || (S.exporting && id !== 'exportBtn')));
-  $('selDot').style.background = COLORS[S.sel];
-  $('selName').textContent = LABELS[S.sel];
-  $('selName').style.color = COLORS[S.sel];
-  $('selTime').textContent = has ? '開始 ' + fmt(S.slots[S.sel].start) : '';
-}
-function selectThrow(i) {
-  S.sel = i;
-  refreshUI();
-  render();
-}
-const NUDGE_TEXT = { '-0.5': '◀◀ 大きく戻した', '-0.0334': '◀ 少し戻した', '0.0334': '▶ 少し進めた', '0.5': '▶▶ 大きく進めた' };
-function nudge(d) {
-  const i = S.sel, s = S.slots[i];
-  if (!s) return;
-  s.start = clamp(s.start + d, 0, Math.max(0, vdur(s.video) - 0.1));
-  s.manual = true;
-  S.flash = { i, text: NUDGE_TEXT[String(d)] || '', until: performance.now() + 800 };
-  if (seekVideo(s, targetTime(s, S.u)) && !S.playing) waitEvent(s.video, 'seeked', 1500).then(render);
-  if (!S.playing) render();
-  clearTimeout(S.flashTimer);
-  S.flashTimer = setTimeout(() => { if (!S.playing) render(); }, 820);
-  refreshUI();
-}
-function canvasPoint(e) {
-  const cv = $('mainCanvas'), rect = cv.getBoundingClientRect();
-  return { x: (e.clientX - rect.left) * (cv._w / rect.width), y: (e.clientY - rect.top) * (cv._h / rect.height) };
-}
-function hitCell(p) {
-  if (!S.geo || S.geo.type !== 'side') return -1;
-  const L = S.geo.L;
-  return L.cells.findIndex(c => p.x >= c.x && p.x <= c.x + c.w && p.y >= c.y && p.y <= c.y + c.h + L.labelH);
-}
-function imageRectAt(p) { // モザイクを描くときの基準になる映像の範囲
-  if (S.geo.type === 'overlay') return fitRect(S.geo.R, aspectOf(S.slots[0].video));
-  const i = hitCell(p);
-  return i < 0 ? null : cellImageRect(S.geo.L, i, 0, 0);
-}
-
-/* ---------- モザイク ---------- */
-function openMosaic() {
-  $('exportPanel').hidden = true; $('exportBtn').classList.remove('on');
-  S.mosaicMode = true;
-  $('mosaicPanel').hidden = false; $('mosaicBtn').classList.add('on');
-  $('mainCanvas').classList.add('drawing');
-  renderMosaicList(); render();
-}
-function closeMosaic() {
-  S.mosaicMode = false; S.drag = null;
-  $('mosaicPanel').hidden = true; $('mosaicBtn').classList.remove('on');
-  $('mainCanvas').classList.remove('drawing');
-  render();
-}
-function renderMosaicList() {
-  const wrap = $('mosaicList');
-  wrap.innerHTML = '';
-  if (!S.mosaic.length) { wrap.textContent = 'まだモザイクはありません'; return; }
-  S.mosaic.forEach((m, j) => {
-    const b = document.createElement('button');
-    b.className = 'chip';
-    b.textContent = 'モザイク' + (j + 1) + ' ✕';
-    b.addEventListener('click', () => { S.mosaic.splice(j, 1); renderMosaicList(); render(); });
-    wrap.appendChild(b);
-  });
-}
-
-/* ---------- 書き出し ---------- */
-function pickMime() {
-  if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
-  const list = ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
-  return list.find(m => MediaRecorder.isTypeSupported(m)) || '';
-}
-function renderExport() {
-  const cv = $('exportCanvas'), ctx = cv.getContext('2d');
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  const W = cv.width, H = cv.height;
-  ctx.fillStyle = '#14171A'; ctx.fillRect(0, 0, W, H);
-  if (!S.slots.length) return;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = '#ECEFF2'; ctx.font = '800 44px ' + FONT;
-  ctx.fillText(S.layout === 'overlay' ? '3投を重ねてくらべる' : '3投くらべ', W / 2, 108);
-  ctx.fillStyle = '#9AA3AC'; ctx.font = '500 24px ' + FONT;
-  ctx.fillText(S.rate === 1 ? '等速' : S.rate + '倍速', W / 2, 148);
-  const asp = aspectOf(S.slots[0].video);
-  const pad = 28, top = 180, bottom = H - 120;
-  const availW = W - pad * 2, availH = bottom - top;
-  const placeSide = (y0, hMax) => {
-    let L = sideLayout(availW, asp, 40, 10);
-    if (L.H > hMax) L = sideLayout(availW * hMax / L.H, asp, 40, 10);
-    drawSide(ctx, L, (W - L.W) / 2, y0 + (hMax - L.H) / 2, 24, { grid: S.showGrid });
-  };
-  const placeOverlay = (y0, hMax) => {
-    let w = availW, h = w * asp;
-    if (h > hMax) { h = hMax; w = h / asp; }
-    drawOverlay(ctx, { x: (W - w) / 2, y: y0 + (hMax - h) / 2, w, h }, 22, { grid: S.showGrid });
-  };
-  if (S.layout === 'side') placeSide(top, availH);
-  else if (S.layout === 'overlay') placeOverlay(top, availH);
-  else { const h1 = availH * 0.58; placeOverlay(top, h1 - 12); placeSide(top + h1, availH - h1); }
-  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = '#6B7480'; ctx.font = '500 22px ' + FONT;
-  ctx.fillText('ダーツ・フォーム チェッカー', W / 2, H - 52);
-  if (S.exporting) $('exportBar').style.width = Math.round(clamp(S.u, 0, 1) * 100) + '%';
-}
-async function startExport() {
-  const mime = pickMime();
-  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) {
-    $('exportStatus').textContent = 'このブラウザは書き出しに対応していません。SafariかChromeの最新版で開いてください。';
-    return;
-  }
-  pause();
-  S.exporting = true; refreshUI();
-  $('exportStart').disabled = true; $('exportResult').hidden = true;
-  $('exportStatus').textContent = '録画中…この画面のままお待ちください';
-  $('exportBar').style.width = '0%';
-  await seekAll(0);
-  renderExport();
-  const stream = $('exportCanvas').captureStream(30);
-  let rec;
-  try { rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 6000000 } : { videoBitsPerSecond: 6000000 }); }
-  catch (e) { rec = new MediaRecorder(stream); }
-  const chunks = [];
-  rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
-  S.rec = { rec, chunks, mime: rec.mimeType || mime || 'video/webm' };
-  rec.start(250);
-  const hold0 = performance.now() + 400; // 最初に0.4秒だけ静止画
-  S.playing = true; S.holdUntil = 0; S.lastTs = performance.now();
-  const pre = () => {
-    if (!S.exporting) return;
-    renderExport();
-    if (performance.now() < hold0) { requestAnimationFrame(pre); return; }
-    startVideos();
-    S.lastTs = performance.now();
-    loop();
-  };
-  requestAnimationFrame(pre);
-}
-function finishExport() {
-  S.playing = false;
-  cancelAnimationFrame(S.raf);
-  const { rec, chunks, mime } = S.rec;
-  rec.onstop = () => {
-    const type = mime.split(';')[0];
-    const blob = new Blob(chunks, { type });
-    const ext = type.includes('mp4') ? 'mp4' : 'webm';
-    const d = new Date(), p = n => String(n).padStart(2, '0');
-    S.fname = 'darts_3nage_' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '_' + p(d.getHours()) + p(d.getMinutes()) + '.' + ext;
-    if (S.blob) URL.revokeObjectURL($('exportVideo').src);
-    S.blob = blob;
-    const url = URL.createObjectURL(blob);
-    $('exportVideo').src = url;
-    $('dlLink').href = url; $('dlLink').download = S.fname;
-    $('exportResult').hidden = false;
-    $('exportBar').style.width = '100%';
-    $('exportStatus').textContent = ext === 'mp4' ? '完了しました。' : '完了しました（WebM形式）。インスタに投稿できない場合は、変換アプリでMP4にしてください。';
-    $('exportStart').disabled = false;
-    S.exporting = false; refreshUI();
-    seekAll(0).then(play);
-  };
-  rec.stop();
-}
-
-/* ---------- イベント ---------- */
-function wire() {
-  const cv = $('mainCanvas');
-  $('pickBtn').addEventListener('click', () => $('fileInput').click());
-  $('fileInput').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) loadFile(f); });
-  $('autoSkip').addEventListener('click', () => {
-    S.abortAI = true;
-    setStatus('自動でそろえるのを止めました。ずれている投をタップしてずらしてください。');
-    restartLoop();
-  });
-
-  cv.addEventListener('pointerdown', e => {
-    if (S.exporting) return;
-    if (!S.slots.length) { $('fileInput').click(); return; }
-    const p = canvasPoint(e);
-    if (S.mosaicMode) {
-      const R = imageRectAt(p);
-      if (!R) return;
-      cv.setPointerCapture(e.pointerId);
-      S.drag = { R, sx: clamp((p.x - R.x) / R.w, 0, 1), sy: clamp((p.y - R.y) / R.h, 0, 1), rect: null };
-      e.preventDefault();
-      return;
-    }
-    const i = hitCell(p);
-    if (i >= 0) selectThrow(i);
-  });
-  cv.addEventListener('pointermove', e => {
-    if (!S.drag) return;
-    const p = canvasPoint(e), R = S.drag.R;
-    const x = clamp((p.x - R.x) / R.w, 0, 1), y = clamp((p.y - R.y) / R.h, 0, 1);
-    S.drag.rect = { x: Math.min(S.drag.sx, x), y: Math.min(S.drag.sy, y), w: Math.abs(x - S.drag.sx), h: Math.abs(y - S.drag.sy) };
-    render();
-  });
-  const endDrag = () => {
-    if (!S.drag) return;
-    const r = S.drag.rect;
-    if (r && r.w > 0.03 && r.h > 0.03) S.mosaic.push(r);
-    S.drag = null;
-    renderMosaicList(); render();
-  };
-  cv.addEventListener('pointerup', endDrag);
-  cv.addEventListener('pointercancel', endDrag);
-
-  document.querySelectorAll('#adjust button[data-d]').forEach(b => b.addEventListener('click', () => nudge(parseFloat(b.dataset.d))));
-  $('playBtn').addEventListener('click', () => { if (S.exporting) return; S.playing ? pause() : play(); });
-  $('posScrub').addEventListener('input', e => { if (S.exporting) return; pause(); seekAll(parseInt(e.target.value, 10) / 1000).then(render); });
-  $('posScrub').addEventListener('change', () => { if (!S.exporting) play(); });
-  $('optRow').addEventListener('click', e => {
-    const b = e.target.closest('button[data-r]'); if (!b || S.exporting) return;
-    S.rate = parseFloat(b.dataset.r);
-    $('optRow').querySelectorAll('button[data-r]').forEach(x => x.classList.toggle('active', x === b));
-    S.slots.forEach(s => { s.video.playbackRate = S.rate; });
-  });
-  $('clipLen').addEventListener('input', e => { S.clipLen = parseFloat(e.target.value); $('clipLenVal').textContent = S.clipLen.toFixed(1) + '秒'; });
-  const setSwitch = (id, on) => {
-    const b = $(id);
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-checked', String(on));
-    b.querySelector('.sw-state').textContent = on ? 'ON' : 'OFF';
-  };
-  $('gridBtn').addEventListener('click', () => {
-    S.showGrid = !S.showGrid;
-    setSwitch('gridBtn', S.showGrid);
-    render();
-    if (!$('exportPanel').hidden) renderExport();
-  });
-  // ボタンを押したことがわかるように、一瞬だけ色を変える
-  document.addEventListener('click', e => {
-    const b = e.target.closest('#adjust button, .tools button, #optRow .chip, #playBtn');
-    if (!b) return;
-    b.classList.add('flash');
-    setTimeout(() => b.classList.remove('flash'), 180);
-  });
-  $('viewSeg').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    S.view = b.dataset.v;
-    [...$('viewSeg').children].forEach(x => x.classList.toggle('active', x === b));
-    layoutMain();
-  });
-
-  $('mosaicBtn').addEventListener('click', () => { if (S.exporting) return; S.mosaicMode ? closeMosaic() : openMosaic(); });
-  $('mosaicStr').addEventListener('input', e => { S.mosaicStr = parseInt(e.target.value, 10); render(); });
-  $('mosaicClear').addEventListener('click', () => { S.mosaic = []; renderMosaicList(); render(); });
-  $('mosaicDone').addEventListener('click', closeMosaic);
-
-  $('exportBtn').addEventListener('click', () => {
-    if (S.exporting) return;
-    if ($('exportPanel').hidden) {
-      closeMosaic();
-      $('exportPanel').hidden = false; $('exportBtn').classList.add('on');
-      renderExport();
-      $('exportPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    } else { $('exportPanel').hidden = true; $('exportBtn').classList.remove('on'); }
-  });
-  $('layoutSeg').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b || S.exporting) return;
-    S.layout = b.dataset.l;
-    [...$('layoutSeg').children].forEach(x => x.classList.toggle('active', x === b));
-    renderExport();
-  });
-  $('exportStart').addEventListener('click', startExport);
-  $('shareBtn').addEventListener('click', async () => {
-    if (!S.blob) return;
-    const file = new File([S.blob], S.fname, { type: S.blob.type });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: '3投くらべ' }); } catch (e) { /* キャンセル */ }
-    } else { $('dlLink').click(); }
-  });
-
-  let rt = 0;
-  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!S.exporting) layoutMain(); }, 200); });
-  document.addEventListener('seeked', () => { if (!S.playing && !S.exporting) render(); }, true);
-}
-wire();
-refreshUI();
-layoutMain();
+/* ===== 公開するときに書き換えるのはここだけ =====
+   url / key : Supabase の Project URL と公開用キー（anon / publishable）。secret や service_role は入れない。
+   広告と楽天アフィリエイトIDは、ページ下の「管理」から設定する。 */
+const CONFIG={url:'https://ojanyepdqzvoayvcfcrg.supabase.co',key:'sb_publishable_cLGdS7bixA0lbBw4WbYFEg_1otpArzq'};
+/* 楽天IDを入れたときに、質問の言葉に合わせて自動で出す商品。[質問に含まれる言葉, 表示する文, 楽天での検索語] */
+const GOODS=[
+[/静か|うるさ|騒音|防音|音が|夜/,'静かに投げられるボードを見る','ダーツライブ ZEROボード'],
+[/グリップ|握|滑|バレル|マイダーツ/,'握りやすいバレルを見る','ダーツ バレル'],
+[/フライト|シャフト|羽/,'フライトとシャフトを見る','ダーツ フライト シャフト'],
+[/チップ|折れ|先端/,'折れにくいチップを見る','ダーツ チップ'],
+[/家で|自宅|家ダーツ|ボード/,'家用のダーツボードを見る','ダーツボード 家庭用'],
+[/始め|初めて|最初|初心者/,'はじめてのダーツセットを見る','ダーツセット 初心者']];
 </script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* ダーツボードと3本の矢 */
+{const N=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5],pt=(r,a)=>{a=(a-90)*Math.PI/180;return(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)},
+ seg=(a,b,i,c)=>{const s=i*18-9,e=s+18;return`<path d="M${pt(b,s)}A${b} ${b} 0 0 1 ${pt(b,e)}L${pt(a,e)}A${a} ${a} 0 0 0 ${pt(a,s)}Z" fill="${c}"/>`};
+ let h='<circle r="278" fill="#121214"/><circle r="277" fill="none" stroke="#3a3a40" stroke-width="2"/>';
+ N.forEach((n,i)=>{const d=i%2,p=d?'#e8dcc0':'#1d1d20',q=d?'#138a55':'#d92f27';h+=seg(18,130,i,p)+seg(130,144,i,q)+seg(144,212,i,p)+seg(212,228,i,q);
+  const[x,y]=pt(252,i*18).split(' ');h+=`<text x="${x}" y="${y}" fill="#d9d6cf" font-size="27" font-weight="700" font-family="Arial Narrow,Arial" text-anchor="middle" dominant-baseline="central">${n}</text>`});
+ h+='<g fill="none" stroke="#8d8d92" stroke-width="1">'+[130,144,212,228].map(r=>`<circle r="${r}"/>`).join('')+N.map((_,i)=>`<path d="M${pt(18,i*18-9)}L${pt(228,i*18-9)}"/>`).join('')+'</g><circle r="19" fill="#138a55" stroke="#8d8d92"/><circle r="9" fill="#d92f27"/>';
+ for(const[x,y,a]of[[-3,1,28],[8,-5,38],[2,9,20]])h+=`<g transform="translate(${x} ${y})"><g transform="translate(9 9) rotate(${a+8})" fill="#000" opacity=".4"><path d="M-3-5h6v105l15 22v38H-18v-38L-3 100z"/></g><g transform="rotate(${a}) scale(1 -1)"><path d="M-.9 0h1.8v-14h-1.8z" fill="#ddd"/><rect x="-4.5" y="-66" width="9" height="53" rx="2" fill="#b9bcc2"/><rect x="0" y="-66" width="4.5" height="53" rx="2" fill="#777b83"/><path d="M-4.5-24h9M-4.5-30h9M-4.5-36h9M-4.5-42h9M-4.5-48h9M-4.5-54h9" stroke="#4a4d54" stroke-width="2"/><rect x="-2" y="-104" width="4" height="38" fill="#111"/><path d="M0-98L18-116V-150H0z" fill="#ff4b3e"/><path d="M0-98L-18-116V-150H0z" fill="#b8261c"/></g></g>`;
+ $('bd').innerHTML=h}
+
+const LIVE=!!(CONFIG.url&&CONFIG.key),FL=['ひみつ','初心者','C','CC','B','BB','A','AA','SA'];
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem('hd_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('hd_'+k,JSON.stringify(v))}catch{}}};
+const uid=()=>'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+let me=ls.get('me');if(!me)ls.set('me',me=uid());
+const mine=ls.get('mine',[]),niced=ls.get('nice',[]);
+const ago=m=>new Date(Date.now()-m*6e4).toISOString();
+let mem=ls.get('demo',null)||[
+{id:'s1',body:'家で投げるとうるさいと怒られる。静かにする方法ある？',flight:'B',created_at:ago(18),replies:[]},
+{id:'s2',body:'グリップって強く握る？ 軽く持つ？',flight:'初心者',created_at:ago(95),replies:[{id:'s2a',body:'落ちない程度に添えるだけにしたら、左へのズレが減りました。',flight:'A',nice:4,created_at:ago(70)},{id:'s2b',body:'毎回同じ強さで持てるなら、どっちでもいいと思う。',flight:'BB',nice:1,created_at:ago(52)}]},
+{id:'s3',body:'一人でダーツバーに行っても大丈夫？',flight:'C',created_at:ago(340),replies:[{id:'s3a',body:'平日の早い時間は空いてることが多いです。',flight:'B',nice:2,created_at:ago(300)}]}];
+const put=()=>ls.set('demo',mem);
+const demo={async board(){return JSON.parse(JSON.stringify(mem))},
+ async post(a){const x={id:uid(),body:a.p_body,flight:a.p_flight,created_at:ago(0),video:a.p_video};a.p_parent?mem.find(q=>q.id===a.p_parent).replies.push({...x,nice:0}):mem.unshift({...x,replies:[]});put();return x.id},
+ async nice({p_id}){for(const q of mem)for(const r of q.replies)if(r.id===p_id)r.nice++;put()},
+ async remove({p_id}){mem=mem.filter(q=>q.id!==p_id);for(const q of mem)q.replies=q.replies.filter(r=>r.id!==p_id);put()},async report(){},
+ async ads(){return ls.get('ads',{rakuten:'',items:[]})},
+ async admin_board(){return{ok:true,posts:await demo.board()}},async admin_remove(a){await demo.remove(a);return{ok:true}},async admin_show(){return{ok:true}},
+ async admin_ad_save(a){const d=await demo.ads(),x={id:a.p_id||uid(),words:a.p_words,label:a.p_label,url:a.p_url},i=d.items.findIndex(y=>y.id===a.p_id);i<0?d.items.unshift(x):d.items[i]=x;ls.set('ads',d);return{ok:true}},
+ async admin_ad_remove({p_id}){const d=await demo.ads();d.items=d.items.filter(x=>x.id!==p_id);ls.set('ads',d);return{ok:true}},
+ async admin_rakuten({p_value}){const d=await demo.ads();d.rakuten=p_value;ls.set('ads',d);return{ok:true}}};
+/* 管理モード：合言葉はこのタブを閉じるまでだけ覚える */
+let pass=null;try{pass=sessionStorage.getItem('hd_pass')}catch{}
+const keep=p=>{pass=p;try{p===null?sessionStorage.removeItem('hd_pass'):sessionStorage.setItem('hd_pass',p)}catch{}};
+async function adm(fn,args={}){const r=await call('admin_'+fn,{p_pass:pass,...args});if(!r?.ok){keep(null);throw Error('pass')}return r}
+const clips=new Map;
+/* 動画：本番は Supabase の保管場所へ。期限切れの動画は、開いた人の画面が自動で片づける */
+const store=(p,o)=>fetch(CONFIG.url.replace(/\/+$/,'')+'/storage/v1/object/dq'+p,{...o,headers:{apikey:CONFIG.key,...(CONFIG.key.startsWith('eyJ')?{Authorization:'Bearer '+CONFIG.key}:{}),...o.headers}});
+async function upload(b){const type=b.type.split(';')[0];
+ if(!LIVE){const id=uid();clips.set(id,URL.createObjectURL(b));return id}
+ const name=await call('ticket',{p_type:type,p_key:me});
+ if(!(await store('/'+name,{method:'POST',body:b,headers:{'Content-Type':type}})).ok)throw Error('video');return name}
+const src=v=>LIVE?CONFIG.url.replace(/\/+$/,'')+'/storage/v1/object/public/dq/'+encodeURIComponent(v):clips.get(v);
+async function tidy(){if(LIVE)try{const l=await call('trash');if(l?.length)await store('',{method:'DELETE',body:JSON.stringify({prefixes:l}),headers:{'Content-Type':'application/json'}})}catch{}}
+async function call(fn,args={}){
+ if(!LIVE)return demo[fn](args);
+ const r=await fetch(CONFIG.url.replace(/\/+$/,'')+'/rest/v1/rpc/dq_'+fn,{method:'POST',headers:{apikey:CONFIG.key,'Content-Type':'application/json'},body:JSON.stringify(args)});
+ const t=await r.text(),d=t?JSON.parse(t):null;if(!r.ok)throw Error(d?.message||'');return d}
+const why=e=>({pass:'合言葉がちがいます。10回まちがえると1時間入れなくなります。',adurl:'リンクは https:// で始まるものを1つだけ入れてください。',adlabel:'表示する文を入れてください。',rate:'投稿が続いています。少し待ってください。',url:'URLは投稿できません。',empty:'内容を書いてください。',gone:'この投稿はもうありません。',full:'今は動画の置き場がいっぱいです。動画を外すと質問できます。',video:'動画を送れませんでした。もう一度お試しください。'})[e.message]||'送れませんでした。もう一度お試しください。';
+const when=t=>{const m=Math.max(0,(Date.now()-new Date(t))/6e4);return m<1?'たった今':m<60?(m|0)+'分前':m<1440?(m/60|0)+'時間前':(m/1440|0)+'日前'};
+const head=x=>`<div class="m"><span class="f ${/^(AA|SA)$/.test(x.flight)?'S':x.flight==='A'?'A':''}">${esc(/^[A-Z]/.test(x.flight)?x.flight+'フラ':x.flight==='ひみつ'?'名無し':x.flight)}</span>${when(x.created_at)}</div><p class="t">${esc(x.body)}</p>`;
+const mod=x=>pass!==null?`<button data-a="del" data-id="${esc(x.id)}">消す</button>${x.hidden?`<button data-a="show" data-id="${esc(x.id)}">戻す</button><span class="hid">通報で非表示</span>`:''}`:mine.includes(x.id)?`<button data-a="del" data-id="${esc(x.id)}">消す</button>`:`<button data-a="rep" data-id="${esc(x.id)}">通報</button>`;
+let tm;const toast=s=>{$('toast').textContent=s;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,2400)};
+let qs=null,to=null,yes,vid=null;const open=new Set;
+let ads={rakuten:'',items:[]};
+/* 質問の言葉に合う広告 → 楽天の自動リンク → 言葉なしの広告（4件に1回）の順で、1行だけ */
+const shop=(q,i)=>{const hit=ads.items.filter(a=>a.words.split(/[、,，\s]+/).some(w=>w&&q.body.includes(w))),any=ads.items.filter(a=>!a.words.trim());let u,l,g;
+ if(hit.length)({url:u,label:l}=hit[i%hit.length]);
+ else if(ads.rakuten&&(g=GOODS.find(g=>g[0].test(q.body)))){const s='https://search.rakuten.co.jp/search/mall/'+encodeURIComponent(g[2])+'/';u=`https://hb.afl.rakuten.co.jp/hgc/${ads.rakuten}/?pc=${encodeURIComponent(s)}`;l=g[1]}
+ else if(any.length&&i%4===1)({url:u,label:l}=any[(i>>2)%any.length]);
+ return/^https:\/\//.test(u||'')?`<a class="ad" target="_blank" rel="sponsored noopener" href="${esc(u)}"><small>広告</small>${esc(l)}</a>`:''};
+function draw(){$('feed').innerHTML=qs.map((q,i)=>{const rs=[...q.replies].sort((a,b)=>b.nice-a.nice||new Date(a.created_at)-new Date(b.created_at)),n=open.has(q.id)?rs.length:2;
+ return`<li>${head(q)}${q.video&&src(q.video)?`<button class="vb" data-big aria-label="動画を大きく見る"><video src="${esc(src(q.video))}#t=0.1" playsinline muted loop preload="metadata"></video><span>大きく見る</span></button>`:q.expired?'<p class="dim" style="margin:6px 0">動画は1日たったので消えました</p>':''}${rs.slice(0,n).map(r=>`<div class="p">${head(r)}<div class="b"><button data-a="nice" data-id="${esc(r.id)}" ${niced.includes(r.id)||mine.includes(r.id)?'disabled':''}>ナイス ${+r.nice}</button>${mod(r)}</div></div>`).join('')}<div class="b"><button class="an" data-a="ans" data-id="${esc(q.id)}">答える</button>${rs.length>n?`<button data-a="more" data-id="${esc(q.id)}">ほか${rs.length-n}件</button>`:''}${mod(q)}</div>${shop(q,i)}</li>`}).join('')||'<li>最初の質問を書いてみませんか？</li>'}
+async function load(){$('am').hidden=pass===null;try{const[b,a]=await Promise.all([pass===null?call('board'):adm('board').then(r=>r.posts),call('ads').catch(()=>ads)]);qs=b||[];ads=a||ads;draw()}catch(x){if(x.message==='pass'){toast('管理モードが終わりました');return load()}if(!qs)$('feed').innerHTML='<li>読み込めませんでした。<button data-a="load" class="an">もう一度</button></li>'}}
+async function send(e,p,parent){e.preventDefault();const t=$(p+'-body'),b=e.target.querySelector('.go:last-of-type'),er=$(p+'-err'),v=t.value.trim();er.textContent='';
+ try{if(!v)throw Error('empty');if(/https?:|www\.|\.(com|net|jp|xyz)([^a-z]|$)/i.test(v))throw Error('url');
+  b.disabled=true;let name=null;if(!parent&&vid){b.textContent='送信中…';name=await upload(vid)}const id=await call('post',{p_parent:parent,p_body:v,p_flight:$(p+'-fl').value,p_key:me,p_video:name});if(!parent)attach(null);mine.push(id);ls.set('mine',mine);
+  const f=$(p+'-fl').value;ls.set('fl',f);$('q-fl').value=$('r-fl').value=f;
+  t.value='';t.dispatchEvent(new Event('input',{bubbles:true}));if(parent){open.add(parent);$('re').close()}toast(parent?'答えました':'質問しました');await load()}catch(x){er.textContent=why(x)}b.disabled=false;b.textContent=parent?'答える':'質問する'}
+function attach(b){vid=b;const v=$('pv').querySelector('video');if(v.src)URL.revokeObjectURL(v.src);v.removeAttribute('src');if(b)v.src=URL.createObjectURL(b);$('pv').hidden=!b;$('at').hidden=!!b}
+$('at').onclick=()=>{location.hash='form'};$('pv-x').onclick=()=>attach(null);
+addEventListener('message',e=>{const b=e.data?.blob;if(e.source!==$('fc').firstChild?.contentWindow||e.data?.type!=='dq-video'||!(b instanceof Blob)||!/^video\/(mp4|webm)/.test(b.type))return;
+ location.hash='qa-top';tab();if(b.size>15e6)return toast('動画が大きすぎます。「1投の長さ」を短くしてください。');attach(b);$('ask').scrollIntoView({block:'center'});$('q-body').focus({preventScroll:true})});
+for(const i of['q-fl','r-fl']){$(i).innerHTML=FL.map(f=>`<option value="${f}">${f==='ひみつ'?'フライト':/^[A-Z]/.test(f)?f+'フラ':f}</option>`).join('');$(i).value=ls.get('fl','ひみつ')}
+$('ask').onsubmit=e=>send(e,'q',null);$('ans').onsubmit=e=>send(e,'r',to);
+$('re-x').onclick=()=>$('re').close();$('ok-n').onclick=()=>$('ok').close();$('ok-y').onclick=()=>{$('ok').close();yes()};
+const sure=(t,b,f)=>{$('ok-t').textContent=t;$('ok-y').textContent=b;yes=f;$('ok').showModal()};
+$('feed').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const{a,id}=b.dataset;
+ const run=async(fn,g,msg)=>{b.disabled=true;try{await(fn.startsWith('admin_')?adm(fn.slice(6),g):call(fn,g));if(msg)toast(msg);await load()}catch(x){b.disabled=false;toast(why(x))}};
+ if(a==='load')load();
+ if(a==='more'){open.add(id);draw()}
+ if(a==='ans'){to=id;$('re-q').textContent=qs.find(q=>q.id===id).body;$('re').showModal();$('r-body').focus()}
+ if(a==='nice'){niced.push(id);ls.set('nice',niced);run('nice',{p_id:id,p_key:me})}
+ if(a==='del')sure('この投稿を消しますか？ 質問を消すと、答えも一緒に消えます。','消す',()=>pass===null?run('remove',{p_id:id,p_key:me},'消しました'):run('admin_remove',{p_id:id},'消しました'));
+ if(a==='show')run('admin_show',{p_id:id},'もう一度表示しました');
+ if(a==='rep')sure('この投稿を通報しますか？ 3人が通報すると自動で隠れます。','通報する',()=>run('report',{p_id:id},LIVE?'通報しました':'お試し版では送信されません'))};
+/* 管理画面 */
+let edit=null;
+function fill(x){edit=x?.id||null;$('ad-l').value=x?.label||'';$('ad-u').value=x?.url||'';$('ad-w').value=x?.words||'';$('ad-x').hidden=!x;$('ad-go').textContent=x?'直す':'追加する';$('ad-err').textContent=''}
+async function panel(){$('lg').hidden=pass!==null;$('ap').hidden=pass===null;if(pass===null)return;
+ try{ads=await call('ads')||ads}catch{}
+ $('rk').value=ads.rakuten;$('al').innerHTML=ads.items.map(x=>`<li><b>${esc(x.label)}</b><div class="dim">${x.words?'言葉：'+esc(x.words):'ときどき出る'}<br>${esc(x.url)}</div><div class="b"><button data-e="${esc(x.id)}">直す</button><button data-d="${esc(x.id)}">消す</button></div></li>`).join('')||'<li class="dim">追加した広告はまだありません。</li>'}
+$('lg').onsubmit=async e=>{e.preventDefault();$('lg-err').textContent='';const b=e.target.querySelector('.go');b.disabled=true;keep($('pw').value);try{await adm('board');$('pw').value='';toast('管理モードにしました')}catch(x){keep(null);$('lg-err').textContent=why(x)}b.disabled=false;panel()};
+$('af').onsubmit=async e=>{e.preventDefault();const l=$('ad-l').value.trim(),u=$('ad-u').value.trim(),b=$('ad-go');$('ad-err').textContent='';b.disabled=true;
+ try{if(!l)throw Error('adlabel');if(!/^https:\/\/[^\s"<>]+$/.test(u))throw Error('adurl');await adm('ad_save',{p_id:edit,p_words:$('ad-w').value.trim(),p_label:l,p_url:u});toast(edit?'直しました':'広告を追加しました');fill();await panel()}catch(x){$('ad-err').textContent=why(x);if(x.message==='pass')panel()}b.disabled=false};
+$('ad-x').onclick=()=>fill();
+$('al').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.e){fill(ads.items.find(x=>x.id===b.dataset.e));$('af').scrollIntoView({block:'center'})}
+ else sure('この広告を消しますか？','消す',async()=>{try{await adm('ad_remove',{p_id:b.dataset.d});if(edit===b.dataset.d)fill();toast('広告を消しました')}catch(x){toast(why(x))}panel()})};
+$('rf').onsubmit=async e=>{e.preventDefault();const v=$('rk').value.trim();$('rk-err').textContent='';if(!/^[\w.-]*$/.test(v)){$('rk-err').textContent='IDだけを入れてください（英数字と . の並び）。';return}
+ try{await adm('rakuten',{p_value:v});toast('保存しました')}catch(x){$('rk-err').textContent=why(x)}panel()};
+$('ap-x').onclick=$('am-x').onclick=()=>{keep(null);fill();location.hash==='#admin'?panel():load();toast('管理モードを終わりました')};
+
+/* 動画を画面いっぱいに。横に長い動画は高さに合わせて拡大し、横に動かして見る */
+{const v=$('bs').firstChild,z=on=>{$('bs').classList.toggle('z',on);$('b-z').textContent=on?'全体を見る':'拡大する'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-big]');if(!b)return;v.src=b.querySelector('video').src.split('#')[0];$('b-z').hidden=true;$('bs').className='';$('big').showModal();v.play().catch(()=>{})});
+v.onloadedmetadata=()=>{const s=$('bs'),wide=v.videoWidth/v.videoHeight>s.clientWidth/s.clientHeight*1.15;$('b-z').hidden=!wide;z(wide);s.scrollLeft=0};
+v.onplay=v.onpause=()=>$('b-p').textContent=v.paused?'再生':'止める';
+$('b-p').onclick=v.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();
+$('b-z').onclick=()=>z(!$('bs').classList.contains('z'));$('b-x').onclick=()=>$('big').close();
+$('big').onclose=()=>{v.pause();v.removeAttribute('src');v.load()}}
+/* タブ */
+function tab(){const f=location.hash==='#form',ad=location.hash==='#admin';$('qa').hidden=f||ad;$('admin').hidden=!ad;$('fc').hidden=!f;$('n1').toggleAttribute('aria-current',!f&&!ad);$('n2').toggleAttribute('aria-current',f);
+ if(f&&!$('fc').firstChild){const i=document.createElement('iframe');i.src='form.html';i.title='フォームチェッカー';i.allow='web-share; fullscreen; autoplay';$('fc').append(i)}
+ if(ad)panel();else if(!f)load()}
+addEventListener('hashchange',tab);
+$('demo').hidden=$('lg-d').hidden=LIVE;tab();tidy();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
