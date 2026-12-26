@@ -7,7 +7,7 @@
 <meta name="description" content="ダーツの疑問を匿名で気軽に聞ける掲示板と、3投の動画をくらべる無料フォームチェッカー。">
 <meta property="og:title" content="HIKISHI DARTS">
 <meta property="og:description" content="ダーツの疑問、書くだけでOK。無料フォームチェッカーつき。">
-<meta name="claude:search" content="ダーツの疑問を書くだけで質問できる掲示板と、3投の動画を並べて比べるフォームチェッカーを、下のタブで切り替えて使うページ。質問に比較動画も付けられる。黒地に大きなダーツボードと3本の矢、赤いボタン。匿名の相談掲示板、ダーツ練習ツール。">
+<meta name="claude:search" content="ダーツの疑問を書くだけで質問できる掲示板と、3投の動画を並べて比べるフォームチェッカーを、下のタブで切り替えて使うページ。質問に画像や比較動画も付けられる。黒地に大きなダーツボードと3本の矢、赤いボタン。匿名の相談掲示板、ダーツ練習ツール。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0b0b0d;--card:#18181c;--line:#303037;--ink:#f4f1ea;--dim:#aaa8a3;--red:#ff4b3e;--bar:64px}
@@ -40,7 +40,7 @@ select{min-height:44px;background:#26262c;border:0;border-radius:10px;padding:6p
 #ask h2,#fh{font-size:20px;line-height:1.3;margin:0}#ask h2{margin-bottom:10px}
 #ask textarea{background:var(--bg);border:1px solid #55555e;border-radius:10px;padding:12px}
 #ask .r{flex-wrap:wrap}#ask label{font-size:14px;color:var(--dim);display:flex;align-items:center;gap:8px}#ask label select{color:var(--ink)}
-#ask .go{width:100%;min-height:52px;font-size:18px;margin:0}
+#ask #at{width:100%}#ask .go{width:100%;min-height:52px;font-size:18px;margin:0}
 #fh{display:flex;align-items:baseline;gap:10px;margin-top:10px}#fh small{font-size:14px;font-weight:400;color:var(--dim)}
 .st{font-weight:700;font-size:13px;margin-left:auto}.st.no{color:var(--red)}
 .p .al{color:var(--dim);font-size:13px;font-weight:700}
@@ -56,11 +56,13 @@ select{min-height:44px;background:#26262c;border:0;border-radius:10px;padding:6p
 .p{background:var(--card);border-radius:12px;padding:12px 14px 4px;margin-top:8px}
 .ad{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:8px;font-size:15px;color:var(--ink);text-underline-offset:4px}.ad small{font-size:13px;color:var(--dim)}
 .vb{position:relative;display:block;width:100%;padding:0;margin-top:8px;border-radius:12px;overflow:hidden;background:#000}
+.vb img{display:block;width:100%;max-height:420px;object-fit:contain;pointer-events:none}
 .vb video{display:block;width:100%;max-height:420px;object-fit:contain;pointer-events:none}
 .vb span{position:absolute;right:8px;top:8px;background:var(--red);color:#1c0503;font-weight:800;font-size:14px;line-height:1;padding:9px 12px;border-radius:8px}
 #big{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;background:#000;overflow:hidden}
 #big[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
 #bs{overflow:auto hidden;display:flex}#bs video{display:block;margin:auto;width:100%;height:100%;object-fit:contain}
+#bs img{display:block;margin:auto;width:100%;height:100%;object-fit:contain}#bs.pic{overflow:auto}#bs.pic.z{display:block}#bs.pic.z img{width:250%;height:auto;max-width:none}
 #bs.z video{width:auto;max-width:none;flex:none}
 #bb{display:flex;gap:8px;padding:10px 12px 14px}#bb button{flex:1;background:#26262c;border-radius:10px;font-weight:700}#bb .go{background:var(--red)}
 #pv{display:grid;gap:4px;margin-top:8px}#pv button{justify-self:start;padding-left:0;text-decoration:underline}
@@ -76,8 +78,8 @@ select{min-height:44px;background:#26262c;border:0;border-radius:10px;padding:6p
 <form id="ask">
 <h2>質問を書く</h2>
 <textarea id="q-body" rows="3" maxlength="300" aria-label="質問" placeholder="例：グリップは強く握る？ 軽く持つ？"></textarea>
-<div id="pv" hidden><button type="button" class="vb" data-big aria-label="動画を大きく見る"><video playsinline muted loop autoplay></video><span>大きく見る</span></button><p class="dim" style="margin:0">誰でも見られます。質問から7日で消えます。顔や家の中が写っていないか確認してください。</p><button type="button" id="pv-x">動画を外す</button></div>
-<div class="r"><label>あなたのフライト<select id="q-fl"></select></label><button class="go">質問する</button></div>
+<div id="pv" hidden><button type="button" class="vb" data-big aria-label="大きく見る"><video playsinline muted loop autoplay></video><img alt="付ける画像" hidden><span>大きく見る</span></button><p class="dim" style="margin:0">誰でも見られます。質問から7日で消えます。顔や家の中が写っていないか確認してください。</p><button type="button" id="pv-x">外す</button></div>
+<div class="r"><label>あなたのフライト<select id="q-fl"></select></label><input type="file" id="img-o" accept="image/*" hidden><button type="button" class="at" id="at">＋ 画像を付ける（なくてもOK）</button><button class="go">質問する</button></div>
 <p class="err" id="q-err" role="alert"></p>
 </form>
 <p class="dim" id="demo" style="margin:10px 2px 0" hidden>お試し版：投稿は見本です。書いた内容はこの端末にだけ残り、動画は画面を閉じると消えます。</p>
@@ -87,10 +89,10 @@ select{min-height:44px;background:#26262c;border:0;border-radius:10px;padding:6p
 <h2 id="fh">みんなの質問<small>投稿から7日で消えます</small></h2>
 <ul id="feed"></ul>
 <details class="dim" id="rule"><summary>ルールとプライバシー</summary>
-<p>匿名で使えます。フライトは自己申告です。個人情報、悪口、宣伝、他人が写った動画の無断投稿は禁止です。運営者が合わないと判断した投稿は削除します。3人から通報された投稿は自動で隠れます。</p>
-<p>保存するのは、投稿の文、フライト、付けた動画です。いたずら防止のため、接続元と端末の印を、元に戻せない形に変えて保存します。質問、答え、動画は、質問から7日で自動的に消えます。アクセス数を数えるため、端末の印も同じ形で90日間保存します。自分の投稿は、投稿した端末から直したり消したりできます。</p>
+<p>匿名で使えます。フライトは自己申告です。個人情報、悪口、宣伝、他人が写った画像や動画の無断投稿、他人の作品の転載は禁止です。運営者が合わないと判断した投稿は削除します。3人から通報された投稿は自動で隠れます。</p>
+<p>保存するのは、投稿の文、フライト、付けた画像や動画です。写真の撮影場所などの情報は、送る前に消します。いたずら防止のため、接続元と端末の印を、元に戻せない形に変えて保存します。質問、答え、画像、動画は、質問から7日で自動的に消えます。アクセス数を数えるため、端末の印も同じ形で90日間保存します。自分の投稿は、投稿した端末から直したり消したりできます。</p>
 <p>商品リンクにはアフィリエイト広告が含まれ、購入されると運営者に報酬が入ることがあります。投稿の削除依頼や問い合わせは、Instagramのメッセージで受け付けます。</p></details>
-<p class="dim">運営 <a href="https://www.instagram.com/hikishidarts/" style="color:inherit">@hikishidarts</a>　<a href="#admin" style="color:inherit">管理</a>　ver.1.4</p>
+<p class="dim">運営 <a href="https://www.instagram.com/hikishidarts/" style="color:inherit">@hikishidarts</a>　<a href="#admin" style="color:inherit">管理</a>　ver.1.5</p>
 </div>
 </main>
 
@@ -138,7 +140,7 @@ dialog::backdrop{background:#000b}
 <div class="r"><select id="r-fl" aria-label="あなたのフライト"></select><button type="button" id="re-x">やめる</button><button class="go">答える</button></div>
 <p class="err" id="r-err" role="alert"></p></form></dialog>
 <dialog id="ok"><p id="ok-t" style="margin-top:0"></p><div class="r"><button id="ok-n">やめる</button><button class="go" id="ok-y"></button></div></dialog>
-<dialog id="big" aria-label="動画"><div id="bs"><video playsinline muted loop></video></div><div id="bb"><button id="b-p">止める</button><button id="b-z">全体を見る</button><button id="b-x" class="go">閉じる</button></div></dialog>
+<dialog id="big" aria-label="大きな表示"><div id="bs"><video playsinline muted loop></video><img alt="質問に付いた画像" hidden></div><div id="bb"><button id="b-p">止める</button><button id="b-z">全体を見る</button><button id="b-x" class="go">閉じる</button></div></dialog>
 <div id="toast" role="status" hidden></div>
 
 <script>
@@ -199,7 +201,7 @@ const clips=new Map;
 /* 動画：本番は Supabase の保管場所へ。期限切れの動画は、開いた人の画面が自動で片づける */
 const store=(p,o)=>fetch(CONFIG.url.replace(/\/+$/,'')+'/storage/v1/object/dq'+p,{...o,headers:{apikey:CONFIG.key,...(CONFIG.key.startsWith('eyJ')?{Authorization:'Bearer '+CONFIG.key}:{}),...o.headers}});
 async function upload(b){const type=b.type.split(';')[0];
- if(!LIVE){const id=uid();clips.set(id,URL.createObjectURL(b));return id}
+ if(!LIVE){const id=uid()+(type==='image/jpeg'?'.jpg':'');clips.set(id,URL.createObjectURL(b));return id}
  const name=await call('ticket',{p_type:type,p_key:me});
  if(!(await store('/'+name,{method:'POST',body:b,headers:{'Content-Type':type}})).ok)throw Error('video');return name}
 const src=v=>LIVE?CONFIG.url.replace(/\/+$/,'')+'/storage/v1/object/public/dq/'+encodeURIComponent(v):clips.get(v);
@@ -208,7 +210,7 @@ async function call(fn,args={}){
  if(!LIVE)return demo[fn](args);
  const r=await fetch(CONFIG.url.replace(/\/+$/,'')+'/rest/v1/rpc/dq_'+fn,{method:'POST',headers:{apikey:CONFIG.key,'Content-Type':'application/json'},body:JSON.stringify(args)});
  const t=await r.text(),d=t?JSON.parse(t):null;if(!r.ok)throw Error(d?.message||'');return d}
-const why=e=>({pass:'合言葉がちがいます。10回まちがえると1時間入れなくなります。',adurl:'リンクは https:// で始まるものを1つだけ入れてください。',adlabel:'表示する文を入れてください。',rate:'投稿が続いています。少し待ってください。',url:'URLは投稿できません。',empty:'内容を書いてください。',gone:'この投稿はもうありません。',full:'今は動画の置き場がいっぱいです。動画を外すと質問できます。',video:'動画を送れませんでした。もう一度お試しください。'})[e.message]||'送れませんでした。もう一度お試しください。';
+const why=e=>({pass:'合言葉がちがいます。10回まちがえると1時間入れなくなります。',adurl:'リンクは https:// で始まるものを1つだけ入れてください。',adlabel:'表示する文を入れてください。',rate:'投稿が続いています。少し待ってください。',url:'URLは投稿できません。',empty:'内容を書いてください。',gone:'この投稿はもうありません。',full:'今は画像と動画の置き場がいっぱいです。外すと質問できます。',video:'画像や動画を送れませんでした。もう一度お試しください。'})[e.message]||'送れませんでした。もう一度お試しください。';
 const when=t=>{const m=Math.max(0,(Date.now()-new Date(t))/6e4);return m<1?'たった今':m<60?(m|0)+'分前':m<1440?(m/60|0)+'時間前':(m/1440|0)+'日前'};
 const head=(x,t='')=>`<div class="m"><span class="f ${/^(AA|SA)$/.test(x.flight)?'S':x.flight==='A'?'A':''}">${esc(/^[A-Z]/.test(x.flight)?x.flight+'フラ':x.flight==='ひみつ'?'名無し':x.flight)}</span>${when(x.created_at)}${x.edited?'・編集済み':''}${t}</div><p class="t">${esc(x.body)}</p>`;
 const mod=x=>(mine.includes(x.id)?`<button data-a="edit" data-id="${esc(x.id)}">直す</button>`:'')+(pass!==null?`<button data-a="del" data-id="${esc(x.id)}">消す</button>${x.hidden?`<button data-a="show" data-id="${esc(x.id)}">戻す</button><span class="hid">通報で非表示</span>`:''}`:mine.includes(x.id)?`<button data-a="del" data-id="${esc(x.id)}">消す</button>`:`<button data-a="rep" data-id="${esc(x.id)}">通報</button>`);
@@ -222,14 +224,23 @@ const shop=(q,i)=>{const hit=ads.items.filter(a=>a.words.split(/[、,，\s]+/).s
  else if(any.length&&i%4===1)({url:u,label:l}=any[(i>>2)%any.length]);
  return/^https:\/\//.test(u||'')?`<a class="ad" target="_blank" rel="sponsored noopener" href="${esc(u)}"><small>広告</small>${esc(l)}</a>`:''};
 function draw(){$('feed').innerHTML=qs.map((q,i)=>{const rs=[...q.replies].sort((a,b)=>b.nice-a.nice||new Date(a.created_at)-new Date(b.created_at)),n=open.has(q.id)?rs.length:2;
- return`<li>${head(q,rs.length?`<span class="st">答え ${rs.length}件</span>`:'<span class="st no">答え募集中</span>')}${q.video&&src(q.video)?`<button class="vb" data-big aria-label="動画を大きく見る"><video src="${esc(src(q.video))}#t=0.1" playsinline muted loop preload="metadata"></video><span>大きく見る</span></button>`:''}${rs.slice(0,n).map(r=>`<div class="p"><div class="al">答え</div>${head(r)}<div class="b"><button data-a="nice" data-id="${esc(r.id)}" ${niced.includes(r.id)||mine.includes(r.id)?'disabled':''}>ナイス ${+r.nice}</button>${mod(r)}</div></div>`).join('')}<div class="b"><button class="an" data-a="ans" data-id="${esc(q.id)}">この質問に答える</button>${rs.length>n?`<button data-a="more" data-id="${esc(q.id)}">答えをあと${rs.length-n}件見る</button>`:''}${mod(q)}</div>${shop(q,i)}</li>`}).join('')||`<li>まだ質問がありません。最初の1つを聞いてみませんか？<div class="dim">押すと上の欄に入ります。書き換えて使ってください。</div><div id="ex">${['家で静かに投げる方法はある？','最初のマイダーツは何を選べばいい？','一人でダーツバーに行っても大丈夫？'].map(t=>`<button data-a="ex">${t}</button>`).join('')}</div></li>`}
+ return`<li>${head(q,rs.length?`<span class="st">答え ${rs.length}件</span>`:'<span class="st no">答え募集中</span>')}${q.video&&src(q.video)?`<button class="vb" data-big aria-label="大きく見る">${/\.jpg$/.test(q.video)?`<img src="${esc(src(q.video))}" alt="質問に付いた画像" loading="lazy">`:`<video src="${esc(src(q.video))}#t=0.1" playsinline muted loop preload="metadata"></video>`}<span>大きく見る</span></button>`:''}${rs.slice(0,n).map(r=>`<div class="p"><div class="al">答え</div>${head(r)}<div class="b"><button data-a="nice" data-id="${esc(r.id)}" ${niced.includes(r.id)||mine.includes(r.id)?'disabled':''}>ナイス ${+r.nice}</button>${mod(r)}</div></div>`).join('')}<div class="b"><button class="an" data-a="ans" data-id="${esc(q.id)}">この質問に答える</button>${rs.length>n?`<button data-a="more" data-id="${esc(q.id)}">答えをあと${rs.length-n}件見る</button>`:''}${mod(q)}</div>${shop(q,i)}</li>`}).join('')||`<li>まだ質問がありません。最初の1つを聞いてみませんか？<div class="dim">押すと上の欄に入ります。書き換えて使ってください。</div><div id="ex">${['家で静かに投げる方法はある？','最初のマイダーツは何を選べばいい？','一人でダーツバーに行っても大丈夫？'].map(t=>`<button data-a="ex">${t}</button>`).join('')}</div></li>`}
 async function load(){$('am').hidden=pass===null;try{const[b,a]=await Promise.all([pass===null?call('board'):adm('board').then(r=>r.posts),call('ads').catch(()=>ads)]);qs=b||[];ads=a||ads;draw()}catch(x){if(x.message==='pass'){toast('管理モードが終わりました');return load()}if(!qs)$('feed').innerHTML='<li>読み込めませんでした。<button data-a="load" class="an">もう一度</button></li>'}}
 async function send(e,p,parent){e.preventDefault();const t=$(p+'-body'),b=e.target.querySelector('.go:last-of-type'),er=$(p+'-err'),v=t.value.trim();er.textContent='';
  try{if(!v)throw Error('empty');if(/https?:|www\.|\.(com|net|jp|xyz)([^a-z]|$)/i.test(v))throw Error('url');
   b.disabled=true;let name=null;if(!parent&&vid){b.textContent='送信中…';name=await upload(vid)}const id=await call('post',{p_parent:parent,p_body:v,p_flight:$(p+'-fl').value,p_key:me,p_video:name});if(!parent)attach(null);mine.push(id);ls.set('mine',mine);
   const f=$(p+'-fl').value;ls.set('fl',f);$('q-fl').value=$('r-fl').value=f;
   t.value='';t.dispatchEvent(new Event('input',{bubbles:true}));if(parent){open.add(parent);$('re').close()}toast(parent?'答えました':'質問しました');await load()}catch(x){er.textContent=why(x)}b.disabled=false;b.textContent=parent?'答える':'質問する'}
-function attach(b){vid=b;const v=$('pv').querySelector('video');if(v.src)URL.revokeObjectURL(v.src);v.removeAttribute('src');if(b)v.src=URL.createObjectURL(b);$('pv').hidden=!b}
+function attach(b){vid=b;const v=$('pv').querySelector('video'),im=$('pv').querySelector('img'),pic=b?.type==='image/jpeg';for(const x of[v,im]){if(x.src)URL.revokeObjectURL(x.src);x.removeAttribute('src')}
+ v.hidden=pic;im.hidden=!pic;if(b)(pic?im:v).src=URL.createObjectURL(b);$('pv').hidden=!b;$('at').hidden=!!b}
+/* 写真は長い辺1600pxまで縮めて作り直す。撮影場所などの情報はここで消える */
+$('at').onclick=()=>$('img-o').click();
+$('img-o').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('q-err').textContent='';$('at').disabled=true;const u=URL.createObjectURL(f);
+ try{const im=new Image;im.src=u;await im.decode();const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+  let b;for(const ql of[.82,.65,.45]){b=await new Promise(r=>c.toBlob(r,'image/jpeg',ql));if(b&&b.size<=1.8e6)break}
+  if(!b||b.size>1.8e6)throw 0;attach(b)}catch{$('q-err').textContent='この画像は読み込めませんでした。別の画像か、スクショを選んでください。'}
+ URL.revokeObjectURL(u);$('at').disabled=false};
 $('pv-x').onclick=()=>attach(null);
 addEventListener('message',e=>{const b=e.data?.blob;if(e.source!==$('fc').firstChild?.contentWindow||e.data?.type!=='dq-video'||!(b instanceof Blob)||!/^video\/(mp4|webm)/.test(b.type))return;
  location.hash='qa-top';tab();if(b.size>15e6)return toast('動画が大きすぎます。「1投の長さ」を短くしてください。');attach(b);$('ask').scrollIntoView({block:'center'});$('q-body').focus({preventScroll:true})});
@@ -276,13 +287,14 @@ $('rf').onsubmit=async e=>{e.preventDefault();const v=$('rk').value.trim();$('rk
 $('ap-x').onclick=$('am-x').onclick=()=>{keep(null);fill();location.hash==='#admin'?panel():load();toast('管理モードを終わりました')};
 
 /* 動画を画面いっぱいに。横に長い動画は高さに合わせて拡大し、横に動かして見る */
-{const v=$('bs').firstChild,z=on=>{$('bs').classList.toggle('z',on);$('b-z').textContent=on?'全体を見る':'拡大する'};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-big]');if(!b)return;v.src=b.querySelector('video').src.split('#')[0];$('b-z').hidden=true;$('bs').className='';$('big').showModal();v.play().catch(()=>{})});
+{const v=$('bs').querySelector('video'),im=$('bs').querySelector('img'),z=on=>{$('bs').classList.toggle('z',on);$('b-z').textContent=on?'全体を見る':'拡大する'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-big]');if(!b)return;const p=[...b.querySelectorAll('img')].find(x=>x.src&&!x.hidden);v.hidden=$('b-p').hidden=!!p;im.hidden=!p;$('bs').className=p?'pic':'';$('b-z').hidden=!p;$('big').showModal();
+ if(p){im.src=p.src;z(false)}else{v.src=b.querySelector('video').src.split('#')[0];v.play().catch(()=>{})}});
 v.onloadedmetadata=()=>{const s=$('bs'),wide=v.videoWidth/v.videoHeight>s.clientWidth/s.clientHeight*1.15;$('b-z').hidden=!wide;z(wide);s.scrollLeft=0};
 v.onplay=v.onpause=()=>$('b-p').textContent=v.paused?'再生':'止める';
 $('b-p').onclick=v.onclick=()=>v.paused?v.play().catch(()=>{}):v.pause();
 $('b-z').onclick=()=>z(!$('bs').classList.contains('z'));$('b-x').onclick=()=>$('big').close();
-$('big').onclose=()=>{v.pause();v.removeAttribute('src');v.load()}}
+$('big').onclose=()=>{im.removeAttribute('src');v.pause();v.removeAttribute('src');v.load()}}
 /* タブ */
 function tab(){const f=location.hash==='#form',ad=location.hash==='#admin';$('qa').hidden=f||ad;$('admin').hidden=!ad;$('fc').hidden=!f;$('n1').toggleAttribute('aria-current',!f&&!ad);$('n2').toggleAttribute('aria-current',f);
  if(f&&!$('fc').firstChild){count('form');const i=document.createElement('iframe');i.src='form.html';i.title='フォームチェッカー';i.allow='web-share; fullscreen; autoplay';$('fc').append(i)}
