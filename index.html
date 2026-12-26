@@ -10,6 +10,7 @@
 <meta name="claude:search" content="ダーツの疑問を書くだけで質問できる掲示板と、3投の動画を並べて比べるフォームチェッカーを、下のタブで切り替えて使うページ。質問に画像や比較動画も付けられる。黒地に大きなダーツボードと3本の矢、赤いボタン。匿名の相談掲示板、ダーツ練習ツール。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&display=swap">
 <style>
+html{touch-action:manipulation}
 :root{color-scheme:dark;--bg:#0b0b0d;--card:#18181c;--line:#303037;--ink:#f4f1ea;--dim:#aaa8a3;--red:#ff4b3e;--bar:64px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -92,14 +93,14 @@ select{min-height:44px;background:#26262c;border:0;border-radius:10px;padding:6p
 <p>匿名で使えます。フライトは自己申告です。個人情報、悪口、宣伝、他人が写った画像や動画の無断投稿、他人の作品の転載は禁止です。運営者が合わないと判断した投稿は削除します。3人から通報された投稿は自動で隠れます。</p>
 <p>保存するのは、投稿の文、フライト、付けた画像や動画です。写真の撮影場所などの情報は、送る前に消します。いたずら防止のため、接続元と端末の印を、元に戻せない形に変えて保存します。質問、答え、画像、動画は、質問から7日で自動的に消えます。アクセス数を数えるため、端末の印も同じ形で90日間保存します。自分の投稿は、投稿した端末から直したり消したりできます。</p>
 <p>商品リンクにはアフィリエイト広告が含まれ、購入されると運営者に報酬が入ることがあります。投稿の削除依頼や問い合わせは、Instagramのメッセージで受け付けます。</p></details>
-<p class="dim">運営 <a href="https://www.instagram.com/hikishidarts/" style="color:inherit">@hikishidarts</a>　ver.1.6</p>
+<p class="dim">運営 <a href="https://www.instagram.com/hikishidarts/" style="color:inherit">@hikishidarts</a>　ver.1.7</p>
 </div>
 </main>
 
 <style>
 #fc{position:fixed;inset:0 0 var(--bar) 0}
 #fc iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
-nav{touch-action:manipulation;position:fixed;z-index:2;inset:auto 0 0 0;height:var(--bar);background:#000;display:grid;grid-template-columns:1fr 1fr}
+nav{position:fixed;z-index:2;inset:auto 0 0 0;height:var(--bar);background:#000;display:grid;grid-template-columns:1fr 1fr}
 nav a{display:grid;place-items:center;color:var(--dim);text-decoration:none;font-weight:700;border-top:3px solid transparent}
 nav a[aria-current]{color:var(--ink);border-color:var(--red)}
 dialog{width:min(600px,100%);max-width:100%;margin:auto auto 0;border:0;border-radius:18px 18px 0 0;background:var(--card);color:var(--ink);padding:18px 16px 24px}
@@ -301,8 +302,8 @@ function tab(){const f=location.hash==='#form',ad=location.hash==='#admin';$('qa
  if(ad)panel();else if(!f)load()}
 addEventListener('hashchange',tab);
 let taps=[];
-document.addEventListener('click',e=>{if(e.clientX<innerWidth-72||e.clientY<innerHeight-72||!e.clientX){taps=[];return}
- const n=Date.now();taps=[...taps.filter(t=>n-t<1500),n];if(taps.length>=3){taps=[];e.preventDefault();e.stopPropagation();location.hash='admin'}},true);
+addEventListener('pointerup',e=>{if(e.clientX>90||e.clientY>90){taps=[];return}
+ const n=Date.now();taps=[...taps.filter(t=>n-t<3000),n];if(taps.length>=5){taps=[];location.hash='admin'}},true);
 $('demo').hidden=$('lg-d').hidden=LIVE;tab();tidy();count('view');
 $('feed').addEventListener('click',e=>{if(e.target.closest('a.ad'))count('ad')});
 }
