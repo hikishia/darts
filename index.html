@@ -43,6 +43,7 @@ select{min-height:44px;background:#26262c;border:0;border-radius:10px;padding:6p
 #ask .r{flex-wrap:wrap}#ask label{font-size:14px;color:var(--dim);display:flex;align-items:center;gap:8px}#ask label select{color:var(--ink)}
 #ask #at{width:100%}#ask .go{width:100%;min-height:52px;font-size:18px;margin:0}
 #fh{display:flex;align-items:baseline;gap:10px;margin-top:10px}#fh small{font-size:14px;font-weight:400;color:var(--dim)}
+.dt{margin:-10px -10px -10px auto;width:44px;height:44px;padding:0;border:0;background:none;color:#a5a5ad;font-size:22px;line-height:1}.st+.dt{margin-left:0}
 .st{font-weight:700;font-size:13px;margin-left:auto}.st.no{color:var(--red)}
 .p .al{color:var(--dim);font-size:13px;font-weight:700}
 #ex{display:grid;gap:8px;margin-top:12px}#ex button{text-align:left;background:var(--card);border-radius:10px;padding:12px 14px}
@@ -90,10 +91,10 @@ select{min-height:44px;background:#26262c;border:0;border-radius:10px;padding:6p
 <h2 id="fh">みんなの質問<small>投稿から7日で消えます</small></h2>
 <ul id="feed"></ul>
 <details class="dim" id="rule"><summary>ルールとプライバシー</summary>
-<p>匿名で使えます。フライトは自己申告です。個人情報、悪口、宣伝、他人が写った画像や動画の無断投稿、他人の作品の転載は禁止です。運営者が合わないと判断した投稿は削除します。3人から通報された投稿は自動で隠れます。</p>
+<p>匿名で使えます。フライトは自己申告です。個人情報、悪口、宣伝、他人が写った画像や動画の無断投稿、他人の作品の転載は禁止です。運営者が合わないと判断した投稿は削除します。おかしな投稿は、右上の「⋯」から通報できます。3人から通報された投稿は自動で隠れます。</p>
 <p>保存するのは、投稿の文、フライト、付けた画像や動画です。写真の撮影場所などの情報は、送る前に消します。いたずら防止のため、接続元と端末の印を、元に戻せない形に変えて保存します。質問、答え、画像、動画は、質問から7日で自動的に消えます。アクセス数を数えるため、端末の印も同じ形で90日間保存します。自分の投稿は、投稿した端末から直したり消したりできます。</p>
 <p>商品リンクにはアフィリエイト広告が含まれ、購入されると運営者に報酬が入ることがあります。投稿の削除依頼や問い合わせは、Instagramのメッセージで受け付けます。</p></details>
-<p class="dim">運営 <a href="https://www.instagram.com/hikishidarts/" style="color:inherit">@hikishidarts</a>　ver.1.7</p>
+<p class="dim">運営 <a href="https://www.instagram.com/hikishidarts/" style="color:inherit">@hikishidarts</a>　ver.1.8</p>
 </div>
 </main>
 
@@ -213,8 +214,10 @@ async function call(fn,args={}){
  const t=await r.text(),d=t?JSON.parse(t):null;if(!r.ok)throw Error(d?.message||'');return d}
 const why=e=>({pass:'合言葉がちがいます。10回まちがえると1時間入れなくなります。',adurl:'リンクは https:// で始まるものを1つだけ入れてください。',adlabel:'表示する文を入れてください。',rate:'投稿が続いています。少し待ってください。',url:'URLは投稿できません。',empty:'内容を書いてください。',gone:'この投稿はもうありません。',full:'今は画像と動画の置き場がいっぱいです。外すと質問できます。',video:'画像や動画を送れませんでした。もう一度お試しください。'})[e.message]||'送れませんでした。もう一度お試しください。';
 const when=t=>{const m=Math.max(0,(Date.now()-new Date(t))/6e4);return m<1?'たった今':m<60?(m|0)+'分前':m<1440?(m/60|0)+'時間前':(m/1440|0)+'日前'};
-const head=(x,t='')=>`<div class="m"><span class="f ${/^(AA|SA)$/.test(x.flight)?'S':x.flight==='A'?'A':''}">${esc(/^[A-Z]/.test(x.flight)?x.flight+'フラ':x.flight==='ひみつ'?'名無し':x.flight)}</span>${when(x.created_at)}${x.edited?'・編集済み':''}${t}</div><p class="t">${esc(x.body)}</p>`;
-const mod=x=>(mine.includes(x.id)?`<button data-a="edit" data-id="${esc(x.id)}">直す</button>`:'')+(pass!==null?`<button data-a="del" data-id="${esc(x.id)}">消す</button>${x.hidden?`<button data-a="show" data-id="${esc(x.id)}">戻す</button><span class="hid">通報で非表示</span>`:''}`:mine.includes(x.id)?`<button data-a="del" data-id="${esc(x.id)}">消す</button>`:`<button data-a="rep" data-id="${esc(x.id)}">通報</button>`);
+const head=(x,t='')=>`<div class="m"><span class="f ${/^(AA|SA)$/.test(x.flight)?'S':x.flight==='A'?'A':''}">${esc(/^[A-Z]/.test(x.flight)?x.flight+'フラ':x.flight==='ひみつ'?'名無し':x.flight)}</span>${when(x.created_at)}${x.edited?'・編集済み':''}${t}${dots(x)}</div><p class="t">${esc(x.body)}</p>`;
+const mod=x=>(mine.includes(x.id)?`<button data-a="edit" data-id="${esc(x.id)}">直す</button>`:'')+(pass!==null?`<button data-a="del" data-id="${esc(x.id)}">消す</button>${x.hidden?`<button data-a="show" data-id="${esc(x.id)}">戻す</button><span class="hid">通報で非表示</span>`:''}`:mine.includes(x.id)?`<button data-a="del" data-id="${esc(x.id)}">消す</button>`:'');
+/* 通報は、押しまちがえないように投稿の右上の「⋯」に分ける */
+const dots=x=>pass===null&&!mine.includes(x.id)?`<button class="dt" data-a="rep" data-id="${esc(x.id)}" aria-label="この投稿を通報する">⋯</button>`:'';
 let tm;const toast=s=>{$('toast').textContent=s;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,2400)};
 let qs=null,to=null,yes,vid=null;const open=new Set;
 let ads={rakuten:'',items:[]};
