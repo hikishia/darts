@@ -80,7 +80,7 @@ select{min-height:44px;background:#26262c;border:0;border-radius:10px;padding:6p
 <form id="ask">
 <h2>質問を書く</h2>
 <textarea id="q-body" rows="3" maxlength="300" aria-label="質問" placeholder="例：グリップは強く握る？ 軽く持つ？"></textarea>
-<div id="pv" hidden><button type="button" class="vb" data-big aria-label="大きく見る"><video playsinline muted loop autoplay></video><img alt="付ける画像" hidden><span>大きく見る</span></button><p class="dim" style="margin:0">誰でも見られます。質問から7日で消えます。顔や家の中が写っていないか確認してください。</p><button type="button" id="pv-x">外す</button></div>
+<div id="pv" hidden><button type="button" class="vb" data-big aria-label="大きく見る"><video playsinline muted loop autoplay></video><img alt="付ける画像" hidden><span>大きく見る</span></button><p class="dim" style="margin:0">誰でも見られます。質問から30日で消えます。顔や家の中が写っていないか確認してください。</p><button type="button" id="pv-x">外す</button></div>
 <div class="r"><label>あなたのフライト<select id="q-fl"></select></label><input type="file" id="img-o" accept="image/*" hidden><button type="button" class="at" id="at">＋ 画像を付ける（なくてもOK）</button><button class="go">質問する</button></div>
 <p class="err" id="q-err" role="alert"></p>
 </form>
@@ -88,13 +88,13 @@ select{min-height:44px;background:#26262c;border:0;border-radius:10px;padding:6p
 <div id="am" class="r" hidden><b>管理モード中</b><a href="#admin" class="at" style="margin-left:auto;padding:10px 14px;color:inherit;text-decoration:none">広告の設定</a><button type="button" class="at" id="am-x">終わる</button></div>
 </div></div>
 <div class="w">
-<h2 id="fh">みんなの質問<small>投稿から7日で消えます</small></h2>
+<h2 id="fh">みんなの質問<small>投稿から30日で消えます</small></h2>
 <ul id="feed"></ul>
 <details class="dim" id="rule"><summary>ルールとプライバシー</summary>
 <p>匿名で使えます。フライトは自己申告です。個人情報、悪口、宣伝、他人が写った画像や動画の無断投稿、他人の作品の転載は禁止です。運営者が合わないと判断した投稿は削除します。おかしな投稿は、右上の「⋯」から通報できます。3人から通報された投稿は自動で隠れます。</p>
-<p>保存するのは、投稿の文、フライト、付けた画像や動画です。写真の撮影場所などの情報は、送る前に消します。いたずら防止のため、接続元と端末の印を、元に戻せない形に変えて保存します。質問、答え、画像、動画は、質問から7日で自動的に消えます。アクセス数を数えるため、端末の印も同じ形で90日間保存します。自分の投稿は、投稿した端末から直したり消したりできます。</p>
+<p>保存するのは、投稿の文、フライト、付けた画像や動画です。写真の撮影場所などの情報は、送る前に消します。いたずら防止のため、接続元と端末の印を、元に戻せない形に変えて保存します。質問、答え、画像、動画は、質問から30日で自動的に消えます。アクセス数を数えるため、端末の印も同じ形で90日間保存します。自分の投稿は、投稿した端末から直したり消したりできます。</p>
 <p>商品リンクにはアフィリエイト広告が含まれ、購入されると運営者に報酬が入ることがあります。投稿の削除依頼や問い合わせは、Instagramのメッセージで受け付けます。</p></details>
-<p class="dim">運営 <a href="https://www.instagram.com/hikishidarts/" style="color:inherit">@hikishidarts</a>　ver.1.8</p>
+<p class="dim">運営 <a href="https://www.instagram.com/hikishidarts/" style="color:inherit">@hikishidarts</a>　ver.1.9</p>
 </div>
 </main>
 
