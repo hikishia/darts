@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><title>新春ダーツ手相</title>
-<meta name="claude:search" content="お正月限定の遊びの占い。スマホで手のひらを撮ると、生命線や頭脳線など5本の手相を読み、ダーツのタイプ、おみくじ、3投のスコアを出す。黒地に赤く光るダーツボードの初日の出と、金色の手。写真は端末の中だけで処理。新春、手相占い。">
+<meta name="claude:search" content="お正月限定の遊びの占い。スマホで手のひらを撮ると、生命線や頭脳線など5本の手相を読み、ダーツのタイプ、おみくじ、8ラウンドのカウントアップの点数を出す。黒地に赤く光るダーツボードの初日の出と、金色の手。写真は端末の中だけで処理。新春、手相占い。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <style>
@@ -53,7 +53,8 @@ body[data-m=start] #stage{width:calc(100% + 32px);max-width:none;margin:-34px -1
 .kuji{background:var(--paper);color:#1a1210;border:2px solid var(--gold);border-radius:6px;padding:10px 0 14px;display:grid;justify-items:center;gap:6px;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px #c8202b}
 .kuji small{font-size:13px;font-weight:700}.kuji b{font:400 42px/1.1 "Dela Gothic One",sans-serif;color:#c8202b;writing-mode:vertical-rl;min-height:96px;text-align:center}
 #type{font-size:clamp(24px,7.4vw,34px);text-align:center;white-space:nowrap}#lead{margin:6px 0 0;text-align:center;font-weight:700}
-#pt3{text-align:center;margin:0 0 14px;font-weight:700}#pt3 b{font:400 34px/1.1 "Dela Gothic One",sans-serif;color:var(--gold);padding-inline:6px}
+#pt3{text-align:center;margin:0 0 10px;font-weight:700;line-height:1.2}#pt3 span{display:block;color:var(--dim)}#pt3 b{font:400 52px/1.1 "Dela Gothic One",sans-serif;color:var(--gold)}
+#rds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0}#rds div{background:var(--card);border-radius:8px;padding:6px 4px 7px;text-align:center}#rds dt{font-size:13px;color:var(--dim);line-height:1.3}#rds dd{margin:0;font-weight:900;font-size:20px;line-height:1.2}#rds .bst{outline:2px solid var(--gold)}#bl{margin:8px 0 14px;font-size:14px;color:var(--dim);text-align:center}
 #lines{list-style:none;margin:0;padding:4px 14px;background:var(--card);border-radius:16px}
 #lines li{padding:12px 0;border-bottom:1px solid var(--line)}#lines li:last-child{border:0}
 .ln{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-weight:700}.ln b{font-weight:900;font-size:18px}.ln i{height:12px;display:flex;gap:4px}.ln i u{flex:1;border-radius:6px;background:#34343c}
@@ -73,7 +74,7 @@ footer{color:var(--dim);font-size:13px;margin-top:20px;line-height:1.6;text-alig
 <section id="res" hidden>
  <p id="nick"></p><h2 id="type"></h2><p id="lead"></p>
  <div class="top"><canvas id="bd" width="780" height="780" role="img" aria-label="3本の矢が刺さったダーツボード"></canvas><div class="kuji"><small>ダーツ運</small><b id="rank"></b></div></div>
- <p id="pt3"></p>
+ <p id="pt3"></p><dl id="rds"></dl><p id="bl"></p>
  <p id="say"></p>
  <h2 class="cap">5本の線を読む</h2><ul id="lines"></ul>
  <h2 class="cap">この手の特ちょう</h2><dl class="two" id="two"></dl>
@@ -201,11 +202,14 @@ function trace(){const S=1.5,w=450,h=600,k=document.createElement('canvas');k.wi
 function judge(F){const sc=LINES.map(l=>Math.max(1,Math.min(5,Math.round(l.sc(F[l.id]))))),sum=sc.reduce((a,b)=>a+b),lo=sc.indexOf(Math.min(...sc));return{sc,type:TYPE[(F.head.l>1||(F.head.l==1&&F.head.g==0)?3:0)+F.heart.l],rank:RANK[sum>=20?4:sum>=17?3:sum>=14?2:sum>=11?1:0],train:TRAIN[LINES[lo].id],nick:NICK[LINES[sc.indexOf(Math.max(...sc))].id]}}
 const say=t=>$('msg').textContent=t,show=m=>{mode=m;document.body.dataset.m=m;$('start').hidden=m!='start';$('edit').hidden=m!='edit';$('live').hidden=m!='live';$('res').hidden=m!='res';$('msg').hidden=m=='res';cv.className=m=='edit'?'edit':''};
 function head(){const r=res.r;$('type').textContent=r.type[0];$('lead').textContent=r.type[1];$('rank').textContent=r.rank;$('lucky').textContent=r.train[0]}
-const COL={1:'S20',2:'D20',3:'BULL',4:'T19',5:'T20'},PT={1:20,2:40,3:50,4:57,5:60},sum=r=>r.sc.slice(0,3).reduce((a,v)=>a+PT[v],0);
-const where=(v,q,j)=>{const a=v==4?11*Math.PI/10-Math.PI/2:-Math.PI/2,d={1:.79,2:.96,3:.02,4:.61,5:.61}[v]*q,o=[[0,0],[-.06,.03],[.06,-.02]][j];return[Math.cos(a)*d+o[0]*q,Math.sin(a)*d+o[1]*q]};
-function hits(g,R,r){dboard(g,R);r.sc.slice(0,3).forEach((v,j)=>dart(g,...where(v,R*.8,j),R*.56,['#efc04a','#fff','#2aa06a'][j],[-.35,-1.05,.3][j]))}
-function tell(){head();const r=res.r,g=$('bd').getContext('2d');g.setTransform(1,0,0,1,390,390);g.clearRect(-390,-390,780,780);hits(g,384,r);
- $('pt3').innerHTML=r.sc.slice(0,3).map(v=>COL[v]).join('・')+`<b>${sum(r)}点</b>`;
+// カウントアップ。5本の線が強いほどブルに入りやすい24本を投げる（同じ線なら同じ結果）
+function countup(r,h){let q=(h*48271+r.sc.reduce((a,v,i)=>a+v*[7,31,113,401,997][i],0))%2147483646+1;const R=()=>{q=q*48271%2147483647;return q/2147483647};for(let i=0;i<5;i++)R();const p=(r.sc.reduce((a,b)=>a+b)-5)/20,one=()=>{const x=R(),bull=.12+.6*p,tri=.05+.08*p;return x<bull?{t:'BULL',v:50}:x<bull+tri?(n=>({t:'T'+n,n,m:3,v:n*3}))([20,20,19,18][Math.floor(R()*4)]):(n=>({t:'S'+n,n,m:1,v:n}))(1+Math.floor(R()*20))};
+ const rd=Array.from({length:8},()=>{const d=[one(),one(),one()];return{d,s:d[0].v+d[1].v+d[2].v,hat:d.every(x=>x.v==50)}}),best=rd.reduce((a,b)=>b.s>a.s?b:a);return{rd,best,no:rd.indexOf(best)+1,sum:rd.reduce((a,b)=>a+b.s,0),hats:rd.filter(x=>x.hat).length}}
+const where=(o,q,j)=>{const a=o.n?ORD.indexOf(o.n)*Math.PI/10-Math.PI/2:0,d=(o.n?(o.m==3?.61:.79):0)*q,e=[[0,.02],[-.06,-.02],[.06,-.03]][j];return[Math.cos(a)*d+e[0]*q*.8,Math.sin(a)*d+e[1]*q]};
+function hits(g,R,cu){dboard(g,R);cu.best.d.forEach((v,j)=>dart(g,...where(v,R*.8,j),R*.56,['#efc04a','#fff','#2aa06a'][j],[-.35,-1.05,.3][j]))}
+function tell(){head();const r=res.r,g=$('bd').getContext('2d');g.setTransform(1,0,0,1,390,390);g.clearRect(-390,-390,780,780);const cu=res.cu=countup(r,res.h);hits(g,384,cu);
+ $('pt3').innerHTML=`<span>カウントアップ</span><b>${cu.sum}点</b>`;
+ $('rds').innerHTML=cu.rd.map((x,i)=>`<div${x===cu.best?' class="bst"':''}><dt>R${i+1}</dt><dd>${x.s}</dd></div>`).join('');$('bl').innerHTML=`ボードは、一番良かったラウンド${cu.no}<br>${cu.best.d.map(x=>x.t).join('・')}`;
  $('nick').textContent=r.nick;$('say').textContent=r.type[2];
  $('lines').innerHTML=LINES.map((l,i)=>{const f=res.F[l.id],[a,b]=l.t(f);return`<li><div class="ln"><b>${l.k}</b><i role="img" aria-label="5段階の${r.sc[i]}">${[1,2,3,4,5].map(n=>`<u${n<=r.sc[i]?` style="background:${l.col}"`:''}></u>`).join('')}</i><span>${l.ax}</span></div><p class="see">${Object.entries(l.f).map(([k,[n,o]])=>`${n}：${o[f[k]]}`).join('　')}</p><p>${a}</p><p class="dd">${b}</p></li>`}).join('');
  $('two').innerHTML=[['得意なゲーム',r.type[3]],['苦手な場面',r.type[4]],['相性のいい相棒',TYPE[r.type[5]][0]],['勝負の月',month()],['ラッキーナンバー',lucky()],['ラッキーアイテム',FLI[res.h%FLI.length]]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
@@ -237,9 +241,9 @@ $('go').onclick=()=>{const r=trace();if(r.skin<.3&&!forced){forced=true;say('手
 const home=()=>{run++;img=null;res=null;show('start');say(ask);draw()};$('redo').onclick=home;$('again').onclick=()=>{home();scrollTo({top:0})};
 let blob=null;$('mk').onclick=async()=>{await document.fonts.ready;const k=document.createElement('canvas');k.width=1080;k.height=1920;const g=k.getContext('2d'),D='"Dela Gothic One",sans-serif',Z='"Zen Kaku Gothic New",sans-serif',r=res.r;g.fillStyle='#0b0b0d';g.fillRect(0,0,1080,1920);{const a=g.createRadialGradient(540,920,60,540,920,900);a.addColorStop(0,'#a51c14');a.addColorStop(.55,'#35100d');a.addColorStop(1,'#0b0b0d');g.fillStyle=a;g.fillRect(0,0,1080,1920);for(const [x,y,z,o] of DUST){g.globalAlpha=.25+o*.6;g.fillStyle='#f0c860';g.beginPath();g.arc(x*3.6,y*4.8,z*3,0,7);g.fill()}g.globalAlpha=1;g.save();g.scale(3.6,3.6);rope(g,8,13);g.save();g.translate(0,126);waves(g,350,410,20);g.restore();branch(g,0,478,1,1);branch(g,300,482,-1,.85);g.restore()}
  g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#efc04a';g.font='44px '+D;g.fillText('HIKISHI DARTS　ダーツ手相 2027',540,312);g.fillStyle='#fff';g.font='900 40px '+Z;g.fillText(r.nick,540,386);g.font='80px '+D;g.fillText(r.type[0],540,466);g.font='700 36px '+Z;g.fillText(r.type[1],540,526);
- g.save();g.translate(440,920);hits(g,360,r);g.restore();
+ g.save();g.translate(440,920);hits(g,360,res.cu);g.restore();
  g.fillStyle='#f6ead0';g.strokeStyle='#1a1210';g.lineWidth=8;g.beginPath();g.roundRect(835,620,175,440,14);g.fill();g.stroke();g.strokeStyle='#c8202b';g.lineWidth=5;g.strokeRect(850,636,145,408);g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#1a1210';g.font='900 30px '+Z;g.fillText('ダーツ運',922,690);g.fillStyle='#c8202b';const ch=[...r.rank];g.font='118px '+D;ch.forEach((x,i)=>g.fillText(x,922,830+i*145));
- g.fillStyle='#fff';g.font='900 44px '+Z;g.fillText(r.sc.slice(0,3).map(v=>COL[v]).join('・'),300,1375);g.fillStyle='#efc04a';g.font='96px '+D;g.fillText(sum(r)+'点',740,1393);
+ g.fillStyle='#fff';g.font='900 44px '+Z;g.fillText('カウントアップ',290,1375);g.fillStyle='#efc04a';g.font='96px '+D;g.fillText(res.cu.sum+'点',740,1393);
  g.fillStyle='#fff';[['得意なゲーム',r.type[3]],['勝負の月',month()],['ラッキーナンバー',lucky()]].forEach(([a,b],i)=>{const x=220+i*320;g.fillStyle='#18181c';g.beginPath();g.roundRect(x-150,1440,300,130,18);g.fill();g.fillStyle='#efc04a';g.font='700 28px '+Z;g.fillText(a,x,1488);g.fillStyle='#fff';g.font='900 36px '+Z;g.fillText(b,x,1540)});g.font='900 42px '+Z;g.fillText('@hikishidarts',540,1640);seal(g,490,1690,100);
  $('im').src=k.toDataURL('image/png');blob=await new Promise(r=>k.toBlob(r,'image/png'));const f=new File([blob],'darts-tesou.png',{type:'image/png'});$('share').hidden=!(site&&navigator.canShare&&navigator.canShare({files:[f]}));$('share').onclick=()=>navigator.share({files:[f]}).catch(()=>{});$('card').hidden=false;$('cls').focus()};
 $('cls').onclick=()=>{$('card').hidden=true;$('mk').focus()};addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('card').hidden)$('cls').click()});
