@@ -33,7 +33,7 @@ body[data-m=start] #stage{width:calc(100% + 32px);max-width:none;margin:-34px -1
 .seg button{min-height:44px;background:none;color:var(--dim);border-radius:8px;font-size:16px}
 .seg button[aria-pressed=true]{background:#33333b;color:var(--ink)}
 .main{background:var(--red);color:#1c0503;font-size:19px;font-weight:900}.sub{background:#26262c;color:var(--ink)}.txt{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px;min-height:44px;font-size:16px}
-.stack2{display:grid;gap:10px}[hidden]{display:none!important}#ext p{margin:12px 0 0;font-size:14px;color:var(--dim);text-align:center}.btn{position:relative}.btn input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:16px}
+.stack2{display:grid;gap:10px}[hidden]{display:none!important}#xo{margin-top:10px;text-decoration:none}#ext p{margin:12px 0 0;font-size:14px;color:var(--dim);text-align:center}.btn{position:relative}.btn input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:16px}
 </style>
 <div class="pt" aria-hidden="true"><i style="left:12%;animation-delay:-1s;animation-duration:11s"></i><i style="left:28%;animation-delay:-7s;animation-duration:14s"></i><i style="left:44%;animation-delay:-4s;animation-duration:12s"></i><i style="left:63%;animation-delay:-9s;animation-duration:15s"></i><i style="left:78%;animation-delay:-2s;animation-duration:13s"></i><i style="left:95%;animation-delay:-6s;animation-duration:11s"></i></div>
 <button id="snd" aria-label="音楽" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="off" d="m17 9.5 5 5m0-5-5 5"/></svg></button>
@@ -45,7 +45,7 @@ body[data-m=start] #stage{width:calc(100% + 32px);max-width:none;margin:-34px -1
  <div class="stack2"><button class="main" id="cam" hidden>手のひらを撮る</button>
   <label class="btn main" id="sl" hidden><span>手のひらを撮る</span><input id="nat" type="file" accept="image/*" capture="environment"></label>
   <label class="btn main" id="pl"><span id="pt">手のひらの写真を選ぶ</span><input id="pick" type="file" accept="image/*"></label></div>
- <div id="ext" hidden><p>カメラが開かないときは、画面のすみの「…」から「外部ブラウザで開く」を選んでほしいのだ。</p><button class="txt" id="cp">リンクをコピーする</button></div>
+ <div id="ext" hidden><p id="xp">カメラが開かないときは、画面のすみの「…」から「外部ブラウザで開く」を選んでほしいのだ。</p><a class="btn sub" id="xo" target="_top" hidden>ブラウザで開いて撮る</a><button class="txt" id="cp">リンクをコピーする</button></div>
 </section>
 <section id="live" hidden><div class="stack2"><button class="main" id="shot">撮る</button><button class="txt" id="stop">やめる</button></div></section>
 <section id="edit" hidden><div class="stack2"><button class="main" id="go">占う</button><button class="txt" id="redo">やり直す</button></div></section>
@@ -231,11 +231,15 @@ function sub(){$('pl').className='btn sub';$('pt').textContent='写真を選ぶ'
 function native(){$('cam').hidden=true;$('sl').hidden=false;sub()}
 if(site&&touch&&(inapp||!can))native();else{$('cam').hidden=!can;if(can)sub()}
 $('ext').hidden=!(site&&inapp);
+if(/Android/.test(UA)){$('xo').href='intent://hikishia.github.io/darts/?p=tesou#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';$('xo').hidden=false;$('xp').textContent='カメラが開かないときは、下のボタンでブラウザに切りかえてほしいのだ。'}
+// 本体のカメラが開いたら画面が裏に回る。回らなければ、開けなかったと知らせる
+let left_=false;const gone=()=>{left_=true};addEventListener('blur',gone);document.addEventListener('visibilitychange',gone);
+$('nat').addEventListener('click',()=>{left_=false;setTimeout(()=>{if(!left_&&!document.hidden&&mode=='start'){$('ext').hidden=!site;say('カメラが開かなかったのだ。下の「写真を選ぶ」か、ブラウザで開いてほしいのだ。')}},2500)});
 $('cp').onclick=async()=>{const u='https://hikishia.github.io/darts/#tesou';let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch{const t=document.createElement('textarea');t.value=u;t.readOnly=true;t.style.cssText='position:fixed;top:0;opacity:0;font-size:16px';document.body.append(t);t.select();t.setSelectionRange(0,99);try{ok=document.execCommand('copy')}catch{}t.remove()}$('cp').textContent=ok?'コピーしたのだ。SafariやChromeに貼ってほしいのだ':u};
 let st=null;const vid=document.createElement('video');vid.playsInline=vid.muted=true;
 const halt=()=>{st?.getTracks().forEach(t=>t.stop());st=null;vid.srcObject=null};
 const fit=(w,h)=>{T={x:150,y:200,a:0,s:Math.max(300/w,400/h)};T.b=T.s;forced=false};
-$('cam').onclick=async()=>{try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}}});vid.srcObject=st;await vid.play()}catch(e){halt();if(touch){native();say('もう一度「手のひらを撮る」を押してほしいのだ。スマホのカメラが開くのだ。')}else{$('cam').hidden=true;$('pl').className='btn main';say('カメラが使えなかったのだ。先に撮った写真を選んでほしいのだ。')}return}
+$('cam').onclick=async()=>{const wait=setTimeout(()=>{if(touch&&!st&&mode=='start'){native();$('ext').hidden=!site;say('カメラの返事がないのだ。もう一度「手のひらを撮る」を押してほしいのだ。')}},6000);try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}}});vid.srcObject=st;await vid.play();clearTimeout(wait);if(mode!='start'){halt();return}}catch(e){clearTimeout(wait);halt();if(mode!='start')return;if(touch){native();say('もう一度「手のひらを撮る」を押してほしいのだ。スマホのカメラが開くのだ。')}else{$('cam').hidden=true;$('pl').className='btn main';say('カメラが使えなかったのだ。先に撮った写真を選んでほしいのだ。')}return}
  res=null;show('live');say('白い形に手のひらを合わせて、\n「撮る」を押すのだ。');(function f(){if(mode!='live')return;if(vid.videoWidth){const s=Math.max(300/vid.videoWidth,400/vid.videoHeight);c.setTransform(3,0,0,3,0,0);c.drawImage(vid,150-vid.videoWidth*s/2,200-vid.videoHeight*s/2,vid.videoWidth*s,vid.videoHeight*s);guide(c,null,'#fff',2.4)}requestAnimationFrame(f)})()};
 $('shot').onclick=()=>{if(!vid.videoWidth)return;const k=document.createElement('canvas');k.width=vid.videoWidth;k.height=vid.videoHeight;k.getContext('2d').drawImage(vid,0,0);halt();img=k;fit(k.width,k.height);show('edit');say('ずれていたら指で動かすのだ。\nよければ「占う」を押すのだ。');draw()};
 $('stop').onclick=()=>{halt();home()};addEventListener('pagehide',halt);addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='tesou-leave'&&mode=='live'){halt();home()}});
