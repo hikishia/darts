@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>新春ダーツ手相</title>
+<meta name="claude:search" content="お正月限定の遊びの占い。スマホで手のひらを撮ると、生命線や頭脳線など5本の手相を読み、ダーツのタイプ、おみくじ、3投のスコアを出す。黒地に赤く光るダーツボードの初日の出と、金色の手。写真は端末の中だけで処理。新春、手相占い。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0d;--card:#18181c;--line:#303037;--red:#ff4b3e;--paper:#f4ead2;--ink:#f4f1ea;--dim:#aaa8a3;--gold:#f0c860}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;word-break:auto-phrase;text-wrap:pretty;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+main{max-width:520px;margin:auto;padding:0 16px 40px}
+h1,h2,.rank b{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;line-height:1.15;margin:0}
+button,.btn{font-family:inherit;font-size:17px;font-weight:700;line-height:1.2;min-height:52px;padding:0 16px;border:0;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;width:100%}
+:focus-visible,.btn:focus-within{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body data-m="start"><main>
+<style>
+header{text-align:center;position:relative;z-index:1;padding-top:18px;pointer-events:none}
+header p{margin:0;font:italic 800 22px/1 "Barlow Condensed","Arial Narrow",Impact,sans-serif;color:var(--gold)}
+h1{font-size:clamp(42px,13.6vw,64px);white-space:nowrap;line-height:1.05;margin-top:4px}
+body:not([data-m=start]) header{padding-top:12px}body:not([data-m=start]) header p{display:none}body:not([data-m=start]) h1{font-size:26px;margin-bottom:10px}
+#stage{display:block;aspect-ratio:3/4;width:min(100%,42svh);min-width:250px;margin:auto;border-radius:16px;touch-action:pan-y}
+body[data-m=start] #stage{width:calc(100% + 32px);max-width:none;margin:-34px -16px -58px;border-radius:0}
+@media(min-width:552px){body[data-m=start] #stage{width:100%;margin-inline:0}}
+#stage.edit{touch-action:none;cursor:grab}
+#start{position:relative}
+#snd{position:fixed;z-index:4;top:8px;right:8px;width:44px;min-height:44px;padding:0;border-radius:50%;background:#18181ccc;color:var(--gold)}#snd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#snd[aria-pressed=false]{color:var(--dim)}#snd[aria-pressed=true] .off,#snd[aria-pressed=false] .on{display:none}
+.pt{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}body:not([data-m=start]) .pt{display:none}
+.pt i{position:absolute;top:-20px;width:11px;height:10px;border-radius:70% 30% 70% 30%;background:#ff6a5c;opacity:.85;animation:fall 11s linear infinite}.pt i:nth-child(even){background:#f7e6d2;width:8px;height:8px}
+@keyframes fall{to{transform:translate(-70px,105vh) rotate(620deg)}}@media (prefers-reduced-motion:reduce){.pt{display:none}}
+#msg{min-height:50px;white-space:pre-line;line-height:1.45;margin:10px 0;font-weight:700;display:grid;place-items:center;text-align:center;position:relative}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:10px;padding:4px;margin-bottom:10px}
+.seg button{min-height:44px;background:none;color:var(--dim);border-radius:8px;font-size:16px}
+.seg button[aria-pressed=true]{background:#33333b;color:var(--ink)}
+.main{background:var(--red);color:#1c0503;font-size:19px;font-weight:900}.sub{background:#26262c;color:var(--ink)}.txt{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px;min-height:44px;font-size:16px}
+.stack2{display:grid;gap:10px}.btn{position:relative}.btn input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:16px}
+</style>
+<div class="pt" aria-hidden="true"><i style="left:12%;animation-delay:-1s;animation-duration:11s"></i><i style="left:28%;animation-delay:-7s;animation-duration:14s"></i><i style="left:44%;animation-delay:-4s;animation-duration:12s"></i><i style="left:63%;animation-delay:-9s;animation-duration:15s"></i><i style="left:78%;animation-delay:-2s;animation-duration:13s"></i><i style="left:95%;animation-delay:-6s;animation-duration:11s"></i></div>
+<button id="snd" aria-label="音楽" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="off" d="m17 9.5 5 5m0-5-5 5"/></svg></button>
+<header><p>HAPPY NEW YEAR 2027</p><h1>ダーツ手相</h1></header>
+<canvas id="stage" width="900" height="1200" role="img" aria-label="赤く光るダーツボードと金色の手のひら"></canvas>
+<p id="msg" aria-live="polite"></p>
+<section id="start">
+ <div class="seg" role="group" aria-label="見る手"><button id="hl" aria-pressed="false">左手</button><button id="hr" aria-pressed="true">右手</button></div>
+ <div class="stack2"><button class="main" id="cam" hidden>手のひらを撮る</button>
+  <label class="btn main" id="pl"><span id="pt">手のひらの写真を選ぶ</span><input id="pick" type="file" accept="image/*"></label></div>
+</section>
+<section id="live" hidden><div class="stack2"><button class="main" id="shot">撮る</button><button class="txt" id="stop">やめる</button></div></section>
+<section id="edit" hidden><div class="stack2"><button class="main" id="go">占う</button><button class="txt" id="redo">やり直す</button></div></section>
+<style>
+#res .top{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:14px;align-items:center;margin:14px 0}
+#bd{width:100%;aspect-ratio:1;display:block}
+.kuji{background:var(--paper);color:#1a1210;border:2px solid var(--gold);border-radius:6px;padding:10px 0 14px;display:grid;justify-items:center;gap:6px;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px #c8202b}
+.kuji small{font-size:13px;font-weight:700}.kuji b{font:400 42px/1.1 "Dela Gothic One",sans-serif;color:#c8202b;writing-mode:vertical-rl;min-height:96px;text-align:center}
+#type{font-size:clamp(24px,7.4vw,34px);text-align:center;white-space:nowrap}#lead{margin:6px 0 0;text-align:center;font-weight:700}
+#pt3{text-align:center;margin:0 0 14px;font-weight:700}#pt3 b{font:400 34px/1.1 "Dela Gothic One",sans-serif;color:var(--gold);padding-inline:6px}
+#lines{list-style:none;margin:0;padding:4px 14px;background:var(--card);border-radius:16px}
+#lines li{padding:12px 0;border-bottom:1px solid var(--line)}#lines li:last-child{border:0}
+.ln{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-weight:700}.ln b{font-weight:900;font-size:18px}.ln i{height:12px;display:flex;gap:4px}.ln i u{flex:1;border-radius:6px;background:#34343c}
+#lines p{margin:4px 0 0}
+#nick{margin:12px 0 0;text-align:center;color:var(--gold);font-weight:900;font-size:18px}
+#say{margin:0 0 4px}.cap{font-size:24px;margin:30px 0 12px;display:flex;align-items:center;justify-content:center;gap:12px;white-space:nowrap}.cap::before,.cap::after{content:"";flex:1;height:5px;border-block:1.5px solid #c8202b;background:linear-gradient(var(--gold),var(--gold)) center/100% 1.5px no-repeat}
+#lines .dd{font-weight:700}#lines .see{font-size:14px;color:var(--gold);font-weight:700}#lines p{color:#d6d3cc}#lines p.dd{color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0}.two div{background:var(--card);border-radius:12px;padding:10px 12px}.two dt{font-size:14px;color:var(--gold);font-weight:700}.two dd{margin:2px 0 0;font-weight:700;line-height:1.45}
+#mikuji{margin:0;background:var(--paper);color:#1a1210;border:2px solid var(--gold);border-radius:8px;box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 5px #c8202b;padding:10px 18px}
+#mikuji div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px dashed #1a121050}#mikuji div:last-child{border:0}#mikuji dt{color:#b3141f;font-weight:900}#mikuji dd{margin:0}
+#menu{margin:0;padding:0;list-style:none;counter-reset:n}#menu li{counter-increment:n;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;padding:8px 0}#menu li::before{content:counter(n);background:var(--gold);color:#1a1210;font-weight:900;border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+#luck{margin:4px 0;text-align:center}#luck b{font:400 24px/1.3 "Dela Gothic One",sans-serif;display:block}
+#card{position:fixed;inset:0;background:#1a1210f2;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:16px;justify-items:center;z-index:5}
+#card img{max-width:100%;max-height:100%;border-radius:10px;min-height:0}#card p{margin:0;font-weight:700;text-align:center}#card .row{display:grid;gap:8px;width:100%;max-width:420px}
+footer{color:var(--dim);font-size:13px;margin-top:20px;line-height:1.6;text-align:center}footer a{color:#fff;font-weight:700}
+</style>
+<section id="res" hidden>
+ <p id="nick"></p><h2 id="type"></h2><p id="lead"></p>
+ <div class="top"><canvas id="bd" width="780" height="780" role="img" aria-label="3本の矢が刺さったダーツボード"></canvas><div class="kuji"><small>ダーツ運</small><b id="rank"></b></div></div>
+ <p id="pt3"></p>
+ <p id="say"></p>
+ <h2 class="cap">5本の線を読む</h2><ul id="lines"></ul>
+ <h2 class="cap">この手の特ちょう</h2><dl class="two" id="two"></dl>
+ <h2 class="cap">2027年 ダーツみくじ</h2><dl id="mikuji"></dl>
+ <h2 class="cap">今年の初練習</h2><p id="luck"><b id="lucky"></b></p><ol id="menu"></ol>
+ <div class="stack2" style="margin-top:18px"><button class="main" id="mk">結果を画像にする</button><button class="sub" id="again">もう一回占う</button></div>
+</section>
+<footer>写真はどこにも送りません。線の意味は一般的な手相をもとにした、遊びの占いです。<br><a href="https://www.instagram.com/hikishidarts/">@hikishidarts</a></footer>
+</main>
+<div id="card" hidden role="dialog" aria-modal="true" aria-label="結果の画像"><p>画像を長押しして保存するのだ</p><img id="im" alt="占い結果の画像"><div class="row"><button class="sub" id="share" hidden>シェアする</button><button class="txt" id="cls">閉じる</button></div></div>
+<script>
+{
+const ORD=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
+// ダーツボード（数字つき）。中心0,0 半径R
+function dboard(g,R){g.fillStyle='#1a1210';g.beginPath();g.arc(0,0,R,0,7);g.fill();const q=R*.8,seg=(a0,a1,f)=>{for(let i=0;i<20;i++){const a=(i-.5)*Math.PI/10-Math.PI/2;g.fillStyle=f[i%2];g.beginPath();g.arc(0,0,a1*q,a,a+Math.PI/10+.004);g.arc(0,0,a0*q,a+Math.PI/10+.004,a,true);g.fill()}};
+ seg(0,1,['#1d1d20','#e8dcc0']);seg(.57,.65,['#d92f27','#138a55']);seg(.92,1,['#d92f27','#138a55']);g.fillStyle='#d92f27';g.beginPath();g.arc(0,0,q*.13,0,7);g.fill();g.fillStyle='#1a1210';g.beginPath();g.arc(0,0,q*.05,0,7);g.fill();
+ g.strokeStyle='#cfc6b4';g.lineWidth=R*.006;for(let i=0;i<20;i++){const a=(i-.5)*Math.PI/10-Math.PI/2;g.beginPath();g.moveTo(Math.cos(a)*q*.13,Math.sin(a)*q*.13);g.lineTo(Math.cos(a)*q,Math.sin(a)*q);g.stroke()}
+ g.fillStyle='#fff';g.font=`900 ${R*.115}px "Zen Kaku Gothic New",sans-serif`;g.textAlign='center';g.textBaseline='middle';ORD.forEach((n,i)=>{const a=i*Math.PI/10-Math.PI/2;g.fillText(n,Math.cos(a)*R*.895,Math.sin(a)*R*.895)})}
+// 矢。先が0,0、右下へのびる
+function dart(g,x,y,z,col='#efc04a',ro=-.55){g.save();g.translate(x,y);g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(z*.34,z*.5,z*.5,z*.07,.75,0,7);g.fill();g.rotate(ro);g.scale(z/100,z/100);g.fillStyle='#fff';g.fillRect(0,-1.6,16,3.2);g.fillStyle='#b9bec6';g.beginPath();g.roundRect(14,-5.5,36,11,4);g.fill();g.fillStyle='#737a85';for(let i=0;i<5;i++)g.fillRect(20+i*6,-5.5,2,11);g.fillStyle='#1a1210';g.fillRect(50,-2.4,20,4.8);g.fillStyle=col;g.beginPath();g.moveTo(66,0);g.lineTo(78,-17);g.lineTo(104,-17);g.lineTo(97,0);g.lineTo(104,17);g.lineTo(78,17);g.closePath();g.fill();g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.moveTo(66,0);g.lineTo(97,0);g.lineTo(104,17);g.lineTo(78,17);g.closePath();g.fill();g.restore()}
+const DUST=Array.from({length:70},(_,i)=>{const q=n=>{const v=Math.sin((i+1)*n)*43758.5;return v-Math.floor(v)};return[q(12.9)*300,q(78.2)*400,.4+q(37.7)*1.3,q(93.1)]});
+function scene(g){g.fillStyle='#0b0b0d';g.fillRect(0,0,300,400);let a=g.createRadialGradient(150,190,20,150,190,240);a.addColorStop(0,'#ff4b3e');a.addColorStop(.45,'#7d1510');a.addColorStop(1,'#0b0b0d');g.fillStyle=a;g.fillRect(0,0,300,400);
+ g.save();g.translate(150,196);g.globalAlpha=.9;dboard(g,178);g.restore();
+ a=g.createRadialGradient(150,196,30,150,196,190);a.addColorStop(0,'rgba(20,4,3,.25)');a.addColorStop(.7,'rgba(11,6,7,.5)');a.addColorStop(1,'rgba(11,11,13,.92)');g.fillStyle=a;g.fillRect(0,0,300,400);
+ a=g.createLinearGradient(0,0,0,400);a.addColorStop(0,'#0b0b0d');a.addColorStop(.26,'rgba(11,11,13,.25)');a.addColorStop(.62,'rgba(11,11,13,0)');a.addColorStop(.9,'rgba(11,11,13,.95)');a.addColorStop(1,'#0b0b0d');g.fillStyle=a;g.fillRect(0,0,300,400)}
+// お正月の飾り
+function shide(g,x,y,z,d){g.save();g.translate(x,y);g.rotate(d);g.scale(z,z);g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=14;[[0,0,0],[5,9,1],[0,18,2],[5,27,3]].forEach(([X,Y,i])=>{g.fillStyle=i%2?'#d9d3c6':'#fffaf0';g.beginPath();g.moveTo(X-6,Y);g.lineTo(X+5,Y-1);g.lineTo(X+7,Y+11);g.lineTo(X-4,Y+12);g.closePath();g.fill()});g.restore()}
+function rope(g,y,sag){const Y=x=>y+sag*(1-((x-150)/155)**2),W=x=>4+5.5*(1-((x-150)/165)**2);[[38,-.06],[104,.04],[196,-.04],[262,.06]].forEach(([x,d])=>shide(g,x,Y(x)+W(x)-1,.92,d));
+ g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=20;g.fillStyle='#7a5a22';g.beginPath();for(let x=-6;x<=306;x+=6)g.lineTo(x,Y(x)-W(x));for(let x=306;x>=-6;x-=6)g.lineTo(x,Y(x)+W(x));g.closePath();g.fill();g.restore();
+ for(let x=-8;x<308;x+=7.2){const w=W(x),a=g.createLinearGradient(x-4,Y(x)-w,x+5,Y(x)+w);a.addColorStop(0,'#f6d98c');a.addColorStop(.5,'#cf9f42');a.addColorStop(1,'#7c5820');g.save();g.translate(x,Y(x));g.rotate(.72-(x-150)/155*sag*2/155);g.fillStyle=a;g.beginPath();g.ellipse(0,0,w*1.32,3.6,0,0,7);g.fill();g.strokeStyle='rgba(74,46,10,.85)';g.lineWidth=.8;g.stroke();g.restore()}}
+function plum(g,x,y,z,col,d=0){g.save();g.translate(x,y);g.rotate(d);g.scale(z,z);g.shadowColor=col;g.shadowBlur=10;for(let i=0;i<5;i++){g.save();g.rotate(i*Math.PI*.4);const a=g.createRadialGradient(0,-4,1,0,-6,7);a.addColorStop(0,'#fff3e2');a.addColorStop(.35,col);a.addColorStop(1,col);g.fillStyle=a;g.beginPath();g.arc(0,-6,5,0,7);g.fill();g.restore()}g.shadowBlur=0;g.strokeStyle=g.fillStyle='#f0c860';g.lineWidth=.6;for(let i=0;i<8;i++){const a=i*Math.PI/4+.2;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a)*5,Math.sin(a)*5);g.stroke();g.beginPath();g.arc(Math.cos(a)*5.4,Math.sin(a)*5.4,.8,0,7);g.fill()}g.restore()}
+function branch(g,x,y,sx,z){g.save();g.translate(x,y);g.scale(sx*z,z);g.strokeStyle='#8a6a3a';g.lineCap='round';for(const [w,...p] of[[4,-10,40,18,26,34,-4],[2.4,18,20,40,22,62,8],[2,30,2,30,-18,40,-34],[1.4,46,18,56,24,66,26]]){g.lineWidth=w;g.beginPath();g.moveTo(p[0],p[1]);g.quadraticCurveTo(...p.slice(2));g.stroke()}
+ plum(g,34,-4,1.05,'#ff4b3e',.2);plum(g,12,24,.9,'#f7e6d2',.5);plum(g,60,9,.8,'#ff4b3e',.9);plum(g,40,-34,.62,'#f7e6d2');for(const [a,b] of[[67,26],[50,20],[30,-18]]){g.fillStyle='#ff4b3e';g.beginPath();g.arc(a,b,2.6,0,7);g.fill()}g.restore()}
+function waves(g,y0,y1,R){g.save();g.lineWidth=R*.05;for(let j=0,y=y0;y<y1+R;y+=R/2,j++)for(let x=(j%2)*R-R;x<300+R;x+=R*2){const k=Math.min(1,(y-y0)/(y1-y0)+.12);g.fillStyle='#0b0b0d';g.beginPath();g.arc(x,y,R,Math.PI,0);g.fill();g.strokeStyle=`rgba(240,200,96,${.42*k})`;for(const q of[.95,.65,.35]){g.beginPath();g.arc(x,y,R*q,Math.PI,0);g.stroke()}}g.restore()}
+function seal(g,x,y,z){g.save();g.translate(x,y);g.rotate(-.05);g.fillStyle='#c8202b';g.beginPath();g.roundRect(0,0,z,z,z*.1);g.fill();g.strokeStyle='#ffe9dc';g.lineWidth=z*.035;g.strokeRect(z*.08,z*.08,z*.84,z*.84);g.fillStyle='#fff3ea';g.font=`900 ${z*.36}px "Zen Kaku Gothic New",serif`;g.textAlign='center';g.textBaseline='middle';[['謹',.7,.31],['賀',.7,.7],['新',.3,.31],['年',.3,.7]].forEach(([c,a,b])=>g.fillText(c,a*z,b*z));g.restore()}
+function palm(g){waves(g,318,400,20);g.save();g.translate(150,0);g.scale(.84,.84);g.translate(-150,86);g.save();g.shadowColor='#ff4b3e';g.shadowBlur=90;hpath(g);g.fillStyle='#160d0c';g.fill();g.restore();
+ let a=g.createLinearGradient(60,60,230,380);a.addColorStop(0,'#3a1d17');a.addColorStop(.5,'#1d110f');a.addColorStop(1,'#0d0a0b');hpath(g);g.fillStyle=a;g.fill();
+ g.save();hpath(g);g.clip();a=g.createRadialGradient(fx(214),300,4,fx(214),300,70);a.addColorStop(0,'rgba(240,200,96,.20)');a.addColorStop(1,'rgba(240,200,96,0)');g.fillStyle=a;g.fillRect(0,0,300,420);a=g.createRadialGradient(fx(86),330,4,fx(86),330,64);a.addColorStop(0,'rgba(240,200,96,.13)');a.addColorStop(1,'rgba(240,200,96,0)');g.fillStyle=a;g.fillRect(0,0,300,420);
+ g.strokeStyle='rgba(240,200,96,.28)';g.lineWidth=1.1;for(const [x,y,X,Y] of[[56,200,76,192],[48,158,65,153],[88,182,119,181],[86,128,115,127],[131,178,164,178],[131,118,164,118],[176,180,206,184],[184,130,211,133],[236,222,256,240]]){g.beginPath();g.moveTo(fx(x),y);g.quadraticCurveTo(fx((x+X)/2),(y+Y)/2+3,fx(X),Y);g.stroke()}g.restore();
+ g.save();g.shadowColor='#f0c860';g.shadowBlur=24;hpath(g);g.strokeStyle='#f0c860';g.lineWidth=1.9;g.stroke();g.restore();
+ g.lineCap='round';LINES.forEach((l,i)=>{const p=base(l);g.save();g.shadowColor='#ffb12e';g.shadowBlur=34;g.strokeStyle=i>2?'rgba(255,214,120,.75)':'#ffe3a0';g.lineWidth=i>2?1.7:3.2;curve(g,p);curve(g,p);g.restore()});g.restore();
+ const t=g.createLinearGradient(0,290,0,392);t.addColorStop(0,'rgba(11,11,13,0)');t.addColorStop(1,'rgba(11,11,13,.9)');g.fillStyle=t;g.fillRect(0,290,300,110);
+ for(const [x,y,z,o] of DUST){g.globalAlpha=.25+o*.65;g.fillStyle='#f0c860';g.beginPath();g.arc(x,y,z,0,7);g.fill()}g.globalAlpha=1;rope(g,33,13);branch(g,0,272,1,.95);branch(g,300,318,-1,.72);seal(g,256,98,34)}
+const $=i=>document.getElementById(i),cv=$('stage'),c=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// 手の座標は 300×400、右手の手のひら（親指が右）が基準
+const D3=['うすい','ふつう','濃い'];
+const LINES=[
+ {id:'life',k:'生命線',ax:'スタミナ',col:'#35c987',r:13,p:[[214,240],[188,256],[168,286],[160,320],[166,358]],lab:[222,322],f:{d:['濃さ',D3],c:['張り出し',['小さい','ふつう','大きい']]},
+  t:f=>['体力や気力を見る線。長さより濃さが大事とされます。'+['うすい線は、無理をせず休みながら進む人。','ほどよい線は、自分のペースを守れる人。','濃い線は、元気で積極的な人。'][f.d]+['','','大きく張り出すカーブは、力があり余っている印。'][f.c],
+   ['長く投げるより短く集中。15分で区切ると良さが出るのだ。','1時間くらいの練習がちょうどいいのだ。後半に力まないのがコツなのだ。','投げ込みで伸びる手なのだ。本数を味方にできるのだ。'][f.d]],sc:f=>1+f.d*1.5+f.c*.5},
+ {id:'head',k:'頭脳線',ax:'考える力',col:'#55a8ff',r:14,p:[[212,246],[178,252],[142,267],[106,288],[74,312]],lab:[58,330],f:{l:['長さ',['短い','ふつう','長い']],s:['向き',['下がる','ほどよい','まっすぐ']],g:['始まり',['生命線とつながる','生命線と離れる']]},
+  t:f=>['考え方や判断を見る線。'+['短い線は、直感と行動の人。','ほどよい線は、考えると動くのバランス型。','長い線は、じっくり考える人。'][f.l]+['下がる線は、想像力が豊か。','','まっすぐな線は、現実的な判断が得意。'][f.s]+['始まりが生命線とつながる人は慎重。','始まりが離れる人は大胆。'][f.g],
+   ['考えこむと崩れるのだ。構えたらすぐ投げるのだ。','狙いを1つだけ決めて投げると安定するのだ。','アレンジや原因さがしが武器になるのだ。'][f.l]+['軌道を思いえがいてから投げるのが合うのだ。','','数字で記録すると伸びるのだ。'][f.s]+['毎回同じルーティンが安心材料なのだ。','大事な場面でも思いきって腕を振れるのだ。'][f.g]],sc:f=>1+f.l*1.5+(f.s?1:.5)},
+ {id:'heart',k:'感情線',ax:'勝負の熱',col:'#ff5a4d',r:12,p:[[62,250],[96,246],[130,234],[160,216],[186,196],[200,186]],lab:[46,226],f:{l:['長さ',['短い（中指まで）','ふつう','長い（人さし指まで）']],d:['濃さ',D3]},
+  t:f=>['気持ちの動きを見る線。'+['短い線は、熱しにくく冷静な人。','ほどよい線は、気持ちの切りかえが上手な人。','長い線は、情熱的であきらめない人。'][f.l]+['','','濃い線は、気持ちを大事にする印。'][f.d],
+   ['外しても顔に出ないのだ。接戦に強い手なのだ。','1本外しても次に引きずりにくいのだ。','逆転を信じて投げられるのだ。熱くなったら一度息をはくのだ。'][f.l]],sc:f=>1+f.l+f.d},
+ {id:'fate',k:'運命線',ax:'続ける力',col:'#f4f1ea',r:11,p:[[142,366],[145,330],[147,290],[148,250],[148,216]],lab:[150,384],f:{d:['濃さ',D3]},
+  t:f=>['仕事や、打ちこむ道を見る線。'+['うすい線や無い人も多く、自由に道を変えられる人。','見えている線は、自分の道ができてきた人。','濃い線は、1つのことをやり抜く人。'][f.d],
+   ['プロへの道は、これから自分で引くのだ。まず毎日1ラウンドなのだ。','ダーツが生活の一部になってきているのだ。続ければ濃くなるのだ。','プロを目指すのに向いた手なのだ。目標の日を決めるのだ。'][f.d]],sc:f=>1+f.d*2},
+ {id:'sun',k:'太陽線',ax:'本番の運',col:'#f0c860',r:7,p:[[108,330],[110,292],[112,256],[113,224]],lab:[92,352],f:{d:['濃さ',D3]},
+  t:f=>['人気や成功を見る線。'+['うすい人や無い人が多い線で、気にしなくて大丈夫。','見えている線は、努力が認められ始めた印。','濃い線は、注目されて力を出す人。'][f.d],
+   ['見られていない所でこそ育つのだ。家の練習が近道なのだ。','そろそろ大会や対戦に出てみるのだ。','見られると入る手なのだ。大会向きなのだ。'][f.d]],sc:f=>1+f.d*2}];
+const TYPE=[
+ ['淡々と決める職人型','迷わず投げて、外しても動じない手なのだ。','考えすぎず、気持ちの波も小さいのが強みなのだ。いつもの1本をいつも通りに投げられるから、接戦の最後で頼りになるのだ。ただ、調子が落ちても気づきにくいのだ。月に1度は動画で見直すのだ。','カウントアップ','仲間と盛り上がる大勢の場',5],
+ ['リズムで投げる直感型','考えるより先に、いい1本が出る手なのだ。','構えてから投げるまでが短いほど入るのだ。頭で直そうとすると、かえって小さくまとまるのだ。うまくいった日のテンポを、口で数えて覚えておくのが近道なのだ。','カウントアップ','残り点が複雑な上がり',4],
+ ['勢いで入れる熱血型','乗ったら止まらない手なのだ。','1本入ると、次も入る気がしてくる手なのだ。その勢いが最大の武器なのだ。逆に、外した後に力が入りやすいのだ。外したら一度矢を下ろして、息をはいてから構え直すのだ。','ハットを競う対戦','3本目だけ残った場面',3],
+ ['冷静に組み立てる計算型','熱くならずに、次の1本を選べる手なのだ。','残り点や相手の点を見て、落ちついて道を選べるのだ。派手さはなくても、気づけば勝っている手なのだ。考える時間が長いと腕が固まるので、決めたらすぐ投げるのだ。','01ゲーム','勢いで押してくる相手',2],
+ ['バランスのいい分析型','考える力と気持ちがつり合った手なのだ。','外した理由を探せて、気持ちの切りかえも早いのだ。大きな穴がないのが強みなのだ。そのぶん決め手がぼやけやすいのだ。今年は「これだけは負けない」を1つ決めるのだ。','クリケット','決め手がほしい最終ラウンド',1],
+ ['あきらめない努力型','考えて、熱くなって、また投げる手なのだ。','負けた日ほど練習したくなる手なのだ。伸びるまで時間はかかっても、止まらないから最後に強いのだ。投げすぎて疲れると形が崩れるのだ。休む日も練習のうちなのだ。','長い01ゲーム','疲れがたまった後半',0]];
+const NICK={life:'底なしスタミナの',head:'盤面が見えている',heart:'心に火がついた',fate:'プロへの道が見える',sun:'本番で光る'};
+const TRAIN={life:['短く毎日スタミナ作り',['肩と手首をゆっくり1分回す','カウントアップを1ゲームだけ、全力で投げない','疲れる前にやめて、翌日も同じ量を投げる']],
+ head:['考える力を足す',['32・40・24・48・64の上がり方を覚える','残り点を声に出してから投げる','外した向きを、上・下・左・右でメモする']],
+ heart:['緊張する1本を作る',['最後の3本の前に、一度矢を下ろす','「入れば終わり、外せばもう1ゲーム」と決めて投げる','結果より、同じ形で投げられたかを見る']],
+ fate:['毎日1ラウンドを1か月',['投げる時間を毎日同じにする','3本だけ投げて、形を確かめる','カレンダーに丸をつける。途切れても次の日から再開する']],
+ sun:['見られて投げる',['投げる姿を動画に撮る','友達か店の人と1ゲーム対戦する','小さな大会を1つ調べて、日付を書いておく']]};
+// おみくじの項目。点の低い・ふつう・高い
+const KUJI=[['ブル',s=>s[1]+s[2],['遠し。まず周りに集めよ。','近づけば入る。肩の力を抜け。','真ん中に呼ばれる年。迷わず投げよ。']],
+ ['ハット',s=>s[0]+s[3],['忘れたころに来る。','月に何度か鳴る。3本目を急ぐな。','よく鳴る。うかれて次を外すな。']],
+ ['対戦',s=>s[2]+s[4],['勝ち負けより、学び多し。','五分。先に1本入れた方が勝つ。','勝ち多し。相手への礼を忘れるな。']],
+ ['大会',s=>s[4]*2,['下見に行くだけで吉。','出れば良い出会いあり。','名前を呼ばれる日あり。早めに申し込め。']],
+ ['レート',s=>s[3]+s[1],['一度下がって、後で上がる。','ゆるやかに上がる。毎日見るな。','夏までに1つ上が見える。']],
+ ['ライバル',s=>s[2]*2,['静かに現れる。よく見て学べ。','身近にいる。競えば共に伸びる。','強敵あり。負けても離れるな。']],
+ ['道具',s=>12-s[1]*2,['今の矢で十分。買うな。','チップとフライトの替えは吉。','欲しくなる。1晩おいてから決めよ。']],
+ ['家の平和',s=>s[0]+s[1],['夜の音に注意。早い時間に投げよ。','片づければ安泰。','応援あり。感謝を言葉にせよ。']]];
+const LUCK=['20のトリプル','19のトリプル','18のダブル','ブル','16のダブル','17のトリプル','20のダブル','15のトリプル'],FLI=['白いフライト','赤いフライト','透明のフライト','黒いフライト','青いフライト','金色のチップ'];
+const RANK=['末吉','小吉','中吉','吉','大吉'];
+let right=true,img=null,T={x:150,y:200,s:1,a:0},res=null,mode='start',run=0;
+const fx=x=>right?x:300-x;
+const HP=[[104,402],[97,366],[76,326],[61,282],[55,242],[52,212],[44,172],[35,134],[34,118],[41,108],[51,113],[59,130],[70,168],[78,194],[83,199],[87,186],[85,140],[84,94],[88,73],[98,64],[109,72],[113,93],[117,140],[122,184],[126,190],[130,184],[130,130],[132,72],[137,50],[148,41],[160,50],[165,72],[165,130],[165,184],[169,190],[174,184],[181,142],[188,97],[194,81],[205,74],[215,83],[216,103],[210,148],[206,192],[207,222],[214,237],[227,229],[246,204],[260,189],[273,186],[281,197],[277,217],[259,246],[241,276],[222,308],[204,342],[197,368],[195,402]];
+let HC=null;const contour=()=>{const k=right;if(HC?.k!==k)HC={k,p:smooth(HP.map(([x,y])=>[fx(x),y]),420)};return HC.p};
+function hpath(g){const p=contour();g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y))}
+function guide(g,fill,line,w){hpath(g);if(fill){g.fillStyle=fill;g.fill()}g.lineJoin='round';g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=w+2;g.stroke();g.strokeStyle=line;g.lineWidth=w;g.stroke()}
+function curve(g,p,k=1){const n=p.length,m=Math.max(1,(n-1)*k),e=Math.floor(m);g.beginPath();g.moveTo(...p[0]);for(let i=1;i<=e;i++)g.lineTo(...p[i]);if(e<n-1){const f=m-e;g.lineTo(p[e][0]+(p[e+1][0]-p[e][0])*f,p[e][1]+(p[e+1][1]-p[e][1])*f)}g.stroke()}
+function smooth(p,n){const q=[],P=i=>p[Math.max(0,Math.min(p.length-1,i))];for(let j=0;j<n;j++){const u=j/(n-1)*(p.length-1),i=Math.min(p.length-2,Math.floor(u)),t=u-i,a=P(i-1),b=P(i),d=P(i+1),e=P(i+2);q.push([0,1].map(z=>.5*(2*b[z]+(d[z]-a[z])*t+(2*a[z]-5*b[z]+4*d[z]-e[z])*t*t+(3*b[z]-a[z]-3*d[z]+e[z])*t*t*t)))}return q}
+const base=l=>smooth(l.p.map(([x,y])=>[fx(x),y]),80);
+function photo(g){g.save();g.translate(T.x,T.y);g.rotate(T.a);g.scale(T.s,T.s);g.drawImage(img,-img.width/2,-img.height/2);g.restore()}
+const W=[1.6,3.2,5.2];
+function lines(g,paths,t,F){paths.forEach((p,i)=>{const k=Math.max(0,Math.min(1,t-i));if(!k||!p.length)return;const L=LINES[i],d=F?(F[L.id].d??1):1,w=F?W[d]:3.6;g.lineCap=g.lineJoin='round';
+  if(F&&d==0&&i>2)g.setLineDash([3,5]);else{g.strokeStyle='rgba(0,0,0,.55)';g.lineWidth=w+3;curve(g,p,k)}g.save();g.shadowColor=L.col;g.shadowBlur=26;g.strokeStyle=L.col;g.lineWidth=w;curve(g,p,k);g.restore();g.setLineDash([]);
+  if(k>.5){g.font='900 13px "Zen Kaku Gothic New",sans-serif';const tw=g.measureText(L.k).width+12,x=Math.max(tw/2+4,Math.min(296-tw/2,fx(L.lab[0]))),y=L.lab[1];g.globalAlpha=(k-.5)*2;g.fillStyle=L.col;g.beginPath();g.roundRect(x-tw/2,y-10,tw,20,5);g.fill();g.fillStyle='#120c0a';g.textAlign='center';g.textBaseline='middle';g.fillText(L.k,x,y+.5);g.globalAlpha=1}})}
+// 選んだ形に合わせて、絵の手に引く線
+function model(F){return LINES.map(l=>{let q=l.p.map(a=>[...a]);const f=F[l.id];if(l.id=='life')q.forEach((a,i)=>{if(i>1)a[0]-=(f.c-1)*9});if(l.id=='head'){q.forEach((a,i)=>{a[1]-=(f.s-1)*i*5;if(f.g)a[1]-=i<2?10-i*4:0})}
+  let n=80;if(f.l!=null)n=[l.id=='head'?48:52,l.id=='head'?62:66,80][f.l];return smooth(q.map(([x,y])=>[fx(x),y]),80).slice(0,n)})}
+function draw(t=6){if(mode=='live')return;c.setTransform(3,0,0,3,0,0);c.fillStyle='#0b0b0d';c.fillRect(0,0,300,400);
+ if(img){photo(c);if(mode=='edit'){guide(c,null,'#fff',2.4);c.globalAlpha=.55;c.setLineDash([4,5]);c.lineWidth=2;c.strokeStyle='#fff';LINES.slice(0,3).forEach(l=>curve(c,base(l)));c.setLineDash([]);c.globalAlpha=1}else{c.fillStyle='rgba(11,11,13,.45)';c.fillRect(0,0,300,400)}}
+ else{scene(c);palm(c)}
+ if(mode!='edit'&&(img||res))lines(c,res?res.paths:LINES.map(base),t,res&&res.F)}
+// 写真の暗いシワを、線ごとの目安の近くでたどる
+function trace(){const S=1.5,w=450,h=600,k=document.createElement('canvas');k.width=w;k.height=h;const g=k.getContext('2d',{willReadFrequently:true});g.fillStyle='#fff';g.fillRect(0,0,w,h);g.scale(S,S);photo(g);const d=g.getImageData(0,0,w,h).data,G=new Float32Array(w*h);let skin=0,tot=0;
+ for(let i=0;i<w*h;i++){const r=d[i*4],q=d[i*4+1],b=d[i*4+2],y=.3*r+.59*q+.11*b;G[i]=y;const X=i%w/S,Y=i/w/S,px=right?X:300-X;if(px>75&&px<195&&Y>225&&Y<350){tot++;const cr=128+.713*(r-y),cb=128+.564*(b-y);if(cr>131&&cr<185&&cb>70&&cb<132&&y>25)skin++}}
+ const blur=(a,R)=>{for(let z=0;z<2;z++){const t=new Float32Array(w*h);for(let y=0;y<h;y++){let s=0;for(let x=-R;x<w;x++){if(x+R<w)s+=a[y*w+x+R];if(x-R-1>=0)s-=a[y*w+x-R-1];if(x>=0)t[y*w+x]=s/(Math.min(w-1,x+R)-Math.max(0,x-R)+1)}}const u=new Float32Array(w*h);for(let x=0;x<w;x++){let s=0;for(let y=-R;y<h;y++){if(y+R<h)s+=t[(y+R)*w+x];if(y-R-1>=0)s-=t[(y-R-1)*w+x];if(y>=0)u[y*w+x]=s/(Math.min(h-1,y+R)-Math.max(0,y-R)+1)}}a=u}return a};
+ const A=blur(G,1),B=blur(G,6),val=(x,y)=>{const i=Math.round(y*S)*w+Math.round(x*S);return i>=0&&i<w*h?Math.max(-6,Math.min(30,(B[i]-A[i])/(B[i]+12)*160)):-6};
+ const one=(p,R)=>{const M=2*R+1,n=p.length,C=[],K=[];const N=p.map((q,i)=>{const a=p[Math.max(0,i-1)],b=p[Math.min(n-1,i+1)],x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y)||1;return[-y/l,x/l]});
+  for(let i=0;i<n;i++){C[i]=[];K[i]=[];for(let j=0;j<M;j++){const e=j-R,v=val(p[i][0]+N[i][0]*e,p[i][1]+N[i][1]*e)-.012*e*e;let m=i?-1e9:0,q=j;if(i)for(let z=-1;z<=1;z++){const f=j+z;if(f<0||f>=M)continue;const u=C[i-1][f]-(z?.7:0);if(u>m){m=u;q=f}}C[i][j]=m+v;K[i][j]=q}}
+  let j=C[n-1].indexOf(Math.max(...C[n-1]));const O=[];let s=0;for(let i=n-1;i>=0;i--){O[i]=j-R;j=K[i][j]}
+  const Q=O.map((_,i)=>{let a=0,b=0;for(let z=-5;z<=5;z++)if(O[i+z]!=null){a+=O[i+z];b++}return a/b});const out=p.map((q,i)=>{s+=Math.max(0,val(q[0]+N[i][0]*O[i],q[1]+N[i][1]*O[i]));return[q[0]+N[i][0]*Q[i],q[1]+N[i][1]*Q[i]]});return{p:out,v:p.map((q,i)=>val(q[0]+N[i][0]*O[i],q[1]+N[i][1]*O[i]))}};
+ const R=LINES.map(l=>{const t=one(base(l),l.r),n=80,sm=t.v.map((_,i)=>{const a=t.v.slice(Math.max(0,i-4),i+5).sort((x,y)=>x-y);return a[a.length>>1]});t.sm=sm;t.pk=[...sm].sort((a,b)=>b-a)[12];return t});
+ const main=(R[0].pk+R[1].pk+R[2].pk)/3,th=Math.max(1.1,main*.3);
+ R.forEach((t,i)=>{let e=0,gap=0,st=0;if(i<3){for(let j=4;j<80;j++){if(t.sm[j]>Math.max(th,t.pk*.28)){e=j;gap=0}else if(++gap>11&&e>14)break}e=Math.max(e,30)}else{e=79}t.e=e;const a=t.sm.slice(st,e+1).sort((x,y)=>x-y);t.dep=a[a.length>>1]/(main||1);t.cut=t.p.slice(0,e+1)});
+ const u=p=>[right?p[0]:300-p[0],p[1]],dl=(v,a,b)=>v<a?0:v<b?1:2,F={};
+ const bx=Math.min(...R[0].cut.slice(20,65).map(p=>u(p)[0]));F.life={d:dl(R[0].dep,.62,1.05),c:bx<155?2:bx>167?0:1};
+ const h0=u(R[1].p[2]),h1=u(R[1].cut.at(-1)),sl=(h1[1]-h0[1])/Math.max(20,h0[0]-h1[0]);F.head={l:h1[0]>138?0:h1[0]>104?1:2,s:sl>.5?0:sl>.3?1:2,g:+(Math.abs(u(R[0].p[3])[1]-u(R[1].p[3])[1])>11)};
+ const x1=u(R[2].cut.at(-1))[0];F.heart={l:x1<154?0:x1<182?1:2,d:dl(R[2].dep,.62,1.05)};F.fate={d:dl(R[3].dep,.3,.62)};F.sun={d:dl(R[4].dep,.34,.66)};
+ return{paths:R.map((t,i)=>t.cut),F,skin:skin/tot,main}}
+function judge(F){const sc=LINES.map(l=>Math.max(1,Math.min(5,Math.round(l.sc(F[l.id]))))),sum=sc.reduce((a,b)=>a+b),lo=sc.indexOf(Math.min(...sc));return{sc,type:TYPE[(F.head.l>1||(F.head.l==1&&F.head.g==0)?3:0)+F.heart.l],rank:RANK[sum>=20?4:sum>=17?3:sum>=14?2:sum>=11?1:0],train:TRAIN[LINES[lo].id],nick:NICK[LINES[sc.indexOf(Math.max(...sc))].id]}}
+const say=t=>$('msg').textContent=t,show=m=>{mode=m;document.body.dataset.m=m;$('start').hidden=m!='start';$('edit').hidden=m!='edit';$('live').hidden=m!='live';$('res').hidden=m!='res';$('msg').hidden=m=='res';cv.className=m=='edit'?'edit':''};
+function head(){const r=res.r;$('type').textContent=r.type[0];$('lead').textContent=r.type[1];$('rank').textContent=r.rank;$('lucky').textContent=r.train[0]}
+const COL={1:'S20',2:'D20',3:'BULL',4:'T19',5:'T20'},PT={1:20,2:40,3:50,4:57,5:60},sum=r=>r.sc.slice(0,3).reduce((a,v)=>a+PT[v],0);
+const where=(v,q,j)=>{const a=v==4?11*Math.PI/10-Math.PI/2:-Math.PI/2,d={1:.79,2:.96,3:.02,4:.61,5:.61}[v]*q,o=[[0,0],[-.06,.03],[.06,-.02]][j];return[Math.cos(a)*d+o[0]*q,Math.sin(a)*d+o[1]*q]};
+function hits(g,R,r){dboard(g,R);r.sc.slice(0,3).forEach((v,j)=>dart(g,...where(v,R*.8,j),R*.56,['#efc04a','#fff','#2aa06a'][j],[-.35,-1.05,.3][j]))}
+function tell(){head();const r=res.r,g=$('bd').getContext('2d');g.setTransform(1,0,0,1,390,390);g.clearRect(-390,-390,780,780);hits(g,384,r);
+ $('pt3').innerHTML=r.sc.slice(0,3).map(v=>COL[v]).join('・')+`<b>${sum(r)}点</b>`;
+ $('nick').textContent=r.nick;$('say').textContent=r.type[2];
+ $('lines').innerHTML=LINES.map((l,i)=>{const f=res.F[l.id],[a,b]=l.t(f);return`<li><div class="ln"><b>${l.k}</b><i role="img" aria-label="5段階の${r.sc[i]}">${[1,2,3,4,5].map(n=>`<u${n<=r.sc[i]?` style="background:${l.col}"`:''}></u>`).join('')}</i><span>${l.ax}</span></div><p class="see">${Object.entries(l.f).map(([k,[n,o]])=>`${n}：${o[f[k]]}`).join('　')}</p><p>${a}</p><p class="dd">${b}</p></li>`}).join('');
+ $('two').innerHTML=[['得意なゲーム',r.type[3]],['苦手な場面',r.type[4]],['相性のいい相棒',TYPE[r.type[5]][0]],['勝負の月',month()],['ラッキーナンバー',lucky()],['ラッキーアイテム',FLI[res.h%FLI.length]]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+ $('mikuji').innerHTML=KUJI.map(([k,f,t])=>{const v=f(r.sc);return`<div><dt>${k}</dt><dd>${t[v>=8?2:v>=5?1:0]}</dd></div>`}).join('');
+ $('menu').innerHTML=r.train[1].map(x=>`<li>${x}</li>`).join('')}
+const month=()=>res.h%11+2+'月',lucky=()=>LUCK[(res.h>>2)%LUCK.length];
+function reveal(){show('scan');say('手相を読んでいるのだ…');const hit=[],id=++run,t0=performance.now();cv.scrollIntoView({block:'start',behavior:still?'auto':'smooth'});const end=()=>{draw(6);tell();show('res')};if(still)return end();
+ (function f(n){if(id!=run)return;const t=(n-t0)/520;draw(Math.max(0,t));res.paths.forEach((p,i)=>{const k=(t-i-.75)*5;if(k>0){const [x,y]=p.at(-1),z=Math.max(0,1-k);if(!hit[i]&&k>=1){hit[i]=1;thud();navigator.vibrate?.(25)}dart(c,x+z*120,y+z*90,54+z*70,['#efc04a','#fff','#2aa06a'][i%3])}});if(t<5.9)requestAnimationFrame(f);else end()})(t0)}
+async function load(f){if(!f)return;const u=URL.createObjectURL(f),im=new Image();try{await new Promise((ok,ng)=>{im.onload=ok;im.onerror=()=>{const q=new FileReader;q.onload=()=>{im.onload=ok;im.onerror=ng;im.src=q.result};q.onerror=ng;q.readAsDataURL(f)};im.src=u});const m=Math.min(1,1600/Math.max(im.width,im.height)),k=document.createElement('canvas');k.width=im.width*m;k.height=im.height*m;k.getContext('2d').drawImage(im,0,0,k.width,k.height);img=k;res=null;fit(k.width,k.height);show('edit');say('白い形に手を合わせるのだ。\n指2本で大きさも変わるのだ。');draw()}catch(e){say('この写真は開けなかったのだ。別の写真で試してほしいのだ。')}finally{URL.revokeObjectURL(u)}}
+let forced=false;
+$('pick').onclick=e=>{e.target.value=''};$('pick').onchange=e=>load(e.target.files[0]);
+// その場で撮るカメラ（サイトに置いたときだけ使える）
+const site=(()=>{try{return top.location.origin===location.origin}catch{return false}})(),START='2027年のダーツ運は、手のひらに出ている。',can=site&&isSecureContext&&!!navigator.mediaDevices?.getUserMedia,ask=can?START:'2027年のダーツ運は、手のひらに出ている。';
+$('cam').hidden=!can;if(can){$('pl').className='btn sub';$('pt').textContent='写真を選ぶ'}
+let st=null;const vid=document.createElement('video');vid.playsInline=vid.muted=true;
+const halt=()=>{st?.getTracks().forEach(t=>t.stop());st=null;vid.srcObject=null};
+const fit=(w,h)=>{T={x:150,y:200,a:0,s:Math.max(300/w,400/h)};T.b=T.s;forced=false};
+$('cam').onclick=async()=>{try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1440}}});vid.srcObject=st;await vid.play()}catch(e){halt();$('cam').hidden=true;$('pl').className='btn main';say('カメラが使えなかったのだ。先に撮った写真を選んでほしいのだ。');return}
+ res=null;show('live');say('白い形に手のひらを合わせて、\n「撮る」を押すのだ。');(function f(){if(mode!='live')return;if(vid.videoWidth){const s=Math.max(300/vid.videoWidth,400/vid.videoHeight);c.setTransform(3,0,0,3,0,0);c.drawImage(vid,150-vid.videoWidth*s/2,200-vid.videoHeight*s/2,vid.videoWidth*s,vid.videoHeight*s);guide(c,null,'#fff',2.4)}requestAnimationFrame(f)})()};
+$('shot').onclick=()=>{if(!vid.videoWidth)return;const k=document.createElement('canvas');k.width=vid.videoWidth;k.height=vid.videoHeight;k.getContext('2d').drawImage(vid,0,0);halt();img=k;fit(k.width,k.height);show('edit');say('ずれていたら指で動かすのだ。\nよければ「占う」を押すのだ。');draw()};
+$('stop').onclick=()=>{halt();home()};addEventListener('pagehide',halt);addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='tesou-leave'&&mode=='live'){halt();home()}});
+const side=r=>{right=r;$('hr').setAttribute('aria-pressed',r);$('hl').setAttribute('aria-pressed',!r);draw()};$('hr').onclick=()=>side(true);$('hl').onclick=()=>side(false);
+const pts=new Map();cv.onpointerdown=e=>{if(mode!='edit')return;cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY])};
+cv.onpointermove=e=>{if(!pts.has(e.pointerId)||mode!='edit')return;const u=300/cv.clientWidth,old=pts.get(e.pointerId),now=[e.clientX,e.clientY],ot=[...pts].find(([k])=>k!=e.pointerId);
+ if(ot){const q=ot[1],v0=[old[0]-q[0],old[1]-q[1]],v1=[now[0]-q[0],now[1]-q[1]],z=Math.hypot(...v1)/(Math.hypot(...v0)||1),a=Math.atan2(v1[1],v1[0])-Math.atan2(v0[1],v0[0]),r=cv.getBoundingClientRect(),X=(q[0]-r.left)*u,Y=(q[1]-r.top)*u,dx=(T.x-X)*z,dy=(T.y-Y)*z;T.x=X+dx*Math.cos(a)-dy*Math.sin(a);T.y=Y+dx*Math.sin(a)+dy*Math.cos(a);T.s*=z;T.a+=a;}
+ else{T.x+=(now[0]-old[0])*u;T.y+=(now[1]-old[1])*u}pts.set(e.pointerId,now);draw()};
+cv.addEventListener('wheel',e=>{if(mode=='edit'){e.preventDefault();T.s*=e.deltaY<0?1.05:.95;draw()}},{passive:false});cv.onpointerup=cv.onpointercancel=e=>pts.delete(e.pointerId);
+$('go').onclick=()=>{const r=trace();if(r.skin<.3&&!forced){forced=true;say('手のひらが見つけにくいのだ。明るい所で撮り直すか、このまま占うならもう一度押すのだ。');return}res={paths:r.paths,F:r.F,r:judge(r.F)};res.h=Math.round(Math.abs(r.paths.flat().reduce((a,q)=>a+q[0]*3+q[1],0)));reveal()};
+const home=()=>{run++;img=null;res=null;show('start');say(ask);draw()};$('redo').onclick=home;$('again').onclick=()=>{home();scrollTo({top:0})};
+let blob=null;$('mk').onclick=async()=>{await document.fonts.ready;const k=document.createElement('canvas');k.width=1080;k.height=1920;const g=k.getContext('2d'),D='"Dela Gothic One",sans-serif',Z='"Zen Kaku Gothic New",sans-serif',r=res.r;g.fillStyle='#0b0b0d';g.fillRect(0,0,1080,1920);{const a=g.createRadialGradient(540,920,60,540,920,900);a.addColorStop(0,'#a51c14');a.addColorStop(.55,'#35100d');a.addColorStop(1,'#0b0b0d');g.fillStyle=a;g.fillRect(0,0,1080,1920);for(const [x,y,z,o] of DUST){g.globalAlpha=.25+o*.6;g.fillStyle='#f0c860';g.beginPath();g.arc(x*3.6,y*4.8,z*3,0,7);g.fill()}g.globalAlpha=1;g.save();g.scale(3.6,3.6);rope(g,8,13);g.save();g.translate(0,126);waves(g,350,410,20);g.restore();branch(g,0,478,1,1);branch(g,300,482,-1,.85);g.restore()}
+ g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#efc04a';g.font='44px '+D;g.fillText('HIKISHI DARTS　ダーツ手相 2027',540,312);g.fillStyle='#fff';g.font='900 40px '+Z;g.fillText(r.nick,540,386);g.font='80px '+D;g.fillText(r.type[0],540,466);g.font='700 36px '+Z;g.fillText(r.type[1],540,526);
+ g.save();g.translate(440,920);hits(g,360,r);g.restore();
+ g.fillStyle='#f6ead0';g.strokeStyle='#1a1210';g.lineWidth=8;g.beginPath();g.roundRect(835,620,175,440,14);g.fill();g.stroke();g.strokeStyle='#c8202b';g.lineWidth=5;g.strokeRect(850,636,145,408);g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#1a1210';g.font='900 30px '+Z;g.fillText('ダーツ運',922,690);g.fillStyle='#c8202b';const ch=[...r.rank];g.font='118px '+D;ch.forEach((x,i)=>g.fillText(x,922,830+i*145));
+ g.fillStyle='#fff';g.font='900 44px '+Z;g.fillText(r.sc.slice(0,3).map(v=>COL[v]).join('・'),300,1375);g.fillStyle='#efc04a';g.font='96px '+D;g.fillText(sum(r)+'点',740,1393);
+ g.fillStyle='#fff';[['得意なゲーム',r.type[3]],['勝負の月',month()],['ラッキーナンバー',lucky()]].forEach(([a,b],i)=>{const x=220+i*320;g.fillStyle='#18181c';g.beginPath();g.roundRect(x-150,1440,300,130,18);g.fill();g.fillStyle='#efc04a';g.font='700 28px '+Z;g.fillText(a,x,1488);g.fillStyle='#fff';g.font='900 36px '+Z;g.fillText(b,x,1540)});g.font='900 42px '+Z;g.fillText('@hikishidarts',540,1640);seal(g,490,1690,100);
+ $('im').src=k.toDataURL('image/png');blob=await new Promise(r=>k.toBlob(r,'image/png'));const f=new File([blob],'darts-tesou.png',{type:'image/png'});$('share').hidden=!(site&&navigator.canShare&&navigator.canShare({files:[f]}));$('share').onclick=()=>navigator.share({files:[f]}).catch(()=>{});$('card').hidden=false;$('cls').focus()};
+$('cls').onclick=()=>{$('card').hidden=true;$('mk').focus()};addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('card').hidden)$('cls').click()});
+if(Date.now()>=Date.parse('2027-01-08T00:00:00+09:00')&&site){$('start').hidden=true;say('ダーツ手相は1月7日で終わりました。\n遊んでくれてありがとうなのだ！')}else say(ask);draw();document.fonts.ready.then(()=>draw());
+/* ===== 音。琴・笛・太鼓を計算で作るオリジナル曲（約38秒でくり返す） ===== */
+let ac=null,gain=null,want=(()=>{try{return localStorage.getItem('tesou_snd')!=='0'}catch{return true}})(),src=null,away=false;
+const SR=32000,hz=m=>440*2**((m-69)/12);
+function pluck(m,d,v,seed){const f=hz(m),a=Math.max(.06,.4-(m-43)*.0085),D=SR/f-a/(1-a),M=Math.floor(D-.3),dl=D-M,ag=(1-dl)/(1+dl),L=Math.floor(d*SR),o=new Float32Array(L),b=new Float32Array(M);let q=seed*7919+13,lp=0;for(let i=0;i<M;i++){q=q*16807%2147483647;const w=q/1073741823.5-1;lp=.55*w+.45*lp;b[i]=lp}const P=Math.max(1,Math.floor(M*.17)),e=b.slice();let mean=0;for(let i=0;i<M;i++){b[i]=e[i]-.85*e[(i-P+M)%M];mean+=b[i]/M}let pw=0;for(let i=0;i<M;i++){b[i]-=mean;pw+=b[i]*b[i]/M}
+ const nm=.3/Math.sqrt(pw),k=10**(-3/(f*Math.max(1.7,3.6-(m-43)*.045)));let p=0,y=0,x1=0,h1=0;for(let i=0;i<L;i++){const u=b[p],h=ag*(u-h1)+x1;x1=u;h1=h;y=(1-a)*h+a*y;o[i]=u;b[p]=y*k;p=(p+1)%M}
+ for(let i=0;i<L;i++)o[i]*=v*nm*Math.min(1,i/24)*Math.min(1,(L-i)/2500);return o}
+function compose(){const B=60/76,T=Math.round(48*B*SR),m=new Float32Array(T),add=(beat,x)=>{const s=Math.round(beat*B*SR);for(let i=0;i<x.length;i++)m[(s+i)%T]+=x[i]};let z=1;const K=(b,n,v=.6,d=2.6)=>add(b,pluck(n,d,v,z++));
+ const run=(b,a,v=.3)=>a.forEach((n,i)=>K(b+i*.1,n,v+.02*i,1.8));
+ run(0,[86,83,81,79,76,74,71,69]);
+ for(const [b,n,v] of[[1,67,.7],[3,69],[3.5,71],[4,74,.7],[5.5,76],[6,74],[7,71],[8,69,.7],[9,71],[9.5,74],[10,76,.7],[11.5,79],[12,76,.7],[14,74],[14.5,71],[15,74],
+  [16,81,.7],[17,79],[17.5,76],[18,79],[19,81],[19.5,83],[20,86,.75],[22,83],[22.5,81],[23,79],[24,81,.7],[25,76],[25.5,79],[26,76],[27,74],[27.5,71],[28,74,.7],[30,62,.5],[30.5,67,.5],[31,71,.5],[31.5,74,.5],
+  [33,67,.7],[35,69],[35.5,71],[36,74,.7],[37.5,79],[38,76],[39,74],[40,76,.7],[41,74],[41.5,71],[42,69],[43,71],[43.5,69],[44,67,.75]])K(b,n,v);
+ run(32,[62,64,67,69,71,74,76,79]);run(46.9,[62,67,69,71,74,76,79,81,83],.18);
+ [43,50,45,52,50,43,45,50,43,50,45,43].forEach((n,i)=>{K(i*4,n,.75,3.4);K(i*4+1.5,n+12,.34);K(i*4+2.5,n+19,.28)});
+ const fl=(b,n,d,v)=>{const L=Math.floor(d*B*SR),o=new Float32Array(L);let p=0,nz=0;for(let i=0;i<L;i++){const t=i/SR,f=hz(n)*(1-.035*Math.exp(-t*9))*(1+.006*Math.min(1,t*1.2)*Math.sin(2*Math.PI*5*t));p+=2*Math.PI*f/SR;nz=.9*nz+.1*(Math.random()*2-1);o[i]=v*.6*(Math.sin(p)+.22*Math.sin(2*p)+.1*Math.sin(3*p)+nz*.5)*Math.min(1,t*5)*Math.min(1,(L-i)/SR*3)}add(b,o)};
+ fl(16,74,3.4,.11);fl(20,79,3.4,.12);fl(24,76,3.2,.11);fl(28,74,3.6,.1);fl(40,71,3.4,.09);fl(44,67,3.4,.09);
+ const dr=(b,v)=>{const o=new Float32Array(SR*.9|0);for(let i=0;i<o.length;i++){const t=i/SR;o[i]=v*Math.sin(2*Math.PI*(62*t+4*(1-Math.exp(-t*22))))*Math.exp(-t*6)}add(b,o)};for(const b of[0,16,32])dr(b,.8);for(const b of[14,15,30,46,46.5])dr(b,.35);
+ const be=(b,v)=>{const o=new Float32Array(SR*1.6|0);for(let i=0;i<o.length;i++){const t=i/SR;o[i]=v*(Math.sin(2*Math.PI*3120*t)+.6*Math.sin(2*Math.PI*4710*t)+.4*Math.sin(2*Math.PI*6230*t))*Math.exp(-t*5)}add(b,o)};for(const b of[0,8,16,24,32,40])be(b,.035);
+ for(const [d,g] of[[.071,.2],[.113,.17],[.187,.13],[.291,.09]]){const D=Math.round(d*SR),c=m.slice();for(let i=0;i<T;i++)m[i]+=c[(i-D+T)%T]*g}
+ let pk=0;for(const x of m)pk=Math.max(pk,Math.abs(x));for(let i=0;i<T;i++)m[i]=Math.tanh(m[i]/pk*1.25)*.85;return m}
+const mark=()=>$('snd').setAttribute('aria-pressed',want);
+function play(){if(!want||away||document.hidden)return;if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A;gain=ac.createGain();gain.gain.value=0;gain.connect(ac.destination)}
+ ac.resume().then(()=>{if(!src){const m=compose(),b=ac.createBuffer(1,m.length,SR);b.copyToChannel(m,0);src=ac.createBufferSource();src.buffer=b;src.loop=true;src.connect(gain);src.start()}gain.gain.cancelScheduledValues(ac.currentTime);gain.gain.setTargetAtTime(.42,ac.currentTime,.5)}).catch(()=>{})}
+function hush(){ac?.suspend()}
+function thud(v=1){if(ac?.state!=='running'||!want)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(70,t+.09);g.gain.setValueAtTime(.55*v,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.24)}
+$('snd').onclick=e=>{e.stopPropagation();want=!want;try{localStorage.setItem('tesou_snd',want?'1':'0')}catch{}mark();want?play():hush()};
+mark();play();addEventListener('pointerup',e=>{if(!e.target.closest?.('#snd')&&ac?.state!=='running')play()});
+document.addEventListener('visibilitychange',()=>document.hidden?hush():play());
+addEventListener('message',e=>{if(e.origin!==location.origin)return;if(e.data==='tesou-leave'){away=true;hush()}if(e.data==='tesou-back'){away=false;play()}});
+}
+</script></body></html>
